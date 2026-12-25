@@ -1,0 +1,1798 @@
+{
+ "wren-quillfeather": {
+  "given": "Wren",
+  "surname": "Quillfeather",
+  "father": "jasper-quillfeather",
+  "mother": "marisol-olantern",
+  "living": true
+ },
+ "jasper-quillfeather": {
+  "given": "Jasper",
+  "surname": "Quillfeather",
+  "father": "barnaby-quillfeather",
+  "mother": "solveig-fjellhatt",
+  "living": true
+ },
+ "marisol-olantern": {
+  "given": "Marisol",
+  "surname": "O’Lantern",
+  "father": "fergus-olantern",
+  "mother": "estrela-vagalume",
+  "living": true
+ },
+ "barnaby-quillfeather": {
+  "given": "Barnaby",
+  "surname": "Quillfeather",
+  "father": "tobias-quillfeather",
+  "mother": "hester-thimblewick",
+  "sure": "confirmed",
+  "born": {
+   "date": "3 Apr 1931",
+   "place": "Lantern Harbor, Tidewrack County, Maine",
+   "sure": "record",
+   "why": "census-1940-quillfeather says Maine; the family then kept the light."
+  },
+  "died": {
+   "date": "19 Oct 2008",
+   "place": "Crabapple Crossing, Oregon",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "married": {
+   "date": "8 Jun 1957",
+   "place": "Crabapple Crossing, Oregon"
+  },
+  "story": "Barnaby grew up in a lighthouse and spent his working life a hundred miles from the sea, growing crabapples. He said the trees kept better hours than the lamp.",
+  "parentsWhy": "The 1940 census lists Barnaby, 9, as the son of Tobias and Hester.",
+  "facts": ["In 1940 Barnaby was 9 and had finished the third grade.", "His orchard at Crabapple Crossing had 212 trees."],
+  "siblings": ["Ludmilla 1929–2004", "Augustin 1934–1999"]
+ },
+ "solveig-fjellhatt": {
+  "given": "Solveig “Sunny”",
+  "surname": "Fjellhatt",
+  "father": "leif-fjellhatt",
+  "mother": "ingrid-snowgoose",
+  "sure": "confirmed",
+  "born": {
+   "date": "22 Feb 1935",
+   "place": "Moosebell, Minnesota",
+   "sure": "record",
+   "why": "Named by a birth or census record in the collection."
+  },
+  "died": {
+   "date": "7 Jan 2019",
+   "place": "Crabapple Crossing, Oregon",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "teacher",
+  "parentsWhy": "The 1940 census lists Solveig, 5, as the daughter of Leif and Ingrid.",
+  "facts": ["Solveig taught at the Crabapple Crossing school for 31 years."],
+  "buried": "Crabapple Crossing, Oregon"
+ },
+ "fergus-olantern": {
+  "given": "Fergus",
+  "surname": "O’Lantern",
+  "father": "declan-olantern",
+  "mother": "nuala-mcthistledown",
+  "sure": "confirmed",
+  "born": {
+   "date": "30 Jun 1929",
+   "place": "Gullwing Bay, Oregon",
+   "sure": "record",
+   "why": "Named by a birth or census record in the collection."
+  },
+  "died": {
+   "date": "2 Dec 2001",
+   "place": "Squid Cove, California",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "married": {
+   "date": "14 Feb 1959",
+   "place": "Squid Cove, California"
+  },
+  "parentsWhy": "His birth certificate names Declan O’Lantern and Nuala McThistledown.",
+  "service": [
+   {
+    "war": "Korean War",
+    "when": "1951 to 1953",
+    "side": "United States",
+    "as": "Navy, cook on a supply ship",
+    "says": "He said that he had never seen Korea, only a great many potatoes.",
+    "sure": "account",
+    "why": "what he told his daughter"
+   }
+  ]
+ },
+ "estrela-vagalume": {
+  "given": "Estrela",
+  "surname": "Vagalume",
+  "father": "amaro-vagalume",
+  "mother": "clementine-puddlecombe",
+  "sure": "confirmed",
+  "born": {
+   "date": "11 Nov 1933",
+   "place": "Squid Cove, California",
+   "sure": "record",
+   "why": "Named by a birth or census record in the collection."
+  },
+  "died": {
+   "date": "8 Aug 2016",
+   "place": "Squid Cove, California",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "teacher",
+  "parentsWhy": "Her birth certificate names Amaro Vagalume and Clementine Puddlecombe."
+ },
+ "tobias-quillfeather": {
+  "given": "Tobias",
+  "surname": "Quillfeather",
+  "father": "phineas-quillfeather",
+  "mother": "tamsin-marrowby",
+  "sure": "confirmed",
+  "born": {
+   "date": "14 Sep 1902",
+   "place": "Lantern Harbor, Tidewrack County, Maine",
+   "sure": "record",
+   "why": "Named by a birth or census record in the collection."
+  },
+  "died": {
+   "date": "5 May 1979",
+   "place": "Crabapple Crossing, Oregon",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "lighthouse keeper",
+  "married": {
+   "date": "30 Jun 1928",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  },
+  "parentsWhy": "His 1928 marriage record names his father, Phineas, and his mother, Tamsin Marrowby.",
+  "story": "Tobias was the fourth Quillfeather to keep a light, and the last. When the lamp at Lantern Harbor was made automatic in 1936 he went west with his wife, his children and the brass bell.",
+  "photo": "photo-tobias"
+ },
+ "hester-thimblewick": {
+  "given": "Hester",
+  "surname": "Thimblewick",
+  "father": "ezra-thimblewick",
+  "mother": "ottilie-candlemoss",
+  "sure": "confirmed",
+  "born": {
+   "date": "1 Dec 1906",
+   "place": "Pinecone Falls, Maine",
+   "sure": "record",
+   "why": "Named by a birth or census record in the collection."
+  },
+  "died": {
+   "date": "27 Mar 1994",
+   "place": "Crabapple Crossing, Oregon",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "teacher",
+  "parentsWhy": "Her 1928 marriage record names Ezra Thimblewick as her father."
+ },
+ "leif-fjellhatt": {
+  "given": "Leif",
+  "surname": "Fjellhatt",
+  "father": "oskar-fjellhatt",
+  "mother": "ragnhild-regnbue",
+  "sure": "confirmed",
+  "born": {
+   "date": "8 Jun 1899",
+   "place": "Fiddlehead Prairie, Wisconsin",
+   "sure": "record",
+   "why": "Named by a birth or census record in the collection."
+  },
+  "died": {
+   "date": "14 Nov 1971",
+   "place": "Moosebell, Minnesota",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "farmer",
+  "married": {
+   "date": "1930",
+   "place": "Moosebell, Minnesota"
+  },
+  "parentsWhy": "The 1900 census lists Leif, 11 months, as the son of Oskar and Ragnhild.",
+  "service": [
+   {
+    "war": "First World War",
+    "when": "Oct 1918 to Feb 1919",
+    "side": "United States",
+    "as": "Private, an Army bakery company",
+    "says": "The war ended five weeks after he learned to make bread for four hundred.",
+    "sure": "probable",
+    "why": "a list in the town newspaper"
+   }
+  ]
+ },
+ "ingrid-snowgoose": {
+  "given": "Ingrid",
+  "surname": "Snowgoose",
+  "father": "halvard-snowgoose",
+  "mother": "hedda-kaldfisk",
+  "sure": "confirmed",
+  "born": {
+   "date": "2 May 1905",
+   "place": "Moosebell, Minnesota",
+   "sure": "record",
+   "why": "Named by a birth or census record in the collection."
+  },
+  "died": {
+   "date": "9 Feb 1988",
+   "place": "Moosebell, Minnesota",
+   "sure": "record",
+   "why": "The county's death index."
+  }
+ },
+ "declan-olantern": {
+  "given": "Declan",
+  "surname": "O’Lantern",
+  "father": "cormac-olantern",
+  "mother": "bridget-odrizzle",
+  "sure": "confirmed",
+  "born": {
+   "date": "17 Mar 1895",
+   "place": "Gullwing Bay, Oregon",
+   "sure": "record",
+   "why": "Named by a birth or census record in the collection."
+  },
+  "died": {
+   "date": "21 Aug 1962",
+   "place": "Gullwing Bay, Oregon",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "fisherman",
+  "married": {
+   "date": "5 Oct 1924",
+   "place": "Gullwing Bay, Oregon"
+  },
+  "parentsWhy": "The 1910 census lists Declan, 15, with Cormac and Bridget."
+ },
+ "nuala-mcthistledown": {
+  "given": "Nuala",
+  "surname": "McThistledown",
+  "father": "colm-mcthistledown",
+  "mother": "eithne-puddock",
+  "sure": "confirmed",
+  "born": {
+   "date": "6 Oct 1901",
+   "place": "Gullwing Bay, Oregon",
+   "sure": "record",
+   "why": "Named by a birth or census record in the collection."
+  },
+  "died": {
+   "date": "30 Jan 1990",
+   "place": "Gullwing Bay, Oregon",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "photo": "photo-nuala",
+  "story": "Nuala ran the net loft at Gullwing Bay for forty years and could tell whose boat was coming in by the sound of the engine."
+ },
+ "amaro-vagalume": {
+  "given": "Amaro",
+  "surname": "Vagalume",
+  "father": "joaquim-vagalume",
+  "mother": "beatriz-maresia",
+  "sure": "confirmed",
+  "born": {
+   "date": "6 Jan 1898",
+   "place": "Vila do Nevoeiro, Azores, Portugal",
+   "sure": "record",
+   "why": "passengers-1912-vagalume gives his last residence and birthplace as Vila do Nevoeiro."
+  },
+  "died": {
+   "date": "12 Sep 1969",
+   "place": "Squid Cove, California",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "fisherman",
+  "married": {
+   "date": "1931",
+   "place": "Squid Cove, California"
+  },
+  "parentsWhy": "The 1912 passenger list has him traveling with his parents, Joaquim and Beatriz.",
+  "crossing": {
+   "state": "documented",
+   "text": "The passenger list of the Gaivota has him at 14, with his parents.",
+   "when": "4 May 1912, ship Gaivota from the Azores",
+   "settled": "Squid Cove, California",
+   "why": "passengers-1912-vagalume"
+  }
+ },
+ "clementine-puddlecombe": {
+  "given": "Clementine",
+  "surname": "Puddlecombe",
+  "father": "basil-puddlecombe",
+  "mother": "morwenna-nettlewhistle",
+  "sure": "confirmed",
+  "born": {
+   "date": "19 Jul 1907",
+   "place": "Squid Cove, California",
+   "sure": "record",
+   "why": "Named by a birth or census record in the collection."
+  },
+  "died": {
+   "date": "4 Apr 1999",
+   "place": "Squid Cove, California",
+   "sure": "record",
+   "why": "The county's death index."
+  }
+ },
+ "phineas-quillfeather": {
+  "given": "Phineas",
+  "surname": "Quillfeather",
+  "father": "silas-quillfeather",
+  "mother": "linnea-fiddlebrook",
+  "sure": "confirmed",
+  "born": {
+   "date": "11 Aug 1868",
+   "place": "Lantern Harbor, Tidewrack County, Maine",
+   "sure": "record",
+   "why": "census-1880-quillfeather"
+  },
+  "died": {
+   "date": "23 Dec 1931",
+   "place": "Lantern Harbor, Tidewrack County, Maine",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "lighthouse keeper",
+  "married": {
+   "date": "1895",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  },
+  "photo": "photo-phineas",
+  "parentsWhy": "The 1880 census lists Phineas, 11, as the son of Silas and Linnea.",
+  "story": "Phineas kept the light at Lantern Harbor for 33 years. In the fog of March 1888, when he was 19, he rang the bell by hand for two nights while his father tended the lamp.",
+  "facts": ["In 1880 Phineas was 11 and at school.", "In 1888 the Tidewrack Tattler counted 51 hours of ringing."]
+ },
+ "tamsin-marrowby": {
+  "given": "Tamsin",
+  "surname": "Marrowby",
+  "father": "jory-marrowby",
+  "mother": "kerensa-winterbuckle",
+  "sure": "probable",
+  "born": {
+   "date": "about 1875",
+   "place": "Lantern Harbor, Tidewrack County, Maine",
+   "sure": "likely",
+   "label": "Maine, probably Lantern Harbor",
+   "known": "The 1928 marriage record says only that she was born in Maine.",
+   "guess": "The Marrowbys lived in Lantern Harbor in 1880, so she was probably born there.",
+   "why": "marriage-1928-tobias-hester"
+  },
+  "died": {
+   "date": "1950",
+   "place": "Crabapple Crossing, Oregon",
+   "sure": "account",
+   "by": "a family letter",
+   "known": "A letter from Hester says Tamsin died in Oregon, at their house.",
+   "why": "letter-1950-hester"
+  },
+  "note": "Her marriage in 1895 has not been found. The 1928 record gives her name as Tamsin Marrowby."
+ },
+ "ezra-thimblewick": {
+  "given": "Ezra",
+  "surname": "Thimblewick",
+  "father": "jonah-thimblewick",
+  "mother": "prudence-dumplingham",
+  "sure": "confirmed",
+  "born": {
+   "date": "1871",
+   "place": "Pinecone Falls, Maine"
+  },
+  "died": {
+   "date": "1940",
+   "place": "Pinecone Falls, Maine",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "farmer"
+ },
+ "ottilie-candlemoss": {
+  "given": "Ottilie",
+  "surname": "Candlemoss",
+  "father": "cyrus-candlemoss",
+  "mother": "demelza-moonraker",
+  "sure": "probable",
+  "born": {
+   "date": "1880",
+   "place": "Pinecone Falls, Maine"
+  },
+  "died": {
+   "date": "1961",
+   "place": "Pinecone Falls, Maine"
+  }
+ },
+ "oskar-fjellhatt": {
+  "given": "Oskar",
+  "surname": "Fjellhatt",
+  "father": "torvald-fjellhatt",
+  "mother": "astrid-lundefugl",
+  "sure": "confirmed",
+  "born": {
+   "date": "2 Feb 1864",
+   "place": "Havskum, Nordland, Norway",
+   "sure": "record",
+   "why": "census-1900-fjellhatt says Norway; the baptism names Havskum."
+  },
+  "died": {
+   "date": "18 Jun 1933",
+   "place": "Fiddlehead Prairie, Wisconsin",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "farmer",
+  "married": {
+   "date": "1897",
+   "place": "Fiddlehead Prairie, Wisconsin"
+  },
+  "crossing": {
+   "state": "documented",
+   "text": "The church book of Havskum notes that the family left for America on 3 May 1869. Oskar was 5.",
+   "when": "May 1869",
+   "settled": "Fiddlehead Prairie, Wisconsin",
+   "why": "church-1869-havskum"
+  },
+  "parentsWhy": "The 1869 church book lists Oskar, 5, with Torvald and Astrid."
+ },
+ "ragnhild-regnbue": {
+  "given": "Ragnhild",
+  "surname": "Regnbue",
+  "father": "gunnar-regnbue",
+  "mother": "sigrid-torskhode",
+  "sure": "confirmed",
+  "born": {
+   "date": "1870",
+   "place": "Fiddlehead Prairie, Wisconsin"
+  },
+  "died": {
+   "date": "1945",
+   "place": "Fiddlehead Prairie, Wisconsin",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "story": "In 1907 Ragnhild won first prize for a cheese that weighed as much as she did. The judge was her brother-in-law, and the runner-up wrote to the newspaper about it for three years."
+ },
+ "halvard-snowgoose": {
+  "given": "Halvard",
+  "surname": "Snowgoose",
+  "father": "knut-snowgoose",
+  "mother": "marit-nordlysdatter",
+  "sure": "probable",
+  "born": {
+   "date": "1873",
+   "place": "Trollsokk, Nordland, Norway"
+  },
+  "died": {
+   "date": "1951",
+   "place": "Moosebell, Minnesota"
+  },
+  "work": "farmer",
+  "crossing": {
+   "state": "probable",
+   "text": "A list of 1893 has a Halvard Snegås, 20. He may be the same man, who changed the name.",
+   "when": "1893",
+   "settled": "Moosebell, Minnesota",
+   "doubt": "The surname on the list is not the one he used later.",
+   "why": "No other list fits."
+  }
+ },
+ "hedda-kaldfisk": {
+  "given": "Hedda",
+  "surname": "Kaldfisk",
+  "father": "anders-kaldfisk",
+  "mother": "unni-fjordglimt",
+  "sure": "probable",
+  "born": {
+   "date": "1879",
+   "place": "Moosebell, Minnesota"
+  },
+  "died": {
+   "date": "1966",
+   "place": "Moosebell, Minnesota"
+  }
+ },
+ "cormac-olantern": {
+  "given": "Cormac",
+  "surname": "O’Lantern",
+  "father": "finbar-olantern",
+  "mother": "orla-skylarkin",
+  "sure": "confirmed",
+  "born": {
+   "date": "9 Nov 1858",
+   "place": "Kettle Wharf, Maine",
+   "sure": "record",
+   "why": "baptism-1858-cormac"
+  },
+  "died": {
+   "date": "3 Mar 1929",
+   "place": "Gullwing Bay, Oregon",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "fisherman",
+  "parentsWhy": "His 1858 baptism names Finbar O’Lantern and Orla Skylarkin."
+ },
+ "bridget-odrizzle": {
+  "given": "Bridget",
+  "surname": "O’Drizzle",
+  "father": "dermot-odrizzle",
+  "mother": "maeve-mistwhistle",
+  "sure": "confirmed",
+  "born": {
+   "date": "1866",
+   "place": "Kettle Wharf, Maine"
+  },
+  "died": {
+   "date": "1941",
+   "place": "Gullwing Bay, Oregon",
+   "sure": "record",
+   "why": "The county's death index."
+  }
+ },
+ "colm-mcthistledown": {
+  "given": "Colm",
+  "surname": "McThistledown",
+  "father": "padraig-mcthistledown",
+  "mother": "aoife-bogcotton",
+  "sure": "probable",
+  "born": {
+   "date": "1862",
+   "place": "Ballydrizzle, County Galway, Ireland",
+   "sure": "account",
+   "by": "his daughter",
+   "known": "Nuala said her father came from Ballydrizzle.",
+   "why": "story-goat"
+  },
+  "died": {
+   "date": "1937",
+   "place": "Gullwing Bay, Oregon"
+  },
+  "work": "fisherman",
+  "crossing": {
+   "state": "reported",
+   "text": "His daughter said he came over “about 1880, with a goat.”",
+   "by": "Nuala McThistledown, as told to her son",
+   "when": "about 1880",
+   "settled": "Gullwing Bay, Oregon"
+  }
+ },
+ "eithne-puddock": {
+  "given": "Eithne",
+  "surname": "Puddock",
+  "sure": "tree",
+  "born": {
+   "date": "1871",
+   "place": "Gullwing Bay, Oregon"
+  },
+  "died": {
+   "date": "1955",
+   "place": "Gullwing Bay, Oregon"
+  }
+ },
+ "joaquim-vagalume": {
+  "given": "Joaquim",
+  "surname": "Vagalume",
+  "father": "manuel-vagalume",
+  "mother": "isaura-andorinhal",
+  "sure": "confirmed",
+  "born": {
+   "date": "20 Sep 1866",
+   "place": "Vila do Nevoeiro, Azores, Portugal",
+   "sure": "record",
+   "why": "passengers-1912-vagalume"
+  },
+  "died": {
+   "date": "1 Feb 1939",
+   "place": "Squid Cove, California",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "fisherman",
+  "married": {
+   "date": "1893",
+   "place": "Vila do Nevoeiro, Azores, Portugal"
+  },
+  "photo": "photo-joaquim",
+  "crossing": {
+   "state": "documented",
+   "text": "The passenger list of the Gaivota, which reached San Francisco on 4 May 1912, has him with his wife and son.",
+   "when": "4 May 1912, ship Gaivota",
+   "settled": "Squid Cove, California",
+   "why": "passengers-1912-vagalume"
+  }
+ },
+ "beatriz-maresia": {
+  "given": "Beatriz",
+  "surname": "Maresia",
+  "father": "baltasar-maresia",
+  "mother": "leonor-sardinheira",
+  "sure": "confirmed",
+  "born": {
+   "date": "1874",
+   "place": "Vila do Nevoeiro, Azores, Portugal",
+   "sure": "record",
+   "why": "passengers-1912-vagalume"
+  },
+  "died": {
+   "date": "1958",
+   "place": "Squid Cove, California",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "crossing": {
+   "state": "documented",
+   "text": "The Gaivota’s list has her at 37, with her husband and son.",
+   "when": "4 May 1912, ship Gaivota",
+   "settled": "Squid Cove, California"
+  }
+ },
+ "basil-puddlecombe": {
+  "given": "Basil",
+  "surname": "Puddlecombe",
+  "father": "edmund-puddlecombe",
+  "mother": "philippa-hedgelarking",
+  "sure": "probable",
+  "born": {
+   "date": "1878",
+   "place": "Squid Cove, California"
+  },
+  "died": {
+   "date": "1948",
+   "place": "Squid Cove, California"
+  }
+ },
+ "morwenna-nettlewhistle": {
+  "given": "Morwenna",
+  "surname": "Nettlewhistle",
+  "father": "percival-nettlewhistle",
+  "mother": "beryl-owlbarrow",
+  "sure": "probable",
+  "born": {
+   "date": "1884",
+   "place": "Squid Cove, California"
+  },
+  "died": {
+   "date": "1971",
+   "place": "Squid Cove, California"
+  }
+ },
+ "silas-quillfeather": {
+  "given": "Silas",
+  "surname": "Quillfeather",
+  "father": "petroc-quillfeather",
+  "mother": "loveday-saltmarrow",
+  "sure": "confirmed",
+  "born": {
+   "date": "5 Mar 1838",
+   "place": "Porthquill, Cornwall, England",
+   "sure": "split",
+   "label": "England or Maine",
+   "known": "The 1851 passenger list says England. His 1909 death record says Maine.",
+   "guess": "The list was made when he was a boy beside his parents, so England is far more likely.",
+   "why": "passengers-1851-kestrel against death-1909-silas"
+  },
+  "died": {
+   "date": "30 Oct 1909",
+   "place": "Lantern Harbor, Tidewrack County, Maine",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "lighthouse keeper",
+  "married": {
+   "date": "1866",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  },
+  "parentsWhy": "Petroc’s will of 1874 leaves the brass bell to “my son Silas.” The passenger list of 1851 has them side by side.",
+  "story": "Silas crossed the Atlantic at 13 and lied about his age to be taken on at the lighthouse. He kept the lamp at Lantern Harbor from 1859 until his death.",
+  "crossing": {
+   "state": "documented",
+   "text": "The passenger list of the Kestrel names Petroc, Loveday and Silas, 13.",
+   "when": "17 June 1851, ship Kestrel",
+   "settled": "Lantern Harbor, Maine",
+   "why": "passengers-1851-kestrel"
+  }
+ },
+ "linnea-fiddlebrook": {
+  "given": "Linnea",
+  "surname": "Fiddlebrook",
+  "father": "ebenezer-fiddlebrook",
+  "mother": "thankful-inkpenny",
+  "sure": "confirmed",
+  "born": {
+   "date": "1844",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  },
+  "died": {
+   "date": "1921",
+   "place": "Lantern Harbor, Tidewrack County, Maine",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "note": "A second Linnea Fiddlebrook was born in the same county in 1846. The one who married Silas is the older of the two, by the 1880 census."
+ },
+ "jory-marrowby": {
+  "given": "Jory",
+  "surname": "Marrowby",
+  "father": "hannibal-marrowby",
+  "mother": "tryphena-kettleblack",
+  "sure": "probable",
+  "born": {
+   "date": "1845",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  },
+  "died": {
+   "date": "1899",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  }
+ },
+ "kerensa-winterbuckle": {
+  "given": "Kerensa",
+  "surname": "Winterbuckle",
+  "sure": "tree",
+  "born": {
+   "date": "1850",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  },
+  "died": {
+   "date": "1933",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  }
+ },
+ "jonah-thimblewick": {
+  "given": "Jonah",
+  "surname": "Thimblewick",
+  "father": "bartimaeus-thimblewick",
+  "mother": "mehitable-cloudberry",
+  "sure": "probable",
+  "born": {
+   "date": "1840",
+   "place": "Pinecone Falls, Maine"
+  },
+  "died": {
+   "date": "1912",
+   "place": "Pinecone Falls, Maine"
+  },
+  "work": "farmer",
+  "service": [
+   {
+    "war": "Civil War",
+    "when": "Aug 1862 to Jun 1865",
+    "side": "Union",
+    "as": "Private, 40th Maine Infantry",
+    "says": "He marched with the regiment for three years and came home with somebody else's boots.",
+    "sure": "probable",
+    "why": "a printed roll of the regiment, which gives his town"
+   }
+  ]
+ },
+ "prudence-dumplingham": {
+  "given": "Prudence",
+  "surname": "Dumplingham",
+  "father": "elihu-dumplingham",
+  "mother": "verity-thimblewick",
+  "sure": "probable",
+  "born": {
+   "date": "1847",
+   "place": "Pinecone Falls, Maine"
+  },
+  "died": {
+   "date": "1926",
+   "place": "Pinecone Falls, Maine"
+  }
+ },
+ "cyrus-candlemoss": {
+  "given": "Cyrus",
+  "surname": "Candlemoss",
+  "sure": "tree",
+  "born": {
+   "date": "1849",
+   "place": "Pinecone Falls, Maine"
+  },
+  "died": {
+   "date": "1918",
+   "place": "Pinecone Falls, Maine"
+  }
+ },
+ "demelza-moonraker": {
+  "given": "Demelza",
+  "surname": "Moonraker",
+  "sure": "tree",
+  "born": {
+   "date": "1856",
+   "place": "Pinecone Falls, Maine"
+  },
+  "died": {
+   "date": "1930",
+   "place": "Pinecone Falls, Maine"
+  }
+ },
+ "torvald-fjellhatt": {
+  "given": "Torvald",
+  "surname": "Fjellhatt",
+  "father": "einar-fjellhatt",
+  "mother": "gudrun-takeheimen",
+  "sure": "confirmed",
+  "born": {
+   "date": "1835",
+   "place": "Havskum, Nordland, Norway",
+   "sure": "record",
+   "why": "church-1869-havskum"
+  },
+  "died": {
+   "date": "1904",
+   "place": "Fiddlehead Prairie, Wisconsin",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "farmer",
+  "married": {
+   "date": "1862",
+   "place": "Havskum, Nordland, Norway"
+  },
+  "crossing": {
+   "state": "documented",
+   "text": "The church book of Havskum notes that Torvald, Astrid and Oskar left for America on 3 May 1869.",
+   "when": "May 1869",
+   "settled": "Fiddlehead Prairie, Wisconsin",
+   "why": "church-1869-havskum"
+  }
+ },
+ "astrid-lundefugl": {
+  "given": "Astrid",
+  "surname": "Lundefugl",
+  "father": "nils-lundefugl",
+  "mother": "berit-skjellsanden",
+  "sure": "confirmed",
+  "born": {
+   "date": "1841",
+   "place": "Havskum, Nordland, Norway",
+   "sure": "record",
+   "why": "church-1869-havskum"
+  },
+  "died": {
+   "date": "1917",
+   "place": "Fiddlehead Prairie, Wisconsin",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "photo": "photo-astrid",
+  "crossing": {
+   "state": "documented",
+   "text": "She left Havskum on 3 May 1869 with her husband and son.",
+   "when": "May 1869",
+   "settled": "Fiddlehead Prairie, Wisconsin",
+   "why": "church-1869-havskum"
+  }
+ },
+ "gunnar-regnbue": {
+  "given": "Gunnar",
+  "surname": "Regnbue",
+  "sure": "probable",
+  "born": {
+   "date": "1842",
+   "place": "Trollsokk, Nordland, Norway"
+  },
+  "died": {
+   "date": "1915",
+   "place": "Fiddlehead Prairie, Wisconsin"
+  },
+  "work": "farmer",
+  "note": "Two men named Gunnar Regnbue settled in the county. This one’s farm lay next to the Fjellhatts’."
+ },
+ "sigrid-torskhode": {
+  "given": "Sigrid",
+  "surname": "Torskhode",
+  "sure": "probable",
+  "born": {
+   "date": "1848",
+   "place": "Trollsokk, Nordland, Norway"
+  },
+  "died": {
+   "date": "1929",
+   "place": "Fiddlehead Prairie, Wisconsin"
+  }
+ },
+ "knut-snowgoose": {
+  "given": "Knut",
+  "surname": "Snowgoose",
+  "sure": "tree",
+  "born": {
+   "date": "1844",
+   "place": "Trollsokk, Nordland, Norway"
+  },
+  "died": {
+   "date": "1890",
+   "place": "Trollsokk, Nordland, Norway"
+  }
+ },
+ "marit-nordlysdatter": {
+  "given": "Marit",
+  "surname": "Nordlysdatter",
+  "sure": "tree",
+  "born": {
+   "date": "1850",
+   "place": "Trollsokk, Nordland, Norway"
+  },
+  "died": {
+   "date": "1919",
+   "place": "Trollsokk, Nordland, Norway"
+  }
+ },
+ "anders-kaldfisk": {
+  "given": "Anders",
+  "surname": "Kaldfisk",
+  "sure": "tree",
+  "born": {
+   "date": "1846",
+   "place": "Havskum, Nordland, Norway"
+  },
+  "died": {
+   "date": "1920",
+   "place": "Moosebell, Minnesota"
+  }
+ },
+ "unni-fjordglimt": {
+  "given": "Unni",
+  "surname": "Fjordglimt",
+  "sure": "tree",
+  "born": {
+   "date": "1853",
+   "place": "Havskum, Nordland, Norway"
+  },
+  "died": {
+   "date": "1931",
+   "place": "Moosebell, Minnesota"
+  }
+ },
+ "finbar-olantern": {
+  "given": "Finbar",
+  "surname": "O’Lantern",
+  "father": "eoghan-olantern",
+  "mother": "grainne-fernwhistle",
+  "sure": "confirmed",
+  "born": {
+   "date": "1826",
+   "place": "Ballydrizzle, County Galway, Ireland",
+   "sure": "account",
+   "by": "a story in the family",
+   "known": "The story of the lantern begins in Ballydrizzle.",
+   "why": "story-lantern"
+  },
+  "died": {
+   "date": "1887",
+   "place": "Kettle Wharf, Maine",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "fisherman",
+  "married": {
+   "date": "1853",
+   "place": "Kettle Wharf, Maine"
+  },
+  "parentsWhy": "An Eoghan O’Lantern of Ballydrizzle died in 1847, the year before Finbar sailed. The parish kept no list of children, so this is probable and no more.",
+  "crossing": {
+   "state": "reported",
+   "text": "A story written down by his grandson says he came in 1848, holding the lantern that gave the ship’s cook his light.",
+   "when": "1848",
+   "by": "His grandson Declan, 1939",
+   "settled": "Kettle Wharf, Maine",
+   "doubt": "No passenger list for 1848 names him.",
+   "why": "story-lantern"
+  }
+ },
+ "orla-skylarkin": {
+  "given": "Orla",
+  "surname": "Skylarkin",
+  "father": "tadhg-skylarkin",
+  "sure": "confirmed",
+  "born": {
+   "date": "1831",
+   "place": "Ballydrizzle, County Galway, Ireland"
+  },
+  "died": {
+   "date": "1902",
+   "place": "Kettle Wharf, Maine",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "crossing": {
+   "state": "unknown",
+   "text": "Nothing found says when or how she came. She was in Maine by 1853.",
+   "settled": "Kettle Wharf, Maine"
+  }
+ },
+ "dermot-odrizzle": {
+  "given": "Dermot",
+  "surname": "O’Drizzle",
+  "sure": "probable",
+  "born": {
+   "date": "1835",
+   "place": "Inishfog, County Galway, Ireland"
+  },
+  "died": {
+   "date": "1893",
+   "place": "Kettle Wharf, Maine"
+  }
+ },
+ "maeve-mistwhistle": {
+  "given": "Maeve",
+  "surname": "Mistwhistle",
+  "sure": "probable",
+  "born": {
+   "date": "1842",
+   "place": "Kettle Wharf, Maine"
+  },
+  "died": {
+   "date": "1916",
+   "place": "Kettle Wharf, Maine"
+  }
+ },
+ "padraig-mcthistledown": {
+  "given": "Padraig",
+  "surname": "McThistledown",
+  "sure": "tree",
+  "born": {
+   "date": "1833",
+   "place": "Ballydrizzle, County Galway, Ireland"
+  },
+  "died": {
+   "date": "1899",
+   "place": "Ballydrizzle, County Galway, Ireland"
+  }
+ },
+ "aoife-bogcotton": {
+  "given": "Aoife",
+  "surname": "Bogcotton",
+  "sure": "tree",
+  "born": {
+   "date": "1839",
+   "place": "Ballydrizzle, County Galway, Ireland"
+  },
+  "died": {
+   "date": "1905",
+   "place": "Ballydrizzle, County Galway, Ireland"
+  }
+ },
+ "manuel-vagalume": {
+  "given": "Manuel",
+  "surname": "Vagalume",
+  "father": "duarte-vagalume",
+  "mother": "filipa-nevoeirinha",
+  "sure": "probable",
+  "born": {
+   "date": "1836",
+   "place": "Vila do Nevoeiro, Azores, Portugal"
+  },
+  "died": {
+   "date": "1901",
+   "place": "Vila do Nevoeiro, Azores, Portugal"
+  },
+  "work": "fisherman"
+ },
+ "isaura-andorinhal": {
+  "given": "Isaura",
+  "surname": "Andorinhal",
+  "sure": "probable",
+  "born": {
+   "date": "1843",
+   "place": "Vila do Nevoeiro, Azores, Portugal"
+  },
+  "died": {
+   "date": "1911",
+   "place": "Vila do Nevoeiro, Azores, Portugal"
+  }
+ },
+ "baltasar-maresia": {
+  "given": "Baltasar",
+  "surname": "Maresia",
+  "sure": "tree",
+  "born": {
+   "date": "1840",
+   "place": "Porto das Sardinhas, Azores, Portugal"
+  },
+  "died": {
+   "date": "1908",
+   "place": "Vila do Nevoeiro, Azores, Portugal"
+  }
+ },
+ "leonor-sardinheira": {
+  "given": "Leonor",
+  "surname": "Sardinheira",
+  "sure": "tree",
+  "born": {
+   "date": "1849",
+   "place": "Porto das Sardinhas, Azores, Portugal"
+  },
+  "died": {
+   "date": "1930",
+   "place": "Vila do Nevoeiro, Azores, Portugal"
+  }
+ },
+ "edmund-puddlecombe": {
+  "given": "Edmund",
+  "surname": "Puddlecombe",
+  "father": "crispin-puddlecombe",
+  "mother": "rosenwyn-bucketwell",
+  "sure": "tree",
+  "born": {
+   "date": "1845",
+   "place": "Nether Fogwick, Cornwall, England"
+  },
+  "died": {
+   "date": "1913",
+   "place": "Squid Cove, California"
+  }
+ },
+ "philippa-hedgelarking": {
+  "given": "Philippa",
+  "surname": "Hedgelarking",
+  "sure": "tree",
+  "born": {
+   "date": "1851",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  },
+  "died": {
+   "date": "1922",
+   "place": "Squid Cove, California"
+  }
+ },
+ "percival-nettlewhistle": {
+  "given": "Percival",
+  "surname": "Nettlewhistle",
+  "sure": "tree",
+  "born": {
+   "date": "1850",
+   "place": "Pinecone Falls, Maine"
+  },
+  "died": {
+   "date": "1919",
+   "place": "Squid Cove, California"
+  }
+ },
+ "beryl-owlbarrow": {
+  "given": "Beryl",
+  "surname": "Owlbarrow",
+  "sure": "tree",
+  "born": {
+   "date": "1859",
+   "place": "Pinecone Falls, Maine"
+  },
+  "died": {
+   "date": "1944",
+   "place": "Squid Cove, California"
+  }
+ },
+ "petroc-quillfeather": {
+  "given": "Petroc",
+  "surname": "Quillfeather",
+  "father": "digory-quillfeather",
+  "mother": "jenifer-tidepoole",
+  "sure": "confirmed",
+  "born": {
+   "date": "12 Jan 1809",
+   "place": "Porthquill, Cornwall, England",
+   "sure": "record",
+   "why": "passengers-1851-kestrel"
+  },
+  "died": {
+   "date": "2 Feb 1874",
+   "place": "Lantern Harbor, Tidewrack County, Maine",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "work": "miner",
+  "married": {
+   "date": "1834",
+   "place": "Porthquill, Cornwall, England"
+  },
+  "crossing": {
+   "state": "documented",
+   "text": "The passenger list of the Kestrel names Petroc Quillfeather, 42, miner.",
+   "when": "17 June 1851, ship Kestrel",
+   "settled": "Lantern Harbor, Maine",
+   "why": "passengers-1851-kestrel"
+  }
+ },
+ "loveday-saltmarrow": {
+  "given": "Loveday",
+  "surname": "Saltmarrow",
+  "father": "austell-saltmarrow",
+  "mother": "zenobia-lampwrightly",
+  "sure": "confirmed",
+  "born": {
+   "date": "1813",
+   "place": "Porthquill, Cornwall, England",
+   "sure": "record",
+   "why": "letter-1853-loveday"
+  },
+  "died": {
+   "date": "1880",
+   "place": "Lantern Harbor, Tidewrack County, Maine",
+   "sure": "record",
+   "why": "The county's death index."
+  },
+  "crossing": {
+   "state": "documented",
+   "text": "The Kestrel’s list has her at 38. Two years later she wrote home about the voyage.",
+   "when": "17 June 1851, ship Kestrel",
+   "settled": "Lantern Harbor, Maine",
+   "why": "passengers-1851-kestrel, letter-1853-loveday"
+  },
+  "story": "Loveday wrote the only letter that survives from the family’s first years in Maine. She missed saffron buns and did not miss the mine."
+ },
+ "ebenezer-fiddlebrook": {
+  "given": "Ebenezer",
+  "surname": "Fiddlebrook",
+  "father": "josiah-fiddlebrook",
+  "sure": "probable",
+  "born": {
+   "date": "1815",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  },
+  "died": {
+   "date": "1890",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  }
+ },
+ "thankful-inkpenny": {
+  "given": "Thankful",
+  "surname": "Inkpenny",
+  "sure": "tree",
+  "born": {
+   "date": "1820",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  },
+  "died": {
+   "date": "1888",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  }
+ },
+ "hannibal-marrowby": {
+  "given": "Hannibal",
+  "surname": "Marrowby",
+  "sure": "tree",
+  "born": {
+   "date": "1818",
+   "place": "Nether Fogwick, Cornwall, England"
+  },
+  "died": {
+   "date": "1885",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  },
+  "work": "miner",
+  "crossing": {
+   "state": "doubtful",
+   "text": "A shared tree sends him over in 1839, but the 1841 census has a miner of his name still in Nether Fogwick.",
+   "settled": "Lantern Harbor, Maine",
+   "doubt": "There may have been two men."
+  }
+ },
+ "tryphena-kettleblack": {
+  "given": "Tryphena",
+  "surname": "Kettleblack",
+  "sure": "tree",
+  "born": {
+   "date": "1822"
+  },
+  "died": {
+   "date": "1891",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  }
+ },
+ "bartimaeus-thimblewick": {
+  "given": "Bartimaeus",
+  "surname": "Thimblewick",
+  "father": "zebulon-thimblewick",
+  "mother": "experience-buttonwillow",
+  "sure": "tree",
+  "born": {
+   "date": "1808",
+   "place": "Pinecone Falls, Maine"
+  },
+  "died": {
+   "date": "1879",
+   "place": "Pinecone Falls, Maine"
+  },
+  "work": "farmer"
+ },
+ "mehitable-cloudberry": {
+  "given": "Mehitable",
+  "surname": "Cloudberry",
+  "sure": "tree",
+  "born": {
+   "date": "1814",
+   "place": "Pinecone Falls, Maine"
+  },
+  "died": {
+   "date": "1870",
+   "place": "Pinecone Falls, Maine"
+  }
+ },
+ "elihu-dumplingham": {
+  "given": "Elihu",
+  "surname": "Dumplingham",
+  "sure": "tree",
+  "born": {
+   "date": "1816",
+   "place": "Pinecone Falls, Maine"
+  },
+  "died": {
+   "date": "1888",
+   "place": "Pinecone Falls, Maine"
+  }
+ },
+ "verity-thimblewick": {
+  "given": "Verity",
+  "surname": "Thimblewick",
+  "father": "zebulon-thimblewick",
+  "mother": "experience-buttonwillow",
+  "sure": "tree",
+  "born": {
+   "date": "1822",
+   "place": "Pinecone Falls, Maine"
+  },
+  "died": {
+   "date": "1895",
+   "place": "Pinecone Falls, Maine"
+  }
+ },
+ "einar-fjellhatt": {
+  "given": "Einar",
+  "surname": "Fjellhatt",
+  "father": "sjur-fjellhatt",
+  "mother": "ragna-stjerneskuddet",
+  "sure": "probable",
+  "born": {
+   "date": "1802",
+   "place": "Havskum, Nordland, Norway"
+  },
+  "died": {
+   "date": "1871",
+   "place": "Havskum, Nordland, Norway"
+  }
+ },
+ "gudrun-takeheimen": {
+  "given": "Gudrun",
+  "surname": "Tåkeheimen",
+  "sure": "probable",
+  "born": {
+   "date": "1808",
+   "place": "Havskum, Nordland, Norway"
+  },
+  "died": {
+   "date": "1880",
+   "place": "Havskum, Nordland, Norway"
+  }
+ },
+ "nils-lundefugl": {
+  "given": "Nils",
+  "surname": "Lundefugl",
+  "sure": "tree",
+  "born": {
+   "date": "1811",
+   "place": "Havskum, Nordland, Norway"
+  },
+  "died": {
+   "date": "1869",
+   "place": "Havskum, Nordland, Norway"
+  }
+ },
+ "berit-skjellsanden": {
+  "given": "Berit",
+  "surname": "Skjellsanden",
+  "sure": "tree",
+  "born": {
+   "date": "1817",
+   "place": "Havskum, Nordland, Norway"
+  },
+  "died": {
+   "date": "1890",
+   "place": "Havskum, Nordland, Norway"
+  }
+ },
+ "eoghan-olantern": {
+  "given": "Eoghan",
+  "surname": "O’Lantern",
+  "father": "fiachra-olantern",
+  "mother": "sorcha-gorsewren",
+  "sure": "probable",
+  "born": {
+   "date": "1795",
+   "place": "Ballydrizzle, County Galway, Ireland"
+  },
+  "died": {
+   "date": "1847",
+   "place": "Ballydrizzle, County Galway, Ireland"
+  }
+ },
+ "grainne-fernwhistle": {
+  "given": "Grainne",
+  "surname": "Fernwhistle",
+  "sure": "tree",
+  "born": {
+   "date": "1801",
+   "place": "Ballydrizzle, County Galway, Ireland"
+  },
+  "died": {
+   "date": "after 1849",
+   "place": "Ballydrizzle, County Galway, Ireland"
+  },
+  "note": "Her name comes from one shared tree. The parish has no record of the marriage."
+ },
+ "tadhg-skylarkin": {
+  "given": "Tadhg",
+  "surname": "Skylarkin",
+  "sure": "tree",
+  "born": {
+   "date": "1800",
+   "place": "Inishfog, County Galway, Ireland"
+  },
+  "died": {
+   "date": "1866",
+   "place": "Ballydrizzle, County Galway, Ireland"
+  }
+ },
+ "duarte-vagalume": {
+  "given": "Duarte",
+  "surname": "Vagalume",
+  "father": "vasco-vagalume",
+  "sure": "tree",
+  "born": {
+   "date": "1804",
+   "place": "Vila do Nevoeiro, Azores, Portugal"
+  },
+  "died": {
+   "date": "1877",
+   "place": "Vila do Nevoeiro, Azores, Portugal"
+  }
+ },
+ "filipa-nevoeirinha": {
+  "given": "Filipa",
+  "surname": "Nevoeirinha",
+  "sure": "tree",
+  "born": {
+   "date": "1810",
+   "place": "Vila do Nevoeiro, Azores, Portugal"
+  },
+  "died": {
+   "date": "1884",
+   "place": "Vila do Nevoeiro, Azores, Portugal"
+  }
+ },
+ "crispin-puddlecombe": {
+  "given": "Crispin",
+  "surname": "Puddlecombe",
+  "sure": "tree",
+  "born": {
+   "date": "1812",
+   "place": "Nether Fogwick, Cornwall, England"
+  },
+  "died": {
+   "date": "1880",
+   "place": "Nether Fogwick, Cornwall, England"
+  }
+ },
+ "rosenwyn-bucketwell": {
+  "given": "Rosenwyn",
+  "surname": "Bucketwell",
+  "sure": "tree",
+  "born": {
+   "date": "1819",
+   "place": "Nether Fogwick, Cornwall, England"
+  },
+  "died": {
+   "date": "1887",
+   "place": "Nether Fogwick, Cornwall, England"
+  }
+ },
+ "digory-quillfeather": {
+  "given": "Digory",
+  "surname": "Quillfeather",
+  "father": "santo-quillfeather",
+  "mother": "wilmot-cobblewave",
+  "sure": "probable",
+  "born": {
+   "date": "1776",
+   "place": "Porthquill, Cornwall, England"
+  },
+  "died": {
+   "date": "1849",
+   "place": "Porthquill, Cornwall, England"
+  },
+  "work": "miner"
+ },
+ "jenifer-tidepoole": {
+  "given": "Jenifer",
+  "surname": "Tidepoole",
+  "father": "perran-tidepoole",
+  "sure": "probable",
+  "born": {
+   "date": "1781",
+   "place": "Porthquill, Cornwall, England"
+  },
+  "died": {
+   "date": "1851",
+   "place": "Porthquill, Cornwall, England"
+  }
+ },
+ "austell-saltmarrow": {
+  "given": "Austell",
+  "surname": "Saltmarrow",
+  "father": "hockin-saltmarrow",
+  "sure": "conflict",
+  "born": {
+   "date": "1803",
+   "place": "Nether Fogwick, Cornwall, England"
+  },
+  "died": {
+   "date": "1870",
+   "place": "Porthquill, Cornwall, England"
+  },
+  "wrong": true,
+  "note": "He would have been 10 when Loveday was born. The shared tree has probably joined two men of one name."
+ },
+ "zenobia-lampwrightly": {
+  "given": "Zenobia",
+  "surname": "Lampwrightly",
+  "sure": "tree",
+  "born": {
+   "date": "1784",
+   "place": "Nether Fogwick, Cornwall, England"
+  },
+  "died": {
+   "date": "1839",
+   "place": "Porthquill, Cornwall, England"
+  }
+ },
+ "josiah-fiddlebrook": {
+  "given": "Josiah",
+  "surname": "Fiddlebrook",
+  "sure": "tree",
+  "born": {
+   "date": "1786",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  },
+  "died": {
+   "date": "1851",
+   "place": "Lantern Harbor, Tidewrack County, Maine"
+  }
+ },
+ "zebulon-thimblewick": {
+  "given": "Zebulon",
+  "surname": "Thimblewick",
+  "sure": "tree",
+  "born": {
+   "date": "1775",
+   "place": "Pinecone Falls, Maine"
+  },
+  "died": {
+   "date": "1843",
+   "place": "Pinecone Falls, Maine"
+  }
+ },
+ "experience-buttonwillow": {
+  "given": "Experience",
+  "surname": "Buttonwillow",
+  "sure": "tree",
+  "born": {
+   "date": "1783",
+   "place": "Pinecone Falls, Maine"
+  },
+  "died": {
+   "date": "1859",
+   "place": "Pinecone Falls, Maine"
+  }
+ },
+ "sjur-fjellhatt": {
+  "given": "Sjur",
+  "surname": "Fjellhatt",
+  "father": "olaf-fjellhatt",
+  "sure": "tree",
+  "born": {
+   "date": "1770",
+   "place": "Havskum, Nordland, Norway"
+  },
+  "died": {
+   "date": "1839",
+   "place": "Havskum, Nordland, Norway"
+  }
+ },
+ "ragna-stjerneskuddet": {
+  "given": "Ragna",
+  "surname": "Stjerneskuddet",
+  "sure": "tree",
+  "born": {
+   "date": "1775",
+   "place": "Havskum, Nordland, Norway"
+  },
+  "died": {
+   "date": "1844",
+   "place": "Havskum, Nordland, Norway"
+  }
+ },
+ "fiachra-olantern": {
+  "given": "Fiachra",
+  "surname": "O’Lantern",
+  "father": "cathal-olantern",
+  "sure": "tree",
+  "born": {
+   "date": "1762",
+   "place": "Ballydrizzle, County Galway, Ireland"
+  },
+  "died": {
+   "date": "1831",
+   "place": "Ballydrizzle, County Galway, Ireland"
+  }
+ },
+ "sorcha-gorsewren": {
+  "given": "Sorcha",
+  "surname": "Gorsewren",
+  "sure": "tree",
+  "born": {
+   "date": "1768"
+  },
+  "died": {
+   "date": "1840",
+   "place": "Ballydrizzle, County Galway, Ireland"
+  }
+ },
+ "vasco-vagalume": {
+  "given": "Vasco",
+  "surname": "Vagalume",
+  "sure": "tree",
+  "born": {
+   "date": "1771",
+   "place": "Vila do Nevoeiro, Azores, Portugal"
+  },
+  "died": {
+   "date": "1840",
+   "place": "Vila do Nevoeiro, Azores, Portugal"
+  }
+ },
+ "santo-quillfeather": {
+  "given": "Santo",
+  "surname": "Quillfeather",
+  "father": "gawen-quillfeather",
+  "mother": "tibby-fogwicken",
+  "sure": "tree",
+  "born": {
+   "date": "1744",
+   "place": "Porthquill, Cornwall, England"
+  },
+  "died": {
+   "date": "1812",
+   "place": "Porthquill, Cornwall, England"
+  },
+  "work": "miner"
+ },
+ "wilmot-cobblewave": {
+  "given": "Wilmot",
+  "surname": "Cobblewave",
+  "sure": "tree",
+  "born": {
+   "date": "1750",
+   "place": "Porthquill, Cornwall, England"
+  },
+  "died": {
+   "date": "1825",
+   "place": "Porthquill, Cornwall, England"
+  }
+ },
+ "perran-tidepoole": {
+  "given": "Perran",
+  "surname": "Tidepoole",
+  "sure": "conflict",
+  "born": {
+   "date": "1749",
+   "place": "Porthquill, Cornwall, England"
+  },
+  "died": {
+   "date": "1811",
+   "place": "Porthquill, Cornwall, England"
+  },
+  "note": "One tree has him dying in 1811 and another in 1791. The link to his daughter is not in doubt, but the dates are."
+ },
+ "hockin-saltmarrow": {
+  "given": "Hockin",
+  "surname": "Saltmarrow",
+  "sure": "tree",
+  "born": {
+   "date": "1770",
+   "place": "Nether Fogwick, Cornwall, England"
+  },
+  "died": {
+   "date": "1822",
+   "place": "Nether Fogwick, Cornwall, England"
+  }
+ },
+ "olaf-fjellhatt": {
+  "given": "Olaf",
+  "surname": "Fjellhatt",
+  "father": "ulvar-fjellhatt",
+  "sure": "tree",
+  "born": {
+   "date": "1738",
+   "place": "Havskum, Nordland, Norway"
+  },
+  "died": {
+   "date": "1801",
+   "place": "Havskum, Nordland, Norway"
+  }
+ },
+ "cathal-olantern": {
+  "given": "Cathal",
+  "surname": "O’Lantern",
+  "sure": "tree",
+  "born": {
+   "date": "about 1730",
+   "place": "Ballydrizzle, County Galway, Ireland"
+  },
+  "died": {
+   "date": "1799",
+   "place": "Ballydrizzle, County Galway, Ireland"
+  }
+ },
+ "gawen-quillfeather": {
+  "given": "Gawen",
+  "surname": "Quillfeather",
+  "father": "ysack-quillfeather",
+  "sure": "tree",
+  "born": {
+   "date": "1712",
+   "place": "Porthquill, Cornwall, England"
+  },
+  "died": {
+   "date": "1781",
+   "place": "Porthquill, Cornwall, England"
+  }
+ },
+ "tibby-fogwicken": {
+  "given": "Tibby",
+  "surname": "Fogwicken",
+  "sure": "tree",
+  "born": {
+   "date": "1719",
+   "place": "Nether Fogwick, Cornwall, England"
+  },
+  "died": {
+   "date": "1790",
+   "place": "Porthquill, Cornwall, England"
+  }
+ },
+ "ulvar-fjellhatt": {
+  "given": "Ulvar",
+  "surname": "Fjellhatt",
+  "sure": "tree",
+  "born": {
+   "date": "before 1710",
+   "place": "Havskum, Nordland, Norway"
+  },
+  "died": {
+   "date": "1766",
+   "place": "Havskum, Nordland, Norway"
+  }
+ },
+ "ysack-quillfeather": {
+  "given": "Ysack",
+  "surname": "Quillfeather",
+  "sure": "tree",
+  "born": {
+   "date": "1680",
+   "place": "Porthquill, Cornwall, England"
+  },
+  "died": {
+   "date": "1749",
+   "place": "Porthquill, Cornwall, England"
+  }
+ }
+}

@@ -1,0 +1,14 @@
+node_modules
+# made by npm run build and npm run vercel
+/app/content
+/app/data.json
+/app/img
+/app/dist
+/app/shots
+/site
+__pycache__
+.DS_Store
+.env*
+.vercel
+# Your family stays on your computer unless you take out this line. Take it out only in a private repository.
+/family

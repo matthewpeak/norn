@@ -1,0 +1,415 @@
+{
+ "census-1940-quillfeather": {
+  "title": "1940 census, household of Tobias Quillfeather",
+  "kind": "Census",
+  "year": 1940,
+  "place": "Crabapple Crossing, Oregon",
+  "people": ["tobias-quillfeather", "hester-thimblewick", "barnaby-quillfeather"],
+  "says": "Tobias, 37, and Hester, 33, with Ludmilla, 10, Barnaby, 9, and Augustin, 5. All were born in Maine. Tobias worked in an orchard.",
+  "pictures": ["census-1940-quillfeather.jpg"],
+  "transcript": "Quillfeather, Tobias, Head, M, 37, Maine, Orchard hand. Hester, Wife, F, 33, Maine, Teacher. Ludmilla, Daughter, 10. Barnaby, Son, 9, At school. Augustin, Son, 5.",
+  "why": "It shows the family in Oregon four years after the light was made automatic.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "census-1940-fjellhatt": {
+  "title": "1940 census, household of Leif Fjellhatt",
+  "kind": "Census",
+  "year": 1940,
+  "place": "Moosebell, Minnesota",
+  "people": ["leif-fjellhatt", "ingrid-snowgoose", "solveig-fjellhatt"],
+  "says": "Leif, 40, a farmer, with his wife, Ingrid, 34, and their daughter, Solveig, 5.",
+  "pictures": ["census-1940-fjellhatt.jpg"],
+  "transcript": "Fjellhatt, Leif, Head, M, 40, Wisconsin, Farmer. Ingrid, Wife, F, 34, Minnesota. Solveig, Daughter, F, 5, Minnesota.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "birth-1929-fergus": {
+  "title": "1929 birth certificate, Fergus O’Lantern",
+  "kind": "Birth",
+  "year": 1929,
+  "place": "Gullwing Bay, Oregon",
+  "people": ["fergus-olantern", "declan-olantern", "nuala-mcthistledown"],
+  "says": "Fergus was born at Gullwing Bay on 30 June 1929 to Declan O’Lantern, 34, a fisherman, and Nuala McThistledown, 27.",
+  "pictures": ["birth-1929-fergus.jpg"],
+  "highlight": true,
+  "transcript": "Name of child: Fergus O’Lantern. Born 30 June 1929 at Gullwing Bay. Father: Declan O’Lantern, 34, Fisherman. Mother’s maiden name: Nuala McThistledown, 27. Children born to her: 2. Attended by Mrs. P. Buttonwillow, midwife.",
+  "marks": [
+   {
+    "id": "father",
+    "name": "His father",
+    "outline": [[0.1581, 0.3783], [0.3806, 0.3783], [0.3806, 0.4264], [0.1581, 0.4264]],
+    "words": ["Father: Declan O’Lantern"],
+    "shows": "Declan is Fergus’s father.",
+    "text": "The certificate was filled in by the midwife within the week, with both parents in the house.",
+    "link": {
+     "child": "fergus-olantern",
+     "parent": "declan-olantern",
+     "says": "The 1929 birth certificate names Declan O’Lantern as Fergus’s father.",
+     "quote": "Father: Declan O’Lantern"
+    },
+    "why": "Drawn for the demo; the corners were measured when it was drawn."
+   },
+   {
+    "id": "mother",
+    "name": "His mother",
+    "outline": [[0.2839, 0.5151], [0.571, 0.5151], [0.571, 0.5623], [0.2839, 0.5623]],
+    "words": ["Mother’s maiden name: Nuala McThistledown"],
+    "shows": "Nuala is Fergus’s mother.",
+    "text": "The form asks for her name before marriage, which is what links the McThistledown line to the tree.",
+    "link": {
+     "child": "fergus-olantern",
+     "parent": "nuala-mcthistledown",
+     "says": "The 1929 birth certificate gives his mother’s maiden name, Nuala McThistledown.",
+     "quote": "Nuala McThistledown"
+    },
+    "why": "Drawn for the demo."
+   }
+  ],
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "birth-1933-estrela": {
+  "title": "1933 birth certificate, Estrela Vagalume",
+  "kind": "Birth",
+  "year": 1933,
+  "place": "Squid Cove, California",
+  "people": ["estrela-vagalume", "amaro-vagalume", "clementine-puddlecombe"],
+  "says": "Estrela was born at Squid Cove on 11 November 1933 to Amaro Vagalume, a fisherman born in the Azores, and Clementine Puddlecombe.",
+  "pictures": ["birth-1933-estrela.jpg"],
+  "transcript": "Name of child: Estrela Vagalume. Born 11 November 1933 at Squid Cove. Father: Amaro Vagalume, born in the Azores, Fisherman. Mother’s maiden name: Clementine Puddlecombe, born in Squid Cove.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "marriage-1928-tobias-hester": {
+  "title": "1928 marriage, Tobias Quillfeather and Hester Thimblewick",
+  "kind": "Marriage",
+  "year": 1928,
+  "place": "Lantern Harbor, Tidewrack County, Maine",
+  "people": ["tobias-quillfeather", "hester-thimblewick", "phineas-quillfeather", "tamsin-marrowby", "ezra-thimblewick", "ottilie-candlemoss"],
+  "says": "Tobias, 25, a lighthouse keeper, married Hester, 21, at Lantern Harbor on 30 June 1928. The record names all four parents.",
+  "pictures": ["marriage-1928-tobias-hester.jpg"],
+  "highlight": true,
+  "why": "One page proves two links: Tobias to Phineas, and Hester to Ezra.",
+  "transcript": "Groom: Tobias Quillfeather, 25, Lighthouse keeper. His father: Phineas Quillfeather. His mother: Tamsin Marrowby, born in Maine. Bride: Hester Thimblewick, 21. Her father: Ezra Thimblewick. Her mother: Ottilie Candlemoss. Married 30 June 1928 at Lantern Harbor.",
+  "marks": [
+   {
+    "id": "groom",
+    "name": "The groom’s father",
+    "outline": [[0.1887, 0.3482], [0.4532, 0.3482], [0.4532, 0.4114], [0.1887, 0.4114]],
+    "words": ["His father: Phineas Quillfeather"],
+    "shows": "Phineas is Tobias’s father.",
+    "text": "The clerk asked each of them for both parents and wrote down what they said.",
+    "link": {
+     "child": "tobias-quillfeather",
+     "parent": "phineas-quillfeather",
+     "says": "The 1928 marriage record names Phineas Quillfeather as Tobias’s father.",
+     "quote": "His father: Phineas Quillfeather"
+    },
+    "why": "Drawn for the demo."
+   },
+   {
+    "id": "bride",
+    "name": "The bride’s father",
+    "outline": [[0.1927, 0.5465], [0.4363, 0.5465], [0.4363, 0.6018], [0.1927, 0.6018]],
+    "words": ["Her father: Ezra Thimblewick"],
+    "shows": "Ezra is Hester’s father.",
+    "text": "The same clerk, three lines down. No other record names Hester’s father.",
+    "link": {
+     "child": "hester-thimblewick",
+     "parent": "ezra-thimblewick",
+     "says": "The 1928 marriage record names Ezra Thimblewick as Hester’s father.",
+     "quote": "Her father: Ezra Thimblewick"
+    },
+    "why": "Drawn for the demo."
+   }
+  ],
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "census-1900-fjellhatt": {
+  "title": "1900 census, household of Oskar Fjellhatt",
+  "kind": "Census",
+  "year": 1900,
+  "place": "Fiddlehead Prairie, Wisconsin",
+  "people": ["oskar-fjellhatt", "ragnhild-regnbue", "leif-fjellhatt", "astrid-lundefugl", "torvald-fjellhatt"],
+  "says": "Oskar, 36, a farmer born in Norway, with Ragnhild, 30, and Leif, 11 months. His parents, Torvald and Astrid, lived with them.",
+  "pictures": ["census-1900-fjellhatt.jpg"],
+  "highlight": true,
+  "transcript": "Fjellhatt, Oskar, Head, M, 36, Norway, Farmer. Ragnhild, Wife, F, 30, Wisconsin. Leif, Son, M, 11/12, Wisconsin. Astrid, Mother, F, 58, Norway. Torvald, Father, M, 65, Norway, Farmer.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "census-1910-olantern": {
+  "title": "1910 census, household of Cormac O’Lantern",
+  "kind": "Census",
+  "year": 1910,
+  "place": "Gullwing Bay, Oregon",
+  "people": ["cormac-olantern", "bridget-odrizzle", "declan-olantern"],
+  "says": "Cormac, 51, a fisherman, with Bridget, 44, Orla, 19, and Declan, 15. The parents were born in Maine and the children in Oregon.",
+  "pictures": ["census-1910-olantern.jpg"],
+  "transcript": "O’Lantern, Cormac, Head, M, 51, Maine, Fisherman. Bridget, Wife, F, 44, Maine. Orla, Daughter, F, 19, Oregon, Cannery. Declan, Son, M, 15, Oregon, At school.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "passengers-1912-vagalume": {
+  "title": "1912 passenger list, the Gaivota",
+  "kind": "Other",
+  "year": 1912,
+  "place": "Squid Cove, California",
+  "people": ["joaquim-vagalume", "beatriz-maresia", "amaro-vagalume"],
+  "says": "Joaquim Vagalume, 45, a fisherman, with his wife, Beatriz, 37, and their son, Amaro, 14, all from Vila do Nevoeiro in the Azores. The ship reached San Francisco on 4 May 1912.",
+  "pictures": ["passengers-1912-vagalume.jpg"],
+  "highlight": true,
+  "why": "It is the only record that names the village they came from.",
+  "transcript": "32. Vagalume, Joaquim, 45, M, Fisherman, Vila do Nevoeiro. 33. Beatriz, 37, F, Wife, Vila do Nevoeiro. 34. Amaro, 14, M, Son, Vila do Nevoeiro.",
+  "marks": [
+   {
+    "id": "family",
+    "name": "Three lines, one family",
+    "outline": [[0.1083, 0.3444], [0.2615, 0.3444], [0.2615, 0.5133], [0.1083, 0.5133]],
+    "words": ["Amaro, 14, M, Son"],
+    "shows": "Amaro crossed with his parents.",
+    "text": "The clerk wrote the surname once and a dash for each of the others. “Son” is in the column for work, because a boy of 14 had none to give.",
+    "link": {
+     "child": "amaro-vagalume",
+     "parent": "joaquim-vagalume",
+     "says": "The 1912 passenger list has Amaro, 14, as the son of Joaquim Vagalume.",
+     "quote": "Amaro, 14, M, Son"
+    },
+    "why": "Drawn for the demo."
+   }
+  ],
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "census-1880-quillfeather": {
+  "title": "1880 census, household of Silas Quillfeather",
+  "kind": "Census",
+  "year": 1880,
+  "place": "Lantern Harbor, Tidewrack County, Maine",
+  "people": ["silas-quillfeather", "linnea-fiddlebrook", "phineas-quillfeather", "loveday-saltmarrow", "jory-marrowby"],
+  "says": "Silas, 42, keeper of the light, born in England, with Linnea, 36, Phineas, 11, and his mother, Loveday, 67. The assistant, Jory Marrowby, boarded with them.",
+  "pictures": ["census-1880-quillfeather.jpg"],
+  "highlight": true,
+  "why": "It shows Phineas and the father of his future wife under one roof.",
+  "caution": "Loveday died later the same year.",
+  "transcript": "Quillfeather, Silas, Head, M, 42, England, Keeper of light. Linnea, Wife, F, 36, Maine. Phineas, Son, M, 11, Maine, At school. Loveday, Mother, F, 67, England. Marrowby, Jory, Boarder, M, 35, Maine, Assistant.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "church-1869-havskum": {
+  "title": "1869 church book, the Fjellhatts leave Havskum",
+  "kind": "Other",
+  "year": 1869,
+  "place": "Havskum, Nordland, Norway",
+  "people": ["torvald-fjellhatt", "astrid-lundefugl", "oskar-fjellhatt"],
+  "says": "The minister noted that Torvald, 34, Astrid, 28, and Oskar, 5, left for America on 3 May 1869. “They take the blue trunk and leave the cow.”",
+  "pictures": ["church-1869-havskum.jpg"],
+  "highlight": true,
+  "transcript": "3 May. Torvald Fjellhatt, 34, farmer, wife Astrid Lundefugl, 28, son Oskar, 5. To America. They take the blue trunk and leave the cow.",
+  "caution": "Translated from Norwegian.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "baptism-1858-cormac": {
+  "title": "1858 baptism, Cormac O’Lantern",
+  "kind": "Baptism",
+  "year": 1858,
+  "place": "Kettle Wharf, Maine",
+  "people": ["cormac-olantern", "finbar-olantern", "orla-skylarkin", "dermot-odrizzle"],
+  "says": "Cormac was born on 9 November 1858 and baptized five days later at Kettle Wharf, the son of Finbar O’Lantern and Orla Skylarkin. Dermot O’Drizzle, a sponsor, became the father of Cormac’s wife.",
+  "pictures": ["baptism-1858-cormac.jpg"],
+  "transcript": "Nov. 14. Baptized Cormac, son of Finbar O’Lantern, fisherman, and Orla Skylarkin, his wife. Born the 9th instant. Sponsors: Dermot O’Drizzle, who sang, and Una Mistwhistle.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "passengers-1851-kestrel": {
+  "title": "1851 passenger list, the Kestrel",
+  "kind": "Other",
+  "year": 1851,
+  "place": "Lantern Harbor, Tidewrack County, Maine",
+  "people": ["petroc-quillfeather", "loveday-saltmarrow", "silas-quillfeather"],
+  "says": "Petroc Quillfeather, 42, a miner, his wife, Loveday, 38, and their son, Silas, 13, reached Portland on 17 June 1851.",
+  "pictures": ["passengers-1851-kestrel.jpg"],
+  "highlight": true,
+  "transcript": "12. Quillfeather, Petroc, 42, M, Miner, England. 13. Loveday, 38, F, Wife, England. 14. Silas, 13, M, Son, England.",
+  "why": "It dates the first crossing in the tree and settles where Silas was born.",
+  "marks": [
+   {
+    "id": "family",
+    "name": "The family of three",
+    "outline": [[0.1077, 0.3433], [0.2731, 0.3433], [0.2731, 0.51], [0.1077, 0.51]],
+    "words": ["Quillfeather, Petroc, 42, M, Miner", "Loveday, 38, F, Wife", "Silas, 13, M, Son"],
+    "shows": "Petroc and Loveday are Silas’s parents.",
+    "text": "They stand together on lines 12 to 14, and Silas is called a son. He later said he was 21 when he was hired in 1859, which this list confirms.",
+    "link": {
+     "child": "silas-quillfeather",
+     "parent": "petroc-quillfeather",
+     "says": "The 1851 passenger list has Silas, 13, as the son of Petroc Quillfeather.",
+     "quote": "Silas, 13, M, Son"
+    },
+    "why": "Drawn for the demo."
+   }
+  ],
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "letter-1853-loveday": {
+  "title": "1853 letter, Loveday Quillfeather to her sister",
+  "kind": "Letter",
+  "year": 1853,
+  "place": "Lantern Harbor, Tidewrack County, Maine",
+  "people": ["loveday-saltmarrow", "petroc-quillfeather", "silas-quillfeather"],
+  "says": "Two years after the crossing, Loveday wrote home about the leaning house, Petroc’s work in the quarry and the evenings Silas spent at the light.",
+  "pictures": ["letter-1853-loveday-1.jpg", "letter-1853-loveday-2.jpg"],
+  "highlight": true,
+  "transcript": "Dear sister, We are all three well. The house is wood and leans, but it leans away from the sea. Petroc has work at the quarry and says it is a mine with the roof taken off. Silas is up at the light every evening. The keeper lets him trim the wick. He has told the man he is older than he is, and I have not said otherwise. You ask do I miss home. I miss saffron. I do not miss the bell at the mine. There was a night on the Kestrel when the lamps went out, and we sat in the dark and told over the names of everyone we had left, so as not to lose any. I have wondered since if someone should write them down. Your loving Loveday",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "will-1874-petroc": {
+  "title": "1874 will of Petroc Quillfeather",
+  "kind": "Will",
+  "year": 1874,
+  "place": "Lantern Harbor, Tidewrack County, Maine",
+  "people": ["petroc-quillfeather", "loveday-saltmarrow", "silas-quillfeather", "ebenezer-fiddlebrook"],
+  "says": "Petroc left the house to Loveday and the brass bell to his son Silas, “on condition that he rings it.” Silas’s father-in-law, Ebenezer Fiddlebrook, was the witness.",
+  "pictures": ["will-1874-petroc.jpg"],
+  "highlight": true,
+  "transcript": "I, Petroc Quillfeather, of Lantern Harbor, being of sound mind and unsound knees, give to my wife Loveday the house and all that is in it, and to my son Silas the brass bell that came with us on the Kestrel, on condition that he rings it. Signed 9 January 1874. Witness: Ebenezer Fiddlebrook",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "death-1909-silas": {
+  "title": "1909 death record, Silas Quillfeather",
+  "kind": "Death",
+  "year": 1909,
+  "place": "Lantern Harbor, Tidewrack County, Maine",
+  "people": ["silas-quillfeather", "petroc-quillfeather"],
+  "says": "Silas died at Lantern Harbor on 30 October 1909, aged 71. The record says he was born in Maine, which the passenger list of 1851 contradicts.",
+  "pictures": ["death-1909-silas.jpg"],
+  "caution": "A neighbor gave the details, not the family. The birthplace is almost certainly a mistake.",
+  "transcript": "Name: Silas Quillfeather. Died 30 October 1909. Age 71. Born in Maine. Keeper of light. Father: Petroc Quillfeather. Told by a neighbor.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "news-1888-fog": {
+  "title": "Fifty-one hours of ringing",
+  "kind": "Story",
+  "year": 1888,
+  "place": "Lantern Harbor, Tidewrack County, Maine",
+  "people": ["phineas-quillfeather", "silas-quillfeather"],
+  "says": "When the clockwork of the fog bell failed in March 1888, Phineas, 19, rang it by hand for two nights. Four schooners found the harbor by the sound.",
+  "pictures": ["news-1888-fog.jpg"],
+  "highlight": true,
+  "transcript": "The fog that came down on Tuesday did not lift until Thursday noon. In all that time the bell at Lantern Harbor did not stop. It was rung by hand by Phineas, the keeper’s son, aged nineteen, the clockwork having failed in the first hour. This paper’s man counted fifty-one hours. Four schooners came in by the sound.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "news-1907-cheese": {
+  "title": "A cheese that weighed as much as its maker",
+  "kind": "Story",
+  "year": 1907,
+  "place": "Fiddlehead Prairie, Wisconsin",
+  "people": ["ragnhild-regnbue", "oskar-fjellhatt"],
+  "says": "Ragnhild’s cheese took first prize at the fair of 1907 at 131 pounds. She stepped on the scale herself to show that they were a match.",
+  "pictures": ["news-1907-cheese.jpg"],
+  "highlight": true,
+  "transcript": "First prize for cheese at the county fair went to Mrs. Oskar Fjellhatt, for one of one hundred and thirty-one pounds. Mrs. Fjellhatt gave her own weight as the same, and stepped on the scale to settle a wager.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "photo-phineas": {
+  "title": "Phineas Quillfeather, in profile",
+  "kind": "Photo",
+  "year": 1890,
+  "people": ["phineas-quillfeather"],
+  "says": "Phineas at about 22, in the keeper’s cap, two years after the fog.",
+  "pictures": ["photo-phineas.jpg"],
+  "highlight": true,
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "photo-astrid": {
+  "title": "Astrid Lundefugl, in profile",
+  "kind": "Photo",
+  "year": 1868,
+  "people": ["astrid-lundefugl"],
+  "says": "Astrid the year before the family left Norway.",
+  "pictures": ["photo-astrid.jpg"],
+  "highlight": true,
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "photo-joaquim": {
+  "title": "Joaquim Vagalume, in profile",
+  "kind": "Photo",
+  "year": 1912,
+  "people": ["joaquim-vagalume"],
+  "says": "Joaquim the summer he landed. The hat was new.",
+  "pictures": ["photo-joaquim.jpg"],
+  "highlight": true,
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "photo-nuala": {
+  "title": "Nuala McThistledown, in profile",
+  "kind": "Photo",
+  "people": ["nuala-mcthistledown"],
+  "says": "Nuala as a young woman. Nobody wrote the year on the back.",
+  "pictures": ["photo-nuala.jpg"],
+  "highlight": true,
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "photo-tobias": {
+  "title": "Tobias Quillfeather, in profile",
+  "kind": "Photo",
+  "year": 1928,
+  "people": ["tobias-quillfeather"],
+  "says": "Tobias the week he married.",
+  "pictures": ["photo-tobias.jpg"],
+  "highlight": true,
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "story-lantern": {
+  "title": "How the O’Lanterns came by a lantern",
+  "kind": "Story",
+  "year": 1939,
+  "people": ["finbar-olantern", "cormac-olantern", "declan-olantern"],
+  "says": "Declan wrote down in 1939 what his father had told him: that Finbar crossed in 1848 holding a lantern for the ship’s cook, who was afraid of the dark, and was let off his fare.",
+  "transcript": "My father had it from his father, who was there and was no liar except in company. The cook of that ship would not go below without a light, and the light would not stay lit without a man to mind it. That man was Finbar.",
+  "caution": "Written 91 years after the event. No passenger list for 1848 names Finbar.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "story-goat": {
+  "title": "Colm and the goat",
+  "kind": "Story",
+  "year": 1958,
+  "people": ["colm-mcthistledown", "nuala-mcthistledown"],
+  "says": "Nuala told her son that her father, Colm, left Ballydrizzle about 1880 with a goat, and that the goat was the better sailor.",
+  "caution": "A family account. The year is a guess, and so may be the goat.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "story-octopus": {
+  "title": "The octopus in the bath",
+  "kind": "Story",
+  "year": 1936,
+  "place": "Gullwing Bay, Oregon",
+  "people": ["declan-olantern", "nuala-mcthistledown"],
+  "says": "In 1936 Declan brought home an octopus for supper. Nuala put it in the bath to keep it fresh, the children named it, and there was bread for supper.",
+  "transcript": "It was called Admiral by the time I had the pan hot. We walked it back down to the dock after dark, so that nobody would see.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "letter-1950-hester": {
+  "title": "Hester writes about Tamsin",
+  "kind": "Story",
+  "year": 1950,
+  "place": "Crabapple Crossing, Oregon",
+  "people": ["hester-thimblewick", "tamsin-marrowby"],
+  "says": "Hester wrote to a cousin that Tamsin had died in the front room at Crabapple Crossing, asking whether the light was lit.",
+  "transcript": "She asked was the light lit, and Tobias said that it was, and went and lit the porch.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "story-1936-automatic": {
+  "title": "The last keeper",
+  "kind": "Story",
+  "year": 1936,
+  "place": "Lantern Harbor, Tidewrack County, Maine",
+  "people": ["tobias-quillfeather", "phineas-quillfeather"],
+  "says": "The lamp at Lantern Harbor was made automatic in 1936. Tobias packed the brass bell first and the plates second.",
+  "transcript": "A man came with a switch. He was very civil about it.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ },
+ "census-1841-marrowby": {
+  "title": "1841 census, a Hannibal Marrowby in Nether Fogwick",
+  "kind": "Census",
+  "year": 1841,
+  "place": "Nether Fogwick, Cornwall, England",
+  "people": ["hannibal-marrowby"],
+  "says": "A miner named Hannibal Marrowby, 23, was still in Cornwall in 1841, two years after the shared tree has him in America.",
+  "caution": "It may be another man of the same name.",
+  "transcript": "Marrowby, Hannibal, 23, Miner.",
+  "citation": "Invented for the demo. A real one says where the original is kept."
+ }
+}

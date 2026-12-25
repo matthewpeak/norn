@@ -1,0 +1,208 @@
+{
+ "about": "Everyone here is invented.",
+ "chapters": [
+  {
+   "title": "Four lines meet",
+   "when": "The whole tree",
+   "paragraphs": [
+    [
+     {
+      "say": "The lines are Quillfeather, Fjellhatt, O’Lantern and Vagalume.",
+      "is": "note"
+     },
+     {
+      "say": "They came from Cornwall, Norway, Ireland and the Azores, over about sixty years, and none of them had heard of the others.",
+      "is": "note"
+     }
+    ],
+    [
+     {
+      "say": "Everyone in this story is invented.",
+      "is": "note"
+     },
+     {
+      "say": "It is here to show what the tree can hold, until another family takes its place.",
+      "is": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "title": "The bell on the Kestrel",
+   "when": "1851 to 1874",
+   "focus": "petroc-quillfeather",
+   "record": "letter-1853-loveday",
+   "caption": "Loveday’s letter home, {later}.",
+   "paragraphs": [
+    [
+     {
+      "say": "[petroc-quillfeather|Petroc Quillfeather] was a miner of 42 when he reached Maine with [loveday-saltmarrow|Loveday] and their son [silas-quillfeather|Silas], 13.",
+      "is": "record",
+      "see": [["passengers-1851-kestrel", "Passenger list, 1851"]]
+     },
+     {
+      "say": "They brought a brass bell.",
+      "is": "record",
+      "see": [["will-1874-petroc", "Petroc’s will, 1874"]]
+     },
+     {
+      "say": "Why a miner should carry a bell across an ocean, nobody wrote down.",
+      "is": "open",
+      "by": "Not known"
+     }
+    ],
+    [
+     {
+      "say": "One night the ship’s lamps went out, and the passengers sat in the dark and told over the names of everyone they had left.",
+      "is": "record",
+      "see": [["letter-1853-loveday", "Loveday’s letter, 1853"]]
+     },
+     {
+      "say": "When Petroc died the bell went to Silas, “on condition that he rings it.”",
+      "is": "record",
+      "see": [["will-1874-petroc", "Petroc’s will, 1874"]]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "The blue trunk",
+   "when": "May 1869",
+   "focus": "torvald-fjellhatt",
+   "record": "church-1869-havskum",
+   "caption": "The minister’s note of who left Havskum, and with what.",
+   "paragraphs": [
+    [
+     {
+      "say": "[torvald-fjellhatt|Torvald Fjellhatt], [astrid-lundefugl|Astrid] and [oskar-fjellhatt|Oskar], who was 5, left Havskum on 3 May 1869 with a blue trunk and without the cow.",
+      "is": "record",
+      "see": [["church-1869-havskum", "Church book, 1869"]]
+     },
+     {
+      "say": "They probably went by way of Trondheim and Hull, as most did.",
+      "is": "likely",
+      "by": "How most traveled",
+      "why": "General history. No record of their route."
+     },
+     {
+      "say": "By 1900 three generations were on one farm in Wisconsin.",
+      "is": "record",
+      "see": [["census-1900-fjellhatt", "1900 census"]]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Fifty-one hours",
+   "when": "March 1888",
+   "focus": "phineas-quillfeather",
+   "record": "news-1888-fog",
+   "caption": "The Tidewrack Tattler, that Saturday.",
+   "paragraphs": [
+    [
+     {
+      "say": "The clockwork of the fog bell broke in the first hour.",
+      "is": "record",
+      "see": [["news-1888-fog", "Tidewrack Tattler"]]
+     },
+     {
+      "say": "[phineas-quillfeather|Phineas], who was 19, rang it by hand for two nights, and four schooners came in by the sound.",
+      "is": "record",
+      "see": [["news-1888-fog", "Tidewrack Tattler"]]
+     },
+     {
+      "say": "His father, [silas-quillfeather|Silas], kept the lamp.",
+      "is": "record",
+      "see": [["news-1888-fog", "Tidewrack Tattler"]]
+     }
+    ],
+    [
+     {
+      "say": "It was very likely Petroc’s bell.",
+      "is": "likely",
+      "by": "Not named in the paper",
+      "why": "The will of 1874 gives Silas a brass bell on condition that he rings it."
+     },
+     {
+      "say": "The family has always said so.",
+      "is": "account",
+      "by": "A family account"
+     }
+    ]
+   ]
+  },
+  {
+   "title": "One couple, two lines",
+   "when": "1775 to 1859",
+   "focus": "zebulon-thimblewick",
+   "paragraphs": [
+    [
+     {
+      "say": "[zebulon-thimblewick|Zebulon Thimblewick] and [experience-buttonwillow|Experience Buttonwillow] stand in the tree twice.",
+      "is": "note"
+     },
+     {
+      "say": "Their son [bartimaeus-thimblewick|Bartimaeus] and their daughter [verity-thimblewick|Verity] each had a child, and the two cousins, [jonah-thimblewick|Jonah] and [prudence-dumplingham|Prudence], married.",
+      "is": "account",
+      "by": "A shared tree"
+     }
+    ],
+    [
+     {
+      "say": "They are counted once.",
+      "is": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "title": "The new hat",
+   "when": "4 May 1912",
+   "focus": "joaquim-vagalume",
+   "record": "photo-joaquim",
+   "caption": "Joaquim that summer.",
+   "paragraphs": [
+    [
+     {
+      "say": "[joaquim-vagalume|Joaquim Vagalume] was 45 when he reached California with [beatriz-maresia|Beatriz] and [amaro-vagalume|Amaro], 14.",
+      "is": "record",
+      "see": [["passengers-1912-vagalume", "Passenger list, 1912"]]
+     },
+     {
+      "say": "It was the last crossing in the tree.",
+      "is": "note"
+     },
+     {
+      "say": "He is said to have bought the hat before he bought any food.",
+      "is": "account",
+      "by": "A family account"
+     }
+    ]
+   ]
+  },
+  {
+   "title": "How much of this is known?",
+   "evidence": true,
+   "paragraphs": [
+    [
+     {
+      "say": "Every link in the tree is marked with how well it is known.",
+      "is": "note"
+     },
+     {
+      "say": "Confirmed means that a record names it. Probable means that several records fit.",
+      "is": "note"
+     },
+     {
+      "say": "The others were copied from shared trees and still want a record.",
+      "is": "note"
+     },
+     {
+      "say": "Some of it will turn out to be wrong.",
+      "is": "note"
+     }
+    ]
+   ]
+  }
+ ]
+}

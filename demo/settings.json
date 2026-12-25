@@ -1,0 +1,33 @@
+{
+ "root": "wren-quillfeather",
+ "name": "Quillfeather",
+ "title": "Quillfeather family tree",
+ "description": "The invented Quillfeather family: a sample family tree with a woven tree, a fan, a globe of journeys, an archive of records, a timeline and a story. Nobody in it ever lived.",
+ "home": {
+  "inside": "In America",
+  "before": "Before America",
+  "box": [-180, -60, -30, 85],
+  "view": {
+   "lon": -97,
+   "lat": 41,
+   "span": 0.62
+  }
+ },
+ "globe": {
+  "lon": -50,
+  "lat": 32
+ },
+ "eras": [
+  {
+   "id": "civil-war",
+   "name": "Adults during the Civil War",
+   "year": 1861,
+   "until": 1865
+  },
+  {
+   "id": "steam",
+   "name": "Grown before the steamship",
+   "year": 1838
+  }
+ ]
+}

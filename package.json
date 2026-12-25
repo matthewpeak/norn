@@ -1,0 +1,20 @@
+{
+  "name": "norn",
+  "version": "0.1.0",
+  "description": "An interactive family tree: a woven tree, a fan, a globe of journeys, an archive of records, a timeline and a story.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "node builder/cli.mjs check",
+    "build": "node builder/cli.mjs build",
+    "start": "node builder/cli.mjs start",
+    "new": "node builder/cli.mjs new",
+    "format": "node builder/cli.mjs format",
+    "vercel": "bash app/tools/vercel.sh \"$PWD/site\"",
+    "test": "node --test"
+  },
+  "dependencies": { "esbuild": "0.28.2" },
+  "optionalDependencies": { "sharp": "0.35.6" }
+}

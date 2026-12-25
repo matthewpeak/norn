@@ -1,0 +1,3439 @@
+/* What the app adds to base.css and views.css. */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #06070a;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+#family-tree {
+  height: 100vh;
+  height: 100dvh;
+}
+#family-tree .ft-demo {
+  --serif: TreeSerif, "Iowan Old Style", Georgia, serif;
+  --top: env(safe-area-inset-top, 0px);
+  --foot: env(safe-area-inset-bottom, 0px);
+  border-radius: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+#family-tree .loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+#family-tree .fanstage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+#family-tree .fanstage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+#family-tree .fan-names {
+  cursor: grab;
+}
+#family-tree .fan-names:active {
+  cursor: grabbing;
+}
+#family-tree .fan-names:focus-visible {
+  outline: 2px solid var(--strong);
+  outline-offset: -4px;
+}
+#family-tree .ft-top {
+  padding-top: calc(var(--pad) + var(--top));
+}
+#family-tree .dock {
+  position: relative;
+  z-index: 3;
+  padding-bottom: max(var(--pad), var(--foot));
+}
+#family-tree .tools {
+  position: relative;
+  z-index: 3;
+}
+#family-tree .fan-mode .scene {
+  pointer-events: none;
+}
+#family-tree .fan-mode .scene > * {
+  pointer-events: auto;
+}
+#family-tree .fan-mode .mount,
+#family-tree .fan-mode .moment {
+  pointer-events: none;
+}
+#family-tree .fan-mode :is(.tools, .ft-top, .dock) {
+  pointer-events: none;
+}
+#family-tree .fan-mode :is(.tools, .ft-top, .dock) > * {
+  pointer-events: auto;
+}
+
+/* The fan runs under the bars, so they get a little shade to stay readable. */
+#family-tree .fan-mode .ft-space:before,
+#family-tree .fan-mode .ft-space:after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: calc(92px + var(--top));
+  background: linear-gradient(color-mix(in srgb, var(--bg) 94%, transparent) 30%, transparent);
+  pointer-events: none;
+}
+#family-tree .fan-mode .ft-space:after {
+  inset: auto 0 0;
+  height: 168px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 94%, transparent) 62%);
+}
+
+/* Current and Fan change places: the old drawing fades from over the new one. */
+#family-tree .ft-demo :is(.mount, .fanstage).leaving {
+  display: block !important;
+  z-index: 1;
+  pointer-events: none;
+  animation: leave 0.42s ease-out both;
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+/* A name can pass under the count of people, so it gets a ground of its own. */
+#family-tree .fan-mode .count-line {
+  padding: 0.3em 0.7em;
+  margin-inline: -0.7em -0.25em;
+  border-radius: calc(var(--radius) - 3px);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+}
+#family-tree .fan-mode .lines {
+  background: color-mix(in srgb, var(--panel) 84%, transparent);
+  border-radius: var(--radius);
+}
+#family-tree .ft-demo .brand {
+  min-height: 40px;
+}
+
+/* Top bar: the count of people, and beside it the way into groups. Both are one button. */
+#family-tree .ft-demo .scope {
+  height: var(--h);
+  padding: 0;
+  margin-left: 0.2em;
+  color: var(--muted);
+  gap: 0.95em;
+}
+#family-tree .ft-demo .scope:hover {
+  background: none;
+}
+#family-tree .count-line {
+  display: grid;
+  gap: 1px;
+  text-align: left;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+#family-tree .more {
+  font-size: 0.8em;
+}
+#family-tree .more:empty {
+  display: none;
+}
+#family-tree .pick {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  height: calc(var(--h) - 8px);
+  padding: 0 0.6em 0 0.85em;
+  color: var(--strong);
+  font-weight: 490;
+  background: var(--panel);
+  border-radius: calc(var(--radius) - 3px);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background 0.18s;
+}
+#family-tree .pick svg {
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+#family-tree .scope:is(:hover, [aria-expanded="true"]) .pick {
+  background: var(--pale);
+}
+#family-tree .scope[aria-expanded="true"] .pick svg {
+  transform: rotate(180deg);
+}
+#family-tree .ft-demo .lookup input {
+  outline: none;
+}
+#family-tree .lookup:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--muted);
+}
+#family-tree .matches {
+  max-height: min(66vh, 560px);
+  overflow: auto;
+  scrollbar-width: thin;
+  width: min(392px, 94cqw);
+  z-index: 9;
+}
+#family-tree .matches .head {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 0.9em 0.72em 0.35em;
+}
+#family-tree .matches .none {
+  padding: 1em 0.72em;
+  color: var(--muted);
+}
+#family-tree .ft-demo .matches button {
+  align-items: baseline;
+  min-height: 40px;
+  gap: 1em;
+}
+#family-tree .matches button > span:before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 3px;
+  border-radius: 3px;
+  margin-right: 0.62em;
+  vertical-align: middle;
+  background: var(--tone);
+}
+#family-tree .matches button[aria-selected="true"] {
+  background: var(--pale);
+}
+#family-tree .matches small {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  max-width: 45%;
+}
+#family-tree .configure {
+  width: 270px;
+  max-width: 270px;
+  z-index: 9;
+}
+#family-tree .configure label {
+  min-height: 30px;
+}
+#family-tree .configure select {
+  font: inherit;
+  color: var(--strong);
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  height: 40px;
+  padding: 0 0.5em;
+}
+#family-tree .ft-demo .configure input[type="checkbox"] {
+  appearance: none;
+  width: 42px;
+  height: 25px;
+  border-radius: 20px;
+  background: var(--pale);
+  box-shadow: inset 0 0 0 1px var(--line);
+  position: relative;
+  transition: background 0.2s;
+}
+#family-tree .configure input[type="checkbox"]:after {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 19px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+#family-tree .ft-demo .configure input[type="checkbox"]:checked {
+  background: var(--strong);
+}
+#family-tree .configure input[type="checkbox"]:checked:after {
+  transform: translateX(17px);
+  background: var(--bg);
+}
+#family-tree .configure p {
+  margin: 1.2em 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+#family-tree .fan-key {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+#family-tree .fan-key span:before {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  height: 3px;
+  margin-right: 0.7em;
+  vertical-align: middle;
+  border-radius: 3px;
+  background: var(--tone);
+}
+#family-tree .groupbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 0.75em;
+  margin: 8px var(--pad) 0;
+  height: 40px;
+  max-width: calc(100% - 2 * var(--pad));
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+#family-tree .ft-demo .groupname {
+  height: 100%;
+  padding-left: 1em;
+  font-weight: 520;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#family-tree .groupbar span {
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 0.94em;
+}
+#family-tree .ft-demo .groupoff {
+  height: 40px;
+  padding: 0 1em;
+  flex: none;
+  font-weight: 520;
+  box-shadow: inset 1px 0 0 var(--line);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+#family-tree .notice {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 6px 6px 6px 14px;
+  min-height: 44px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    var(--shadow);
+}
+#family-tree .ft-demo .notice button {
+  height: 40px;
+  padding: 0 1em;
+  background: var(--strong);
+  color: var(--bg);
+  font-weight: 510;
+  flex: none;
+}
+#family-tree .ft-demo .views button[aria-current="page"] {
+  background: var(--strong);
+  color: var(--bg);
+}
+#family-tree .moment.on-fan {
+  left: 0;
+  right: 0;
+  top: auto;
+  bottom: 0;
+  transform: none;
+  align-items: center;
+  text-align: center;
+}
+#family-tree .moment.on-fan:before {
+  inset: -14% 12%;
+}
+#family-tree .moment.on-fan span {
+  max-width: 34ch;
+}
+#family-tree .moment span {
+  text-wrap: balance;
+  line-height: 1.25;
+  margin-top: 0.2em;
+}
+
+/* Names in Current. The renderer measures them; this only keeps them readable. */
+.pc-ribbon .pc-people .pc-person {
+  font-size: max(12px, var(--fs));
+}
+.pc-ribbon .pc-person > small {
+  font-size: 12px;
+}
+
+/* Buttons and panels keep a 40px touch area even where they are drawn smaller. */
+@media (pointer: coarse) {
+  .pc-ribbon .pc-people .pc-person:after,
+  #family-tree .vx-pin:after,
+  #family-tree .vx-tag:after {
+    content: "";
+    position: absolute;
+    inset: -9px -2px;
+  }
+  /* These fill a frame that is itself 40px or more. The frame answers with them. */
+  #family-tree .ft-demo :is(.layouts button, .time .play, .time .year, .vx-line) {
+    position: relative;
+  }
+  #family-tree .ft-demo :is(.layouts button, .time .play, .time .year, .vx-line):after {
+    content: "";
+    position: absolute;
+    inset: -5px auto -5px 50%;
+    width: max(100%, 40px);
+    transform: translateX(-50%);
+  }
+  #family-tree .ft-demo .lookup input {
+    height: 100%;
+  }
+  #family-tree .track input {
+    inset: -5px 0;
+    height: calc(100% + 10px);
+  }
+  #family-tree .vx-timeline .vx-ruler {
+    bottom: -9px;
+    height: 41px;
+  }
+}
+#family-tree .ft-demo .lines button {
+  min-height: 40px;
+}
+
+/* Side panel */
+#family-tree aside {
+  --tone: #9ba8ba;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-top: calc(var(--pad) + var(--top));
+  margin-bottom: max(var(--pad), var(--foot));
+  width: clamp(330px, 31.6cqw, 452px);
+}
+#family-tree .grip-area {
+  display: none;
+}
+#family-tree .profile {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-bottom: 3em;
+}
+#family-tree .ft-demo .close {
+  width: 40px;
+  height: 40px;
+  right: 12px;
+  top: 12px;
+  z-index: 3;
+  background: color-mix(in srgb, var(--pale) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+#family-tree .ft-demo .face {
+  display: block;
+  width: calc(100% + 2.9em);
+  margin: -1.45em -1.45em 1.2em;
+  border-radius: 0;
+  position: relative;
+  overflow: hidden;
+  background: #0b0c10;
+}
+#family-tree .face img {
+  display: block;
+  width: 100%;
+  position: relative;
+  height: clamp(230px, 40vh, 420px);
+  object-fit: contain;
+}
+#family-tree .face span {
+  position: absolute;
+  inset: -30px;
+  background: center / cover;
+  filter: blur(26px) brightness(0.42) saturate(1.2);
+}
+#family-tree .day .face span {
+  filter: blur(26px) brightness(1.05) saturate(0.9);
+  opacity: 0.7;
+}
+#family-tree .face:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 13%;
+  background: linear-gradient(transparent, var(--panel));
+}
+#family-tree .profile h2 {
+  max-width: none;
+  padding-right: 48px;
+  outline: none;
+}
+#family-tree .face + h2 {
+  padding-right: 0;
+}
+#family-tree .profile h2:before {
+  content: "";
+  display: block;
+  width: 1.1em;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--tone);
+  box-shadow: 0 0 12px var(--tone);
+  margin-bottom: 0.5em;
+}
+#family-tree .proof {
+  margin-top: 1em;
+  padding-left: 0.9em;
+  border-left: 2px solid var(--proof);
+  display: grid;
+  gap: 2px;
+  line-height: 1.42;
+}
+#family-tree .proof strong {
+  color: var(--proof);
+  font-weight: 560;
+}
+#family-tree .proof span {
+  color: var(--muted);
+  font-size: 0.95em;
+}
+#family-tree .ft-demo .show {
+  min-height: 44px;
+}
+/* The record that proves a parent and child, and the tie itself pointed out in the tree. */
+#family-tree .proven {
+  margin: 0.4em 0 1.2em;
+  padding: 0 0 0 0.9em;
+  border-left: 2px solid var(--tone);
+}
+#family-tree .proven p {
+  margin: 0 0 0.7em;
+  line-height: 1.48;
+}
+/* How someone served, under their name in a list of veterans. */
+#family-tree .served {
+  margin: 0.2em 0 1.6em;
+}
+#family-tree .served strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25em;
+}
+#family-tree .served p {
+  margin-bottom: 0.45em;
+}
+#family-tree .kinrow:has(+ .served) {
+  border-bottom: 0;
+}
+#family-tree .tale.kin-served span {
+  display: block;
+}
+#family-tree .kin-served small {
+  display: block;
+}
+#family-tree .grouprow + .aside {
+  margin-top: 1.2em;
+}
+#family-tree .tie {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+#family-tree .tie > * {
+  transition: opacity 0.8s;
+}
+#family-tree .tie:not(.tie-on, .tie-still) .tie-veil {
+  opacity: 0;
+}
+#family-tree .tie-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), transparent 130px, var(--bg) 460px);
+  opacity: 0.62;
+}
+#family-tree .ft-demo svg.tie-light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#family-tree .tie-light path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+#family-tree .tie-on path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.5, 0, 0.2, 1);
+}
+#family-tree .tie-still path {
+  stroke-dashoffset: 0;
+}
+#family-tree .tie-glow {
+  stroke: color-mix(in srgb, var(--tone) 22%, transparent);
+  stroke-width: 22;
+}
+#family-tree .tie-strand {
+  stroke: var(--tone);
+  stroke-width: 6;
+}
+#family-tree .tie-core {
+  stroke: #fff;
+  stroke-width: 2;
+}
+#family-tree .day .tie-core {
+  stroke: #12131b;
+}
+#family-tree .tie-end {
+  fill: #fff;
+  stroke: var(--tone);
+  stroke-width: 2.5;
+}
+#family-tree :is(.pc-person, .pc-pin):not(.off) {
+  transition: opacity 0.6s;
+}
+#family-tree .tie-hush :is(.pc-person, .pc-pin):not(.linked) {
+  opacity: 0.32;
+}
+#family-tree .pc-ribbon .tie {
+  z-index: 0;
+}
+#family-tree .tie-words {
+  padding: 8px 14px 9px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 45%, transparent);
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: 330px;
+  display: grid;
+  gap: 3px;
+  text-align: center;
+  opacity: 0;
+}
+#family-tree .tie-said .tie-words {
+  opacity: 1;
+}
+#family-tree .tie-words q {
+  font: 400 clamp(20px, 1.9cqw, 28px) / 1.16 var(--serif);
+  color: var(--strong);
+  quotes: "“" "”";
+  text-wrap: balance;
+}
+#family-tree .tie-words small {
+  color: var(--muted);
+  font-size: 13px;
+}
+#family-tree .tie-out > * {
+  opacity: 0 !important;
+}
+#family-tree .tie-soon > * {
+  transition-duration: 0.18s;
+}
+#family-tree .tie-still > * {
+  transition: none;
+}
+#family-tree .ft-demo .tabs {
+  position: sticky;
+  top: -1.45em;
+  background: var(--panel);
+  z-index: 2;
+}
+#family-tree .ft-demo .tabs button {
+  min-height: 44px;
+  gap: 0.4em;
+}
+#family-tree .ft-demo .tabs button[aria-selected="true"] {
+  color: var(--strong);
+  border-color: var(--strong);
+}
+#family-tree .tabs small {
+  font-size: 0.86em;
+  color: var(--muted);
+}
+#family-tree .profile .lead {
+  font-size: 1.12em;
+  line-height: 1.5;
+}
+#family-tree .profile .aside {
+  color: var(--muted);
+}
+#family-tree .profile .warn {
+  background: color-mix(in srgb, #ff6789 14%, var(--panel));
+  padding: 0.8em 1em;
+  border-radius: 8px;
+  margin-top: 1.2em;
+}
+#family-tree .ft-demo .warn button {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: normal;
+  font-weight: 540;
+}
+#family-tree .ft-demo .tale {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  padding: 0.9em 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+#family-tree .tale strong {
+  display: block;
+  font-weight: 560;
+  font-size: 1.06em;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+#family-tree .tale span {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0.4em 0;
+  line-height: 1.5;
+}
+#family-tree .ft-demo .tale:hover {
+  background: none;
+}
+#family-tree .ft-demo .tale:hover strong {
+  color: var(--tone);
+}
+#family-tree .tale small {
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+#family-tree :is(.facts, .sibs) {
+  margin: 0 0 1em;
+  padding: 0;
+  list-style: none;
+}
+#family-tree :is(.facts, .sibs) li {
+  padding: 0.55em 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.48;
+}
+#family-tree .links {
+  --tone: #9ba8ba;
+}
+#family-tree .ft-demo .links button {
+  min-height: 34px;
+  font-size: 0.94em;
+  padding: 0.36em 0.7em;
+}
+#family-tree .item > small {
+  flex: 0 0 31%;
+}
+#family-tree .ft-demo .kinrow,
+#family-tree .ft-demo .recrow {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.9em;
+  text-align: left;
+  white-space: normal;
+  min-height: 52px;
+  padding: 0.55em 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+#family-tree .ft-demo :is(.kinrow, .recrow, .item, .group):hover {
+  background: none;
+  color: color-mix(in srgb, var(--tone, #9ba8ba) 70%, var(--strong));
+}
+#family-tree .kinrow i {
+  width: 3px;
+  align-self: stretch;
+  min-height: 30px;
+  border-radius: 3px;
+  background: var(--tone);
+}
+#family-tree .kinrow img {
+  width: 40px;
+  height: 46px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border-radius: 6px;
+}
+#family-tree :is(.kinrow, .recrow, .group) span {
+  font-weight: 500;
+  line-height: 1.3;
+}
+#family-tree :is(.kinrow, .recrow, .group) small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 2px;
+}
+#family-tree .recthumb {
+  flex: none;
+  width: 62px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+}
+#family-tree .recthumb .cv-pages {
+  display: none;
+}
+#family-tree .recthumb .cv {
+  width: min(62px, calc(74px * var(--a, 0.75)));
+}
+#family-tree .ft-demo .group {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.9em;
+  text-align: left;
+  white-space: normal;
+  min-height: 48px;
+  padding: 0.5em 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+#family-tree .group > span {
+  flex: 1;
+}
+#family-tree .group .mix {
+  display: flex;
+  gap: 2px;
+  width: 64px;
+  height: 4px;
+  flex: none;
+}
+#family-tree .mix u {
+  border-radius: 3px;
+  min-width: 3px;
+  background: var(--line-tone);
+}
+/* A row shows the group. Its number lists the people behind it. */
+#family-tree .grouprow {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
+}
+#family-tree .ft-demo .grouprow .group {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 0;
+}
+#family-tree .ft-demo .howmany {
+  flex: none;
+  min-width: 64px;
+  min-height: 48px;
+  justify-content: flex-end;
+  gap: 0.2em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+#family-tree .howmany svg {
+  width: 1em;
+  height: 1em;
+  color: var(--muted);
+}
+#family-tree .ft-demo .howmany:hover {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#family-tree .ft-demo .allgroups {
+  min-height: 40px;
+  margin: -0.5em 0 0.3em -0.3em;
+  padding-right: 0.6em;
+  color: var(--muted);
+}
+/* On a profile it stands above the photograph. */
+#family-tree .ft-demo .allgroups + .face {
+  margin-top: 6px;
+}
+#family-tree .allgroups svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+#family-tree .who h2:before {
+  display: none;
+}
+#family-tree .who .kin {
+  margin-bottom: 1em;
+}
+#family-tree .who h3 small {
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 0.3em;
+  font-variant-numeric: tabular-nums;
+}
+#family-tree .group:is([aria-pressed="true"], [aria-current]) > span {
+  font-weight: 640;
+}
+#family-tree .group:is([aria-pressed="true"], [aria-current]):before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--strong);
+}
+#family-tree [data-line="0"] {
+  --line-tone: var(--line-0);
+}
+#family-tree [data-line="1"] {
+  --line-tone: var(--line-1);
+}
+#family-tree [data-line="2"] {
+  --line-tone: var(--line-2);
+}
+#family-tree [data-line="3"] {
+  --line-tone: var(--line-3);
+}
+#family-tree [data-line="n"] {
+  --line-tone: #c3cbd9;
+}
+#family-tree .day [data-line="0"] {
+  --line-tone: var(--line-0-day);
+}
+#family-tree .day [data-line="1"] {
+  --line-tone: var(--line-1-day);
+}
+#family-tree .day [data-line="2"] {
+  --line-tone: var(--line-2-day);
+}
+#family-tree .day [data-line="3"] {
+  --line-tone: var(--line-3-day);
+}
+#family-tree .day [data-line="n"] {
+  --line-tone: #4b5261;
+}
+
+/* Covers: a real picture, or the record's own words in type. */
+#family-tree .cv {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  aspect-ratio: var(--a, 0.75);
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  text-align: left;
+  white-space: normal;
+  letter-spacing: 0;
+  color: #1c2128;
+  --paper: #dfe3e4;
+  --edge: #8d9aa6;
+  background: var(--paper);
+}
+#family-tree .cv[data-tone="0"] {
+  --paper: #d3dee4;
+  --edge: #2a63a8;
+}
+#family-tree .cv[data-tone="1"] {
+  --paper: #d6decd;
+  --edge: #1f7a62;
+}
+#family-tree .cv[data-tone="2"] {
+  --paper: #e7d9d2;
+  --edge: #a8324f;
+}
+#family-tree .cv[data-tone="3"] {
+  --paper: #e8dcc2;
+  --edge: #a4620e;
+}
+#family-tree .cv:is(.cv-type, .cv-mount, .cv-wait) {
+  background:
+    radial-gradient(ellipse 92% 80% at 34% 12%, #ffffff52, transparent 70%),
+    linear-gradient(160deg, transparent 58%, #00000014),
+    var(--paper);
+}
+#family-tree .cv span {
+  display: block;
+}
+#family-tree .cv-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#family-tree .cv-probe {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+/* The card is the container its type is measured against, so the padding sits one level in. */
+#family-tree .cv .cv-in {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 9cqw 9cqw 8cqw;
+}
+#family-tree .cv .cv-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 4cqw;
+  font: 500 4.9cqw/1.2 var(--face);
+  color: #1c2128c9;
+  padding-bottom: 3.6cqw;
+  border-bottom: max(1px, 0.7cqw) solid var(--edge);
+}
+#family-tree .cv .cv-title {
+  font: 400 var(--ts, 9cqw) / 1.04 var(--serif);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+#family-tree .cv-type .cv-title,
+#family-tree .cv-wait .cv-title {
+  margin: 6cqw 0 5cqw;
+}
+#family-tree .cv .cv-words {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  font: 400 4.9cqw/1.42 var(--face);
+  color: #1c2128d6;
+  -webkit-mask-image: linear-gradient(#000 84%, transparent);
+  mask-image: linear-gradient(#000 84%, transparent);
+}
+#family-tree .cv .cv-quote {
+  font: 400 6.1cqw/1.24 var(--serif);
+}
+#family-tree .cv .cv-quote:before {
+  content: "“";
+}
+#family-tree .cv .cv-quote:after {
+  content: "”";
+}
+#family-tree .cv .cv-who {
+  font: 500 4.7cqw/1.25 var(--face);
+  color: #1c2128;
+  margin-top: 4cqw;
+}
+#family-tree .cv-mount .cv-in {
+  padding: 7cqw;
+}
+#family-tree .cv-strips {
+  display: grid !important;
+  gap: 1.4cqw;
+}
+#family-tree .cv-strip {
+  width: 100%;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 1px #0000001c;
+}
+#family-tree .cv-mount .cv-label {
+  margin-top: auto;
+  padding-top: 5cqw;
+}
+#family-tree .cv-mount .cv-kind {
+  font: 500 4.7cqw/1.3 var(--face);
+  color: var(--edge);
+  white-space: pre-wrap;
+  margin-bottom: 1.6cqw;
+}
+#family-tree .cv-mount .cv-title {
+  --ts: 8.8cqw;
+}
+#family-tree .cv-mount .cv-who {
+  margin-top: 2.6cqw;
+  color: #1c2128b8;
+}
+#family-tree .cv .cv-pages {
+  position: absolute;
+  right: 4cqw;
+  top: 4cqw;
+  font: 500 max(4.4cqw, 11px) / 1 var(--face);
+  padding: 0.5em 0.65em;
+  border-radius: 99px;
+  background: #0b0d12d9;
+  color: #f6f8fc;
+}
+
+/* Map additions */
+#family-tree .vx-map .vx-pin {
+  left: 0;
+  top: 0;
+  font-size: clamp(12px, 1.1cqw, 17px);
+  white-space: nowrap;
+}
+#family-tree .vx-map .vx-pin.vx-chosen {
+  background: var(--strong);
+  color: var(--bg);
+  font-weight: 620;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--vx) 24%, transparent);
+}
+/* Names that are not part of the chosen journey stay in the background. */
+#family-tree .vx-map .vx-pin {
+  animation: vx-appear 0.28s ease-out;
+}
+#family-tree .vx-map .vx-pin.vx-faint:not(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--v-soft);
+  font-weight: 450;
+}
+#family-tree .vx-map .vx-pin.vx-faint .mk {
+  opacity: 0.7;
+}
+@keyframes vx-appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #family-tree .vx-map .vx-pin {
+    animation: none;
+  }
+}
+#family-tree .vx-map.vx-still .vx-pin {
+  animation: none;
+}
+#family-tree .vx-map .vx-info {
+  max-width: min(64%, 660px);
+}
+#family-tree .vx-map .vx-name {
+  min-height: 40px;
+  align-items: center;
+}
+#family-tree .vx-party {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  margin-top: 0.3em;
+  color: var(--muted);
+}
+#family-tree .ft-demo .vx-party button {
+  color: var(--strong);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--vx) 70%, transparent);
+  text-underline-offset: 4px;
+  min-height: 28px;
+  position: relative;
+}
+#family-tree .vx-party button:after {
+  content: "";
+  position: absolute;
+  inset: -6px -3px;
+}
+#family-tree .vx-fine {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 0.4em;
+  max-width: 60ch;
+}
+/* How firmly a place is known. Filled: documented. Broken ring: only the area. Hollow: not proven. */
+#family-tree .mk {
+  --mk: var(--vx, var(--tone, #9ba8ba));
+  flex: none;
+  display: inline-block;
+  position: relative;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  margin: 0 4px;
+  border-radius: 50%;
+  border: 2px solid var(--mk);
+}
+#family-tree .mk-known {
+  background: var(--mk);
+}
+#family-tree .mk-area {
+  width: 6px;
+  height: 6px;
+  margin: 0 5.5px;
+  background: var(--mk);
+}
+#family-tree :is(.mk-area, .mk-wide):after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1.4px dashed var(--mk);
+  border-radius: 50%;
+}
+#family-tree .mk-wide {
+  width: 8px;
+  height: 8px;
+  margin: 0 4.5px;
+}
+#family-tree .mk-wide:after {
+  inset: -6.5px;
+}
+#family-tree :is(.mk-line, .mk-dash) {
+  width: 17px;
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: 2px solid var(--mk);
+  border-radius: 0;
+}
+#family-tree .mk-dash {
+  border-top-style: dashed;
+}
+#family-tree .ft-demo .vx-map .vx-pin {
+  gap: 0;
+}
+#family-tree .vx-map .vx-pin .mk {
+  margin: 0 0.6em 0 1px;
+}
+#family-tree .vx-map .vx-pin .mk-area {
+  margin: 0 0.85em 0 4px;
+}
+#family-tree .vx-map .vx-pin .mk-area:after {
+  inset: -5.4px;
+}
+#family-tree .vx-map .vx-pin.vx-chosen .mk {
+  --mk: var(--bg);
+}
+#family-tree .vx-ends {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
+#family-tree .ft-demo .vx-end {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 46px;
+  text-align: left;
+  white-space: normal;
+  color: var(--strong);
+}
+#family-tree .ft-demo .vx-end[hidden] {
+  display: none;
+}
+#family-tree .vx-end strong {
+  display: block;
+  font-weight: 540;
+  font-size: clamp(13px, 1.25cqw, 19px);
+  line-height: 1.3;
+  text-decoration: underline dotted color-mix(in srgb, var(--strong) 45%, transparent);
+  text-underline-offset: 4px;
+}
+#family-tree .vx-end:hover strong,
+#family-tree .vx-end[aria-expanded="true"] strong {
+  text-decoration-style: solid;
+  text-decoration-color: var(--vx);
+}
+#family-tree .vx-end small {
+  display: block;
+  color: var(--v-soft);
+  font-size: clamp(12px, 1.04cqw, 15px);
+  line-height: 1.4;
+}
+#family-tree .ft-demo .vx-legend {
+  --mk: var(--v-soft);
+  position: absolute;
+  z-index: 3;
+  top: calc(3% + 50px);
+  left: var(--v-pad);
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 4px;
+  gap: 0;
+  color: var(--v-soft);
+  font-size: 12px;
+  white-space: nowrap;
+}
+#family-tree .vx-legend .mk {
+  --mk: currentColor;
+  margin-right: 7px;
+}
+#family-tree .vx-legend .mk:not(:first-child) {
+  margin-left: 17px;
+}
+#family-tree .vx-legend .mk-area {
+  margin-right: 10px;
+}
+#family-tree .vx-legend:hover {
+  color: var(--strong);
+  background: none;
+}
+#family-tree .vx-tip {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(330px, calc(100% - 16px));
+  padding: 0.85em 1em 0.95em;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--strong);
+  box-shadow:
+    inset 0 0 0 1px var(--v-border),
+    0 14px 40px #0006;
+  font-size: 13px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+#family-tree .vx-tip[hidden] {
+  display: none;
+}
+#family-tree .vx-tip > strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+#family-tree .vx-tip > small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+#family-tree .vx-tip p {
+  margin: 0.55em 0 0;
+}
+#family-tree .vx-tip .vx-tip-row {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 0.9em;
+}
+#family-tree .vx-tip-row .mk {
+  --mk: currentColor;
+  margin: 0;
+}
+#family-tree .vx-tip-row span {
+  justify-self: stretch;
+}
+#family-tree .profile .unsure {
+  color: var(--muted);
+  font-size: 0.94em;
+  line-height: 1.45;
+  margin: 0 0 0.8em;
+  padding-left: 0.85em;
+  border-left: 1.5px dashed color-mix(in srgb, var(--tone) 70%, transparent);
+}
+#family-tree .profile .item:has(+ .unsure) {
+  border-bottom: 0;
+}
+#family-tree .profile .item .mk {
+  margin-right: 0.6em;
+  vertical-align: 0;
+}
+#family-tree .ft-demo .vx-map .vx-name:disabled {
+  opacity: 1;
+}
+#family-tree .ft-demo .vx-way {
+  display: block;
+  width: max-content;
+  margin-top: 0.8em;
+  background: var(--strong);
+  color: var(--bg);
+}
+#family-tree .ft-demo .vx-way[hidden] {
+  display: none;
+}
+#family-tree .vx-scope {
+  position: absolute;
+  z-index: 3;
+  top: 3%;
+  left: var(--v-pad);
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--v-glass);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--v-border);
+  backdrop-filter: blur(12px);
+}
+#family-tree .ft-demo .vx-scope button {
+  height: 40px;
+  padding: 0 0.95em;
+  color: var(--muted);
+}
+#family-tree .ft-demo .vx-scope button[aria-pressed="true"] {
+  background: var(--pale);
+  color: var(--strong);
+}
+#family-tree .vx-scope small {
+  font-size: 0.9em;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+#family-tree .vx-place-count,
+#family-tree .rd-spot {
+  color: var(--v-soft, var(--muted));
+  font-variant-numeric: tabular-nums;
+  min-width: 4.6em;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Records additions */
+/* Each card keeps the shape of its picture. Cards further back stand further away, so they never
+   cut through each other, and a veil of the background sets them behind the one in front. */
+#family-tree .vx-view .vx-sheetbtn {
+  width: min(calc(var(--vw-card) * var(--wf, 1)), 87cqw);
+  aspect-ratio: var(--a, 0.75);
+  background: none;
+  transform: translate(-50%, -50%)
+    translate3d(calc(var(--vw-card) * var(--v-distance) * var(--v-step)), var(--v-rise), var(--v-back, 0)) rotateZ(var(--v-roll))
+    rotateY(var(--v-yaw)) scale(var(--v-size));
+  filter: none;
+  transition: transform 0.62s cubic-bezier(0.22, 0.8, 0.2, 1);
+  box-shadow: none;
+}
+/* The part of a card that floats. The button around it stays still, so it is easy to hit. */
+#family-tree .vx-view .vx-sheetbtn .vx-lift {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 2px;
+  will-change: transform;
+  box-shadow:
+    0 1px 2px #000a,
+    calc(var(--v-side, 0) * -5px) 5px 9px #0008,
+    calc(var(--v-side, 0) * -16px) 26px 46px -6px #000b;
+}
+#family-tree .vx-view .vx-sheetbtn[aria-pressed="true"] .vx-lift {
+  box-shadow:
+    0 1px 2px #000b,
+    0 6px 14px #000a,
+    0 34px 70px -8px #000d,
+    0 0 90px color-mix(in srgb, var(--vx) 17%, transparent);
+}
+#family-tree .day .vx-view .vx-sheetbtn .vx-lift {
+  box-shadow:
+    0 0 0 1px #1b202b12,
+    0 2px 4px #1b202b30,
+    calc(var(--v-side, 0) * -10px) 20px 38px -8px #1b202b4d;
+}
+#family-tree .day .vx-view .vx-sheetbtn[aria-pressed="true"] .vx-lift {
+  box-shadow:
+    0 0 0 1px #1b202b14,
+    0 3px 7px #1b202b38,
+    0 30px 60px -10px #1b202b73;
+}
+#family-tree .vx-lift:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: var(--bg);
+  opacity: var(--v-shade, 0);
+  box-shadow: inset 0 0 0 1px #ffffff2b;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+#family-tree .day .vx-lift:after {
+  opacity: calc(var(--v-shade, 0) * 0.78);
+  box-shadow: none;
+}
+#family-tree .vx-view .vx-sheetbtn:hover {
+  background: none;
+  filter: none;
+}
+#family-tree .vx-view .vx-sheetbtn:not([aria-pressed="true"]):hover .vx-lift:after {
+  opacity: calc(var(--v-shade, 0) * 0.45);
+}
+#family-tree .vx-rail {
+  overflow-x: clip;
+}
+/* Under a finger the cards are exactly where it puts them. */
+#family-tree .vx-held :is(.vx-sheetbtn, .vx-lift:after) {
+  transition: none;
+}
+#family-tree .vx-held {
+  cursor: grabbing;
+}
+#family-tree .vx-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0 0.9em;
+  min-width: 0;
+}
+#family-tree .vx-whole {
+  color: var(--muted);
+  font-size: max(var(--v-aux), 13px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* What the year leaves in view, what has no date, and what comes later. */
+#family-tree .vx-parts {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px var(--v-pad) 0;
+  z-index: 2;
+  font-size: 13px;
+}
+#family-tree .vx-pair {
+  display: flex;
+  background: var(--panel);
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px var(--v-border);
+}
+#family-tree .ft-demo .vx-parts button {
+  min-height: 40px;
+  padding: 0 0.95em;
+  gap: 0.55em;
+  color: var(--muted);
+}
+#family-tree .ft-demo .vx-pair button[aria-pressed="true"] {
+  color: var(--strong);
+  background: var(--pale);
+}
+#family-tree .vx-pair small {
+  font-size: 1em;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+#family-tree .ft-demo .vx-later {
+  text-decoration: underline 1px color-mix(in srgb, var(--strong) 35%, transparent);
+  text-underline-offset: 4px;
+}
+#family-tree .vx-grid .vx-part {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 560;
+  font-size: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5em;
+}
+#family-tree .vx-grid .vx-cell ~ .vx-part {
+  margin-top: 18px;
+}
+#family-tree .vx-part :is(small, span) {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+#family-tree .vx-modes {
+  display: flex;
+  background: var(--panel);
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px var(--v-border);
+}
+#family-tree .ft-demo .vx-modes button {
+  width: var(--v-button);
+  height: var(--v-button);
+  color: var(--muted);
+}
+#family-tree .ft-demo .vx-modes button[aria-pressed="true"] {
+  color: var(--strong);
+  background: var(--pale);
+}
+#family-tree .vx-modes svg {
+  width: 20px;
+  height: 20px;
+}
+#family-tree .vx-view .vx-types {
+  max-width: 46cqw;
+  font-size: max(var(--v-aux), 13px);
+}
+#family-tree .vx-docname.vx-long {
+  font-size: clamp(17px, 1.75cqw, 30px);
+}
+#family-tree .vx-docname {
+  text-wrap: balance;
+}
+#family-tree .vx-docmeta {
+  white-space: pre-wrap;
+  text-align: center;
+}
+#family-tree .vx-recfoot {
+  width: clamp(280px, 56cqw, 820px);
+  padding: 0 56px;
+  min-height: 78px;
+  align-content: center;
+}
+#family-tree .vx-recfoot .vx-buttons button {
+  align-self: center;
+}
+#family-tree .vx-spot {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+#family-tree .vx-empty {
+  z-index: 1;
+  align-content: center;
+  gap: 14px;
+}
+#family-tree .vx-grid {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(43cqw, 190px), 1fr));
+  align-content: start;
+  gap: 26px clamp(14px, 2cqw, 34px);
+  padding: 18px var(--v-pad) 40px;
+  margin-top: 8px;
+}
+#family-tree .ft-demo .vx-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  text-align: left;
+  white-space: normal;
+  content-visibility: auto;
+  contain-intrinsic-size: 200px 290px;
+  border-radius: 2px;
+}
+#family-tree .ft-demo .vx-cell:hover {
+  background: none;
+}
+#family-tree .vx-frame {
+  width: 100%;
+  aspect-ratio: 0.94;
+  display: grid;
+  place-items: end start;
+  margin-bottom: 6px;
+  container-type: size;
+}
+#family-tree .vx-frame .cv {
+  width: min(100cqw, calc(100cqh * var(--a, 0.75)));
+  box-shadow: 0 8px 24px #0007;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#family-tree .day .vx-frame .cv {
+  box-shadow: 0 6px 18px #1b202b2e;
+}
+#family-tree .vx-cell:hover .cv {
+  transform: translateY(-4px);
+}
+#family-tree .vx-cell-name {
+  font-weight: 520;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-size: max(1em, 14px);
+}
+#family-tree .vx-cell .vx-docmeta {
+  font-size: 12px;
+  text-align: left;
+}
+
+/* The opened record */
+#family-tree .reader {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  background:
+    radial-gradient(ellipse 62% 60% at 30% 46%, color-mix(in srgb, var(--vx) 9%, transparent), transparent), var(--bg);
+  --v-soft: color-mix(in srgb, var(--strong) 83%, transparent);
+  --v-border: color-mix(in srgb, var(--strong) 16%, transparent);
+  --v-glass: color-mix(in srgb, var(--panel) 85%, transparent);
+  --v-button: 40px;
+  --v-aux: clamp(13px, 1.1cqw, 16px);
+}
+#family-tree .rd-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  padding: 2px var(--pad) 8px;
+}
+#family-tree .ft-demo .rd-back {
+  height: 40px;
+  padding: 0 1em 0 0.8em;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--v-border);
+  white-space: pre;
+}
+#family-tree .rd-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.36fr) minmax(320px, 1fr);
+  gap: clamp(18px, 3.4cqw, 64px);
+  padding: 0 clamp(14px, 3.4cqw, 64px) 0 var(--pad);
+}
+#family-tree .rd-holder {
+  min-height: 0;
+  position: relative;
+  padding-bottom: 6px;
+}
+#family-tree .rd-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+#family-tree .rd-view {
+  position: absolute;
+  inset: 0 0 48px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -3px;
+}
+#family-tree .rd-view:active {
+  cursor: grabbing;
+}
+#family-tree .rd-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  max-height: none;
+  transform-origin: 0 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  box-shadow: 0 10px 50px #000a;
+  transition: opacity 0.2s;
+}
+#family-tree .day .rd-img {
+  box-shadow: 0 8px 34px #1b202b40;
+}
+/* The buttons have their own row, so they never cover the picture. */
+#family-tree .rd-strip {
+  position: absolute;
+  inset: auto 0 0;
+  height: 48px;
+  padding: 4px 6px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#family-tree .rd-tools,
+#family-tree .rd-pages {
+  display: flex;
+  gap: 2px;
+  background: var(--panel);
+  border-radius: var(--radius);
+}
+#family-tree .rd-tools {
+  margin-left: auto;
+}
+#family-tree .ft-demo :is(.rd-tools, .rd-pages) button {
+  width: 42px;
+  height: 42px;
+}
+#family-tree .ft-demo .rd-pages button[aria-pressed="true"] {
+  background: var(--strong);
+  color: var(--bg);
+  font-weight: 560;
+}
+#family-tree .rd-hint {
+  padding: 0 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  pointer-events: none;
+}
+#family-tree .rd-stage.rd-full {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  border-radius: 0;
+  background: var(--bg);
+}
+#family-tree .rd-full .rd-view {
+  inset: var(--top) 0 calc(54px + var(--foot));
+}
+#family-tree .rd-full .rd-strip {
+  height: calc(54px + var(--foot));
+  padding: 0 10px var(--foot);
+}
+#family-tree .rd-cover {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+#family-tree .rd-cover .cv {
+  width: min(74cqw, 70cqh);
+  box-shadow: 0 16px 60px #000a;
+}
+#family-tree .rd-text {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  outline: none;
+  padding: clamp(6px, 6cqh, 60px) 6px 60px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+#family-tree .rd-text:before,
+#family-tree .rd-text:after {
+  content: "";
+  flex: 1 0 0;
+}
+#family-tree .rd-text .vx-eye {
+  font:
+    500 clamp(12px, 1.04cqw, 15px) / 1.4 Menlo,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--v-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.73em;
+}
+/* By whose account: the fine words say it wherever they have room. */
+#family-tree .vx-how {
+  white-space: pre-wrap;
+}
+#family-tree .vx-by {
+  display: none;
+}
+#family-tree .vx-eye:before {
+  content: "";
+  flex: none;
+  width: 1.86em;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--vx);
+  box-shadow: 0 0 11px var(--vx);
+}
+#family-tree .rd-title {
+  font: 550 clamp(25px, 3.1cqw, 50px) / 1.08 var(--face);
+  letter-spacing: -0.048em;
+  margin: 0.36em 0 0.2em;
+  text-wrap: balance;
+}
+#family-tree .rd-title.vx-long {
+  font-size: clamp(22px, 2.3cqw, 36px);
+  letter-spacing: -0.038em;
+}
+#family-tree .rd-text .vx-place {
+  color: var(--v-soft);
+  font-size: clamp(14px, 1.25cqw, 18px);
+}
+#family-tree .rd-text .vx-copy {
+  font-size: clamp(16px, 1.36cqw, 20px);
+  line-height: 1.52;
+  color: var(--v-soft);
+  margin: 1em 0 0;
+  max-width: 60ch;
+}
+#family-tree :is(.reader, .profile, .story) .vx-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 1.4em;
+}
+#family-tree .ft-demo .vx-jump {
+  min-height: 42px;
+  padding: 0 1.05em;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--strong) 20%, transparent);
+  font-weight: 490;
+}
+#family-tree .ft-demo .reader .vx-jump:first-child {
+  background: var(--strong);
+  color: var(--bg);
+}
+#family-tree .rd-text h3 {
+  margin: 2em 0 0.6em;
+}
+#family-tree .rd-quote {
+  margin: 0;
+  max-width: 34em;
+  font: 400 clamp(20px, 1.75cqw, 27px) / 1.36 var(--serif);
+  letter-spacing: 0.002em;
+  white-space: pre-wrap;
+  color: var(--strong);
+  padding-left: 0.85em;
+  border-left: 2px solid color-mix(in srgb, var(--vx) 80%, transparent);
+}
+#family-tree .rd-caution {
+  display: grid;
+  gap: 3px;
+  margin: 1.8em 0 0;
+  padding: 0.85em 1em;
+  border-radius: 9px;
+  background: color-mix(in srgb, #ffbb53 11%, var(--panel));
+  line-height: 1.48;
+  max-width: 62ch;
+}
+#family-tree .rd-caution strong {
+  font-weight: 560;
+}
+#family-tree .rd-people {
+  width: 100%;
+  display: grid;
+  gap: 0;
+}
+#family-tree .ft-demo .rd-person {
+  display: grid;
+  justify-content: start;
+  justify-items: start;
+  gap: 1px;
+  width: 100%;
+  padding: 0.6em 0 0.6em 0.95em;
+  text-align: left;
+  white-space: normal;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  min-height: 52px;
+  align-content: center;
+}
+#family-tree .rd-person:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--vx);
+}
+#family-tree .rd-person strong {
+  font-weight: 520;
+}
+#family-tree .rd-person small {
+  color: var(--muted);
+  font-size: 0.93em;
+}
+#family-tree .rd-source {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 62ch;
+  overflow-wrap: anywhere;
+}
+/* A passage on the scan: an outline over the picture, and the rest of the page held back. */
+#family-tree .ft-demo svg.rd-marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+#family-tree .rd-veil {
+  fill: #06070a;
+  fill-rule: evenodd;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+#family-tree .rd-veiled .rd-veil {
+  opacity: 0.5;
+}
+#family-tree .rd-outline {
+  fill: none;
+  stroke: color-mix(in srgb, var(--mark) 78%, transparent);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  transition:
+    opacity 0.4s,
+    stroke-width 0.2s;
+}
+#family-tree .rd-outline.rd-near {
+  stroke: var(--mark);
+  stroke-width: 2.25;
+  fill: color-mix(in srgb, var(--mark) 9%, transparent);
+}
+#family-tree .rd-veiled .rd-outline {
+  opacity: 0;
+}
+#family-tree .rd-veiled .rd-outline.rd-on {
+  opacity: 1;
+  stroke: var(--vx);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  animation: rd-draw 0.9s 0.42s cubic-bezier(0.45, 0, 0.2, 1) backwards;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--vx) 55%, transparent));
+}
+@keyframes rd-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* On the pale paper the darker day tone of each family reads best, in either theme. */
+#family-tree .rd-stage {
+  --mark: color-mix(in srgb, var(--vx) 58%, #10231d);
+}
+#family-tree .rd-view.rd-over {
+  cursor: pointer !important;
+}
+#family-tree .rd-proof {
+  width: 100%;
+  max-width: 60ch;
+  margin-top: 1.5em;
+}
+#family-tree .rd-shows strong {
+  display: block;
+  font-weight: 560;
+  font-size: clamp(18px, 1.6cqw, 23px);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+#family-tree .rd-shows p {
+  margin: 0.5em 0 0;
+  font-size: clamp(15px, 1.25cqw, 18px);
+  line-height: 1.5;
+  color: var(--v-soft);
+}
+#family-tree .reader .rd-proof .vx-links {
+  margin-top: 1em;
+}
+#family-tree .rd-passages {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 1.1em;
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--v-border);
+}
+#family-tree .ft-demo .rd-passages button {
+  min-height: 40px;
+  padding: 0 0.95em;
+  color: var(--muted);
+  font-size: 14px;
+}
+#family-tree .ft-demo .rd-passages button[aria-pressed="true"] {
+  color: var(--strong);
+  background: var(--pale);
+  box-shadow: inset 0 -2px 0 var(--vx);
+}
+#family-tree .rd-proof ~ .vx-links .vx-jump:first-child:first-child {
+  background: none;
+  color: var(--strong);
+}
+/* The matching words are touched with color, and sweep to full color when they are shown. */
+#family-tree .rd-run {
+  cursor: pointer;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: linear-gradient(color-mix(in srgb, var(--vx) 26%, transparent) 0 0) 0 0 / 0% 100% no-repeat;
+  text-decoration: underline 1px color-mix(in srgb, var(--vx) 70%, transparent);
+  text-underline-offset: 0.2em;
+  transition:
+    background-size 0.8s 0.35s cubic-bezier(0.3, 0, 0.2, 1),
+    color 0.5s;
+}
+#family-tree .rd-run:hover {
+  text-decoration-thickness: 2px;
+}
+#family-tree .rd-run:focus-visible {
+  outline: 2px solid var(--vx);
+  outline-offset: 2px;
+}
+#family-tree .rd-quote {
+  transition: color 0.5s;
+}
+#family-tree .rd-close .rd-quote {
+  color: color-mix(in srgb, var(--strong) 52%, var(--bg));
+}
+#family-tree .rd-close .rd-run.rd-on {
+  color: var(--strong);
+  background-size: 100% 100%;
+}
+#family-tree .rd-close > :not(.vx-eye, .rd-title, .rd-proof, .rd-quote) {
+  display: none;
+}
+/* The transcript becomes a window that opens at the words being shown. */
+#family-tree .rd-close .rd-quote {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 6em;
+  margin-top: 1.6em;
+  overflow: auto;
+  scrollbar-width: thin;
+  -webkit-mask-image: linear-gradient(transparent, #000 16px calc(100% - 16px), transparent);
+  mask-image: linear-gradient(transparent, #000 16px calc(100% - 16px), transparent);
+}
+#family-tree .rd-close > :not(.rd-quote) {
+  flex-shrink: 0;
+}
+#family-tree .rd-text.rd-close {
+  padding-bottom: 20px;
+}
+#family-tree .rd-slices {
+  width: 100%;
+  margin-top: 1.2em;
+  display: none;
+}
+
+/* Timeline additions */
+/* A fixed height with room for a title of two lines, so the graph stays still as events go by. */
+#family-tree .vx-thead .vx-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  height: calc(4.95cqw + 54px);
+}
+#family-tree .vx-thead .vx-name {
+  display: block;
+  text-wrap: balance;
+}
+#family-tree .vx-thead .vx-name:not(:disabled):after {
+  margin-left: 0.5em;
+  vertical-align: 0.4em;
+  line-height: 0;
+}
+#family-tree .vx-hint {
+  font-size: 12.5px;
+}
+#family-tree .vx-view .vx-tag {
+  left: 0;
+  top: 0;
+  animation: tag-in 0.24s ease-out;
+}
+@media (pointer: coarse) {
+  #family-tree .vx-view .vx-tag:after {
+    inset: -11px -2px;
+  }
+}
+#family-tree .vx-still .vx-tag {
+  animation: none;
+}
+@keyframes tag-in {
+  from {
+    opacity: 0;
+  }
+}
+/* The year keeps its height while it is empty, so the graph is measured, and painted, once. */
+#family-tree .vx-thead .vx-year {
+  min-height: 1em;
+}
+#family-tree .vx-steps {
+  position: relative;
+  flex: none;
+  margin-left: auto;
+}
+#family-tree .vx-steps .vx-buttons {
+  justify-content: flex-end;
+}
+#family-tree .vx-ahead {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  font-size: 12.5px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--muted);
+}
+#family-tree .vx-steps button {
+  transition: opacity 0.2s;
+}
+#family-tree .vx-steps button[aria-disabled="true"] {
+  opacity: 0.36;
+  cursor: default;
+  background: var(--v-glass);
+  color: var(--strong);
+}
+#family-tree .ft-demo .vx-keys .vx-line {
+  min-height: 40px;
+  margin-block: -12px;
+  gap: 0;
+  background: none;
+  color: inherit;
+  transition: opacity 0.2s;
+}
+#family-tree .ft-demo .vx-keys .vx-line:is(:hover, [aria-pressed="true"]) {
+  background: none;
+  color: var(--strong);
+}
+#family-tree .vx-keys:has([aria-pressed="true"]) .vx-line[aria-pressed="false"] {
+  opacity: 0.5;
+}
+/* On Timeline this year is the cursor, not only the last year in view. */
+#family-tree .ft-demo.vx-dated[data-screen="Timeline"] .year:before {
+  content: "Year";
+}
+/* A phone held upright: the year and the steps share the first line, and the words have the whole
+   width below. Two lines are always kept for the headline, so the graph rarely changes size. */
+@container (max-width: 650px) and (min-height: 301px) {
+  #family-tree .vx-timeline .vx-thead {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  #family-tree .vx-timeline .vx-thead .vx-info {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: flex-start;
+    gap: 3px;
+    height: auto;
+    min-height: calc(2 * 1.15 * 15px + 24px);
+  }
+  #family-tree .vx-timeline .vx-thead .vx-name {
+    font-size: 15px;
+    text-wrap: pretty;
+  }
+  #family-tree .vx-timeline .vx-steps {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #family-tree .vx-timeline .vx-ahead {
+    position: static;
+    order: -1;
+  }
+}
+/* A phone on its side: the year and the title share one line, and the graph gets the rest. */
+@container (max-height: 300px) {
+  #family-tree .vx-timeline .vx-thead {
+    height: 44px;
+    padding-block: 0;
+    gap: 14px;
+  }
+  #family-tree .vx-thead .vx-year {
+    font-size: 27px;
+  }
+  #family-tree .vx-timeline .vx-thead .vx-info {
+    flex: 1;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    height: 44px;
+    min-height: 0;
+  }
+  #family-tree .vx-timeline .vx-thead :is(.vx-name, .vx-place) {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* A long headline takes a second line in the same row, so nothing it says is cut off. */
+  #family-tree .vx-timeline .vx-thead .vx-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    min-height: 0;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.2;
+    text-align: left;
+  }
+  #family-tree .vx-timeline .vx-thead .vx-place {
+    flex: 0 40 auto;
+    font-size: 12px;
+  }
+  #family-tree .vx-timeline :is(.vx-eye, .vx-ahead, .vx-key) {
+    display: none;
+  }
+}
+@container (max-width: 465px) {
+  #family-tree .vx-ahead {
+    font-size: 12px;
+  }
+  #family-tree .vx-ahead span {
+    display: none;
+  }
+}
+
+/* Story */
+#family-tree .story {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+}
+/* Out of sight the long page keeps its layout, so coming back to it costs nothing. */
+@supports (content-visibility: hidden) {
+  #family-tree .story[hidden]:not(.ps-held) {
+    display: block !important;
+    content-visibility: hidden;
+    translate: 0 -200%;
+  }
+}
+#family-tree .st-thread {
+  position: absolute;
+  top: 0;
+  width: 96px;
+  height: 100%;
+  pointer-events: none;
+}
+#family-tree .st-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  outline: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 26px calc(100% - 34px), transparent);
+  mask-image: linear-gradient(transparent, #000 26px calc(100% - 34px), transparent);
+}
+#family-tree .st-layout {
+  display: grid;
+  grid-template-columns: clamp(190px, 19cqw, 290px) minmax(0, 1fr);
+  gap: clamp(90px, 11cqw, 190px);
+  padding: 0 clamp(24px, 5cqw, 96px) 40vh var(--pad);
+  max-width: 1640px;
+  margin: 0 auto;
+}
+#family-tree .st-rail {
+  position: sticky;
+  top: 26px;
+  align-self: start;
+  max-height: calc(100cqh - 40px);
+  max-height: calc(100dvh - 210px);
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 10px 0 30px;
+}
+#family-tree .ft-demo :is(.st-rail, .st-sheet) button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  padding: 0.55em 0.9em;
+  color: var(--muted);
+  line-height: 1.25;
+  position: relative;
+  min-height: 40px;
+}
+#family-tree :is(.st-rail, .st-sheet) small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+#family-tree :is(.st-rail, .st-sheet) button[aria-current="true"] {
+  color: var(--strong);
+}
+#family-tree :is(.st-rail, .st-sheet) button[aria-current="true"]:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  bottom: 0.7em;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--line-tone);
+  box-shadow: 0 0 10px var(--line-tone);
+}
+#family-tree .st-chapter {
+  --vx: var(--line-tone);
+  padding: clamp(44px, 9vh, 120px) 0 clamp(30px, 6vh, 80px);
+}
+#family-tree .st-chapter .vx-eye {
+  font:
+    500 clamp(12px, 1.02cqw, 15px) / 1.4 Menlo,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: color-mix(in srgb, var(--strong) 83%, transparent);
+  display: flex;
+  align-items: center;
+  gap: 0.73em;
+}
+#family-tree .story h2 {
+  font: 550 clamp(34px, 5.1cqw, 84px) / 1.01 var(--face);
+  letter-spacing: -0.058em;
+  margin: 0.24em 0 0;
+  max-width: 15em;
+  text-wrap: balance;
+  outline: none;
+}
+#family-tree .st-chapter:first-child h2 {
+  font-size: clamp(46px, 7.4cqw, 128px);
+}
+#family-tree .st-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: clamp(28px, 4.4cqw, 78px);
+  margin-top: clamp(20px, 3.4vh, 42px);
+  align-items: start;
+}
+#family-tree .st-body.st-alone,
+#family-tree .st-body:has(.st-strip) {
+  grid-template-columns: minmax(0, 1fr);
+}
+#family-tree .st-copy > p {
+  font-size: clamp(18px, 1.55cqw, 24px);
+  line-height: 1.55;
+  letter-spacing: -0.012em;
+  margin: 0 0 1em;
+  max-width: 33em;
+  color: color-mix(in srgb, var(--strong) 88%, transparent);
+}
+#family-tree .ft-demo .st-name {
+  display: inline;
+  white-space: normal;
+  text-align: left;
+  font-weight: 560;
+  color: var(--strong);
+  border-radius: 3px;
+  text-decoration: underline;
+  text-decoration-color: var(--line-tone);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+#family-tree .ft-demo .st-name:hover {
+  background: color-mix(in srgb, var(--line-tone) 20%, transparent);
+}
+/* What stands behind a sentence. Plain, quieter or slanted words, then a few words and a link. */
+#family-tree .st-say {
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+#family-tree :is([data-is="likely"], [data-is="open"]) .st-say {
+  color: color-mix(in srgb, var(--strong) 64%, transparent);
+}
+#family-tree [data-is="account"] .st-say {
+  font-style: italic;
+}
+#family-tree .st-run:has(.st-see:is(:hover, :focus-visible)) .st-say {
+  background: color-mix(in srgb, var(--line-tone) 15%, transparent);
+  box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--line-tone) 15%, transparent);
+}
+#family-tree .st-src {
+  font-size: max(13px, 0.64em);
+  letter-spacing: 0;
+  color: var(--muted);
+  word-spacing: 0.4em;
+}
+#family-tree .st-src > * {
+  word-spacing: 0;
+}
+#family-tree .st-tag {
+  white-space: nowrap;
+}
+#family-tree .ft-demo .st-see {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  position: relative;
+  min-height: 0;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  border-radius: 3px;
+}
+#family-tree .ft-demo .st-see:before {
+  content: "";
+  position: absolute;
+  inset: 50% -0.3em auto;
+  height: 40px;
+  min-width: 40px;
+  transform: translateY(-50%);
+}
+#family-tree .ft-demo .st-see:hover {
+  background: none;
+  color: var(--strong);
+}
+#family-tree .st-see span {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--line-tone) 55%, transparent);
+  text-underline-offset: 3px;
+}
+#family-tree .st-chapter :is(.st-see, .st-key-see) svg {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+  align-self: center;
+  fill: none;
+  stroke: var(--line-tone);
+  stroke-width: 1.7;
+}
+#family-tree .ft-demo .st-copy .vx-jump {
+  white-space: normal;
+  text-align: left;
+  max-width: 100%;
+}
+#family-tree .st-key {
+  margin-top: 2em;
+  max-width: 40em;
+  color: var(--muted);
+  font-size: 15px;
+}
+#family-tree .st-key p {
+  margin: 0.35em 0;
+}
+#family-tree .st-key [data-is="record"] .st-say,
+#family-tree .st-key [data-is="account"] .st-say {
+  color: var(--strong);
+}
+#family-tree .st-key-see svg {
+  vertical-align: -0.15em;
+  margin-right: 0.4em;
+}
+#family-tree .st-figure .st-note {
+  margin: 0 0 0.35em;
+  max-width: 30em;
+  line-height: 1.4;
+  text-wrap: pretty;
+  color: var(--strong);
+}
+#family-tree .st-figure .st-note ~ .st-open {
+  color: var(--muted);
+}
+#family-tree .st-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 1.5em;
+}
+#family-tree .ft-demo .st-person {
+  gap: 0.75em;
+  padding: 6px 14px 6px 6px;
+  min-height: 52px;
+  text-align: left;
+  background: color-mix(in srgb, var(--line-tone) 10%, var(--panel));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line-tone) 22%, transparent);
+  border-radius: var(--radius);
+}
+#family-tree .st-person:not(:has(img)) {
+  padding-left: 14px;
+}
+#family-tree .ft-demo .st-person:hover {
+  background: color-mix(in srgb, var(--line-tone) 22%, var(--panel));
+}
+#family-tree .st-person img {
+  width: 40px;
+  height: 46px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border-radius: 7px;
+}
+#family-tree .st-person strong {
+  display: block;
+  font-weight: 540;
+}
+#family-tree .st-person small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+#family-tree .st-figure {
+  margin: 0;
+  min-width: 0;
+}
+#family-tree .ft-demo .st-picture {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 3px;
+  background: none;
+  cursor: zoom-in;
+}
+#family-tree .st-picture img {
+  display: block;
+  max-width: 100%;
+  max-height: min(66vh, 720px);
+  border-radius: 3px;
+  box-shadow:
+    0 20px 70px #000b,
+    0 0 90px color-mix(in srgb, var(--vx) 13%, transparent);
+}
+#family-tree .day .st-picture img {
+  box-shadow: 0 14px 44px #1b202b38;
+}
+#family-tree .st-strip .st-picture {
+  width: 100%;
+}
+#family-tree .st-strip .cv-strips {
+  gap: 5px;
+}
+#family-tree .st-figure figcaption {
+  margin-top: 0.9em;
+  display: grid;
+  justify-items: start;
+}
+#family-tree .ft-demo .st-open {
+  white-space: normal;
+  text-align: left;
+  min-height: 34px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+#family-tree .ft-demo .st-open:hover {
+  background: none;
+  color: var(--line-tone);
+}
+#family-tree .st-figure small {
+  color: var(--muted);
+}
+#family-tree .st-quote {
+  margin: 0;
+  font: 400 clamp(25px, 2.75cqw, 46px) / 1.17 var(--serif);
+  letter-spacing: -0.008em;
+  text-wrap: pretty;
+  color: var(--strong);
+}
+#family-tree .st-quote:not(.st-told):before {
+  content: "“";
+}
+#family-tree .st-quote:not(.st-told):after {
+  content: "”";
+}
+#family-tree .st-families {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(12px, 2cqw, 34px);
+  margin-top: 2.2em;
+}
+#family-tree .ft-demo .st-families button {
+  display: block;
+  text-align: left;
+  white-space: normal;
+  padding: 0.9em 0;
+  border-radius: 0;
+  position: relative;
+  padding-top: 1.1em;
+}
+#family-tree .st-families button:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line-tone);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--line-tone) 70%, transparent);
+}
+#family-tree .ft-demo .st-families button:hover {
+  background: none;
+}
+#family-tree .st-families strong {
+  display: block;
+  font: 550 clamp(24px, 2.7cqw, 46px) / 1.1 var(--face);
+  letter-spacing: -0.05em;
+}
+#family-tree .st-families small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+#family-tree .st-bars {
+  display: grid;
+  margin: 1.8em 0 1em;
+  max-width: 620px;
+}
+#family-tree .ft-demo .st-bars button {
+  display: grid;
+  min-height: 40px;
+  text-align: left;
+  justify-content: stretch;
+  justify-items: start;
+  grid-template-columns: 8.6em 1fr 2.6em;
+  align-items: center;
+  gap: 14px;
+}
+#family-tree .ft-demo .st-bars button:hover {
+  background: none;
+}
+#family-tree .st-bars button:hover :is(span, b) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#family-tree .st-copy .st-counted {
+  color: var(--muted);
+  font-size: 0.8em;
+}
+#family-tree .st-bars i {
+  height: 6px;
+  border-radius: 6px;
+  min-width: 4px;
+  background: #a4acba;
+}
+#family-tree .st-bars i[data-status="Confirmed"] {
+  background: #50ebc2;
+  box-shadow: 0 0 16px #50ebc288;
+}
+#family-tree .st-bars i[data-status="Probable"] {
+  background: #65acff;
+  box-shadow: 0 0 16px #65acff88;
+}
+#family-tree .st-bars i[data-status="Conflict"] {
+  background: #ff6789;
+}
+#family-tree .st-bars b {
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+#family-tree .st-shorts {
+  padding-top: clamp(70px, 14vh, 170px);
+}
+#family-tree .st-shorts header p {
+  color: var(--muted);
+  font-size: clamp(15px, 1.2cqw, 19px);
+  margin: 0.8em 0 0;
+}
+#family-tree .story h3.st-period {
+  font: 550 clamp(24px, 2.4cqw, 40px) / 1 var(--face);
+  letter-spacing: -0.04em;
+  margin: 2.2em 0 0.5em;
+  color: var(--muted);
+}
+#family-tree .ft-demo .st-item {
+  display: grid;
+  grid-template-columns: clamp(50px, 6.6cqw, 116px) minmax(0, 1fr) auto;
+  gap: clamp(10px, 1.6cqw, 28px);
+  width: 100%;
+  align-items: start;
+  justify-content: start;
+  text-align: left;
+  white-space: normal;
+  padding: clamp(15px, 1.5cqw, 26px) 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+#family-tree .ft-demo .st-item:hover {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--line-tone) 9%, transparent), transparent 70%);
+}
+#family-tree .st-year {
+  font: 510 clamp(18px, 1.85cqw, 31px) / 1.1 var(--face);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--line-tone);
+}
+#family-tree .st-item-text strong {
+  display: block;
+  font-weight: 550;
+  font-size: clamp(17px, 1.6cqw, 27px);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+#family-tree .st-item-text > span {
+  display: block;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0.45em 0 0.4em;
+  max-width: 64ch;
+  font-size: clamp(15px, 1.1cqw, 17px);
+}
+#family-tree .st-item-text small {
+  color: color-mix(in srgb, var(--line-tone) 70%, var(--strong));
+  font-size: 13px;
+}
+#family-tree .st-item img {
+  width: clamp(62px, 7.6cqw, 128px);
+  height: clamp(62px, 6.4cqw, 104px);
+  object-fit: cover;
+  object-position: 30% 20%;
+  border-radius: 4px;
+}
+#family-tree .st-none {
+  color: var(--muted);
+  padding: 20vh 0;
+}
+#family-tree .ft-demo .st-jump {
+  display: none;
+}
+#family-tree .st-sheet {
+  position: absolute;
+  z-index: 4;
+  inset: 54px var(--pad) auto;
+  max-height: 72%;
+  overflow: auto;
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 20px 60px #000a;
+  padding: 7px;
+}
+@container (max-width: 1120px) {
+  #family-tree .st-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: clamp(46px, 13cqw, 130px);
+    padding-right: clamp(18px, 4cqw, 60px);
+  }
+  #family-tree .st-rail {
+    display: none;
+  }
+  #family-tree .ft-demo .st-jump {
+    display: flex;
+    position: absolute;
+    z-index: 4;
+    top: 4px;
+    left: var(--pad);
+    right: var(--pad);
+    height: 42px;
+    padding: 0 0.7em 0 1em;
+    justify-content: flex-start;
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    backdrop-filter: blur(14px);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  #family-tree .st-jump-n {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  #family-tree .st-jump-name {
+    flex: 1;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 510;
+  }
+  #family-tree .st-scroll {
+    top: 46px;
+  }
+}
+@container (max-aspect-ratio: 1/1) and (min-width: 651px) {
+  #family-tree .vx-view .vx-rail {
+    --vw-card: min(43cqw, 46cqh);
+    --v-step: 0.86;
+  }
+}
+@container (max-width: 760px) {
+  #family-tree .st-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #family-tree .st-families {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 20px;
+  }
+  #family-tree .st-picture img {
+    max-height: 44vh;
+  }
+  #family-tree .st-figure:has(.st-picture) {
+    order: -1;
+  }
+}
+@container (max-aspect-ratio: 21/20) or (max-width: 480px) {
+  #family-tree .rd-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+  #family-tree .rd-holder {
+    flex: none;
+    padding: 0;
+  }
+  #family-tree .rd-stage {
+    border-radius: 0;
+  }
+  #family-tree .rd-words .rd-holder {
+    display: none;
+  }
+  #family-tree .rd-text {
+    flex: 1;
+    padding: 16px var(--pad) 64px;
+  }
+  #family-tree .rd-text:before,
+  #family-tree .rd-text:after {
+    display: none;
+  }
+  #family-tree .rd-slices:not([hidden]) {
+    display: block;
+  }
+  /* The picture, what it shows and the words themselves share one screen. */
+  #family-tree .rd-close :is(.vx-eye, .rd-title) {
+    display: none;
+  }
+  #family-tree .rd-close .rd-proof {
+    margin-top: 0;
+  }
+  #family-tree .rd-close .rd-quote {
+    flex: 1 1 0;
+    min-height: 4.4em;
+    margin-top: 0.8em;
+    font-size: 18px;
+  }
+  #family-tree .rd-close .rd-passages {
+    margin-bottom: 0.7em;
+  }
+  #family-tree .rd-close .rd-shows p {
+    font-size: 15px;
+    line-height: 1.42;
+    margin-top: 0.3em;
+  }
+  #family-tree .reader .rd-close .rd-proof .vx-links {
+    margin-top: 0.75em;
+  }
+  #family-tree .tie-words {
+    max-width: 190px;
+  }
+  #family-tree .rd-text.rd-close {
+    padding: 12px var(--pad) 8px;
+  }
+  #family-tree .rd-slices .cv-strips {
+    gap: 5px;
+  }
+}
+
+@container (max-width: 1130px) {
+  #family-tree .more {
+    display: none;
+  }
+  /* The bar below names the group and its count. A long name needs the room. */
+  #family-tree .ft-demo:is(.grouped, .long-name) .count-line {
+    display: none;
+  }
+}
+/* Phone */
+@container (max-width: 635px) {
+  #family-tree .ft-demo .scope .count-line {
+    display: none;
+  }
+  #family-tree .ft-demo .scope {
+    margin: 0 0 0 4px;
+  }
+  #family-tree .ft-demo .lookup input::placeholder {
+    font-size: 13px;
+  }
+  #family-tree .pick {
+    height: var(--h);
+    padding: 0 7px 0 10px;
+    gap: 3px;
+    border-radius: var(--radius);
+  }
+  #family-tree .pick svg {
+    width: 14px;
+    height: 14px;
+  }
+  #family-tree .ft-demo .views {
+    height: 49px;
+  }
+  #family-tree .groupbar {
+    align-self: stretch;
+  }
+  /* A plain block, so that a name too long for the bar ends in an ellipsis. */
+  #family-tree .ft-demo .groupname {
+    flex: 1;
+    display: block;
+    text-align: left;
+  }
+  #family-tree .vx-scope {
+    top: 1%;
+    left: 9px;
+  }
+  #family-tree .ft-demo .vx-scope button {
+    padding: 0 0.72em;
+    font-size: 12.5px;
+  }
+  #family-tree .vx-map .vx-info {
+    max-width: calc(100% - 2 * var(--v-pad));
+    bottom: 54px;
+  }
+  #family-tree .vx-map .vx-name {
+    font-size: 25px;
+  }
+  #family-tree .vx-map .vx-place {
+    font-size: 13.5px;
+  }
+  #family-tree .vx-map > .vx-buttons:not(.vx-magnify) {
+    bottom: 6px;
+    right: 9px;
+  }
+  #family-tree .vx-map .vx-credit {
+    bottom: 18px;
+    max-width: 44%;
+    line-height: 1.25;
+  }
+  #family-tree .vx-view .vx-recbar {
+    padding: 4px var(--v-pad) 0;
+    gap: 8px;
+  }
+  #family-tree .vx-view .vx-rec-title {
+    font-size: 18px;
+    white-space: nowrap;
+  }
+  /* Reading gets the height that the playback bar would take. */
+  #family-tree .ft-demo[data-screen="Story"] .time,
+  #family-tree .ft-demo.record-open .time {
+    display: none;
+  }
+  #family-tree .vx-view .vx-rail {
+    --vw-card: min(74cqw, 60cqh);
+    --v-step: 0.84;
+  }
+  #family-tree .vx-thead .vx-name:after {
+    display: none;
+  }
+  #family-tree .vx-view .vx-types {
+    max-width: 38cqw;
+    padding-inline: 8px;
+  }
+  #family-tree .vx-heading {
+    flex-direction: column;
+    gap: 1px;
+  }
+  #family-tree .vx-whole {
+    font-size: 12.5px;
+  }
+  #family-tree .vx-recfoot {
+    width: 100%;
+    padding: 0 60px;
+  }
+  #family-tree .vx-recfoot .vx-buttons {
+    inset: 0 10px;
+  }
+  #family-tree .vx-docname.vx-long {
+    font-size: 16px;
+  }
+}
+@container (max-width: 465px) {
+  #family-tree .vx-map .vx-eye {
+    letter-spacing: 0.05em;
+  }
+  /* On a phone the words lie over the globe, so it darkens behind them, as high as they reach. */
+  #family-tree .vx-map:after {
+    background: linear-gradient(
+      0deg,
+      var(--bg) 12%,
+      color-mix(in srgb, var(--bg) 80%, transparent) calc(var(--vx-foot, 0px) * 0.7),
+      color-mix(in srgb, var(--bg) 62%, transparent) calc(var(--vx-foot, 0px) - 12px),
+      transparent calc(var(--vx-foot, 0px) + 34px)
+    );
+  }
+}
+@container (max-width: 710px) and (min-height: 481px) {
+  #family-tree .ft-demo > aside {
+    inset: auto 0 0 0;
+    height: var(--sheet, 52%);
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 20px 20px 0 0;
+    padding-bottom: var(--foot);
+    animation: rise 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  #family-tree .grip-area {
+    display: grid;
+    place-items: center;
+    flex: none;
+    height: 26px;
+    touch-action: none;
+    cursor: grab;
+  }
+  #family-tree .ft-demo .grip {
+    width: 100%;
+    height: 26px;
+  }
+  #family-tree .grip:before {
+    content: "";
+    width: 42px;
+    height: 4px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--strong) 30%, transparent);
+  }
+  #family-tree .ft-demo .grip:hover {
+    background: none;
+  }
+  #family-tree .profile {
+    padding: 8px 18px 64px;
+  }
+  #family-tree .ft-demo .close {
+    top: 16px;
+  }
+  #family-tree .ft-demo .tabs {
+    top: -8px;
+  }
+  #family-tree .ft-demo .face {
+    width: 104px;
+    float: left;
+    margin: 0 16px 10px 0;
+    border-radius: 12px;
+  }
+  #family-tree .face img {
+    height: 124px;
+    object-fit: cover;
+    object-position: 50% 12%;
+  }
+  #family-tree .face span {
+    display: none;
+  }
+  #family-tree .face:after {
+    display: none;
+  }
+  #family-tree .face + h2 {
+    padding-right: 46px;
+  }
+  #family-tree .face ~ .show {
+    clear: both;
+  }
+  #family-tree .face ~ .proof {
+    clear: both;
+    margin-top: 0;
+    padding-top: 0;
+  }
+  #family-tree .ft-demo.sheet:has(aside:not([hidden])) .ft-space {
+    opacity: 1;
+  }
+  #family-tree .face + h2:before {
+    display: none !important;
+  }
+  #family-tree .ft-demo.sheet:not(.on-tree) .ft-space:after,
+  #family-tree .ft-demo.sheet.record-open .ft-space:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+    pointer-events: none;
+  }
+  /* The tree stays in view above the sheet instead of behind it. */
+  #family-tree .ft-demo.sheet.on-tree:not(.record-open) :is(.tools, .dock) {
+    display: none;
+  }
+  #family-tree .ft-demo.sheet.on-tree:not(.record-open) .ft-space {
+    padding-bottom: calc(var(--sheet, 52cqh) - 8px);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(34%);
+    opacity: 0;
+  }
+}
+@container (max-width: 372px) {
+  #family-tree .lookup {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  #family-tree .ft-demo .lookup svg {
+    display: block;
+  }
+  #family-tree .ft-demo .lookup:not(:focus-within) input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+}
+@media (max-height: 520px) {
+  #family-tree .vx-thead {
+    padding-block: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #family-tree * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* In the light theme the inverted canvases are a touch cooler than the page. Soft edges hide the join. */
+#family-tree .day .pc-gl,
+#family-tree .day .vx-threads {
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(transparent, #000 34px calc(100% - 34px), transparent), linear-gradient(90deg, transparent, #000 26px calc(100% - 26px), transparent);
+  mask-image: linear-gradient(transparent, #000 34px calc(100% - 34px), transparent), linear-gradient(90deg, transparent, #000 26px calc(100% - 26px), transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+#family-tree .day .vx-threads {
+  -webkit-mask-image: linear-gradient(transparent, #000 24px);
+  mask-image: linear-gradient(transparent, #000 24px);
+}
+@container (max-width: 710px) {
+  #family-tree .ft-demo.day > aside {
+    box-shadow:
+      0 -1px 0 #2427311a,
+      0 -14px 44px #16122718;
+  }
+}
+
+/* The tree fades into the page instead of stopping at an edge when it is close. */
+#family-tree .mount:before,
+#family-tree .mount:after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 26px;
+  background: linear-gradient(var(--bg), transparent);
+  pointer-events: none;
+}
+#family-tree .mount:after {
+  inset: auto 0 0;
+  background: linear-gradient(transparent, var(--bg));
+}
+
+#family-tree .profile .came { margin-top: 24px; }
+#family-tree .profile .came summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; list-style: none; }
+#family-tree .profile .came summary::-webkit-details-marker { display: none; }
+#family-tree .profile .came summary::before { content: "+"; width: 14px; opacity: .6; font-weight: 400; }
+#family-tree .profile .came[open] summary::before { content: "−"; }
+
+/* A passage from one view to the next: src/passage.js. The old view stays in place while it fades. */
+#family-tree .ps-held {
+  position: absolute !important;
+  inset: auto;
+  z-index: -1 !important;
+  margin: 0;
+  pointer-events: none;
+  animation: none;
+}
+#family-tree aside.ps-held {
+  z-index: 8 !important;
+}
+#family-tree .ps-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+}
+#family-tree .ps-layer :is(canvas, div, span, img) {
+  position: absolute;
+  transform-origin: 0 0;
+}
+#family-tree .ps-layer span {
+  box-sizing: border-box;
+}
+#family-tree .ps-layer .ps-tag {
+  padding: 6px 9px;
+  margin: -14px 0 0 -9px;
+  border-radius: 6px;
+  background: var(--strong);
+  color: var(--bg);
+  font: 600 13px/16px var(--face);
+  white-space: nowrap;
+}
+/* The moment the tree was opened from. On a phone it has a row of its own, below the names. */
+#family-tree .told .notice span {
+  text-wrap: balance;
+  line-height: 1.3;
+}
+@container (max-width: 710px) and (min-height: 481px) {
+  #family-tree .told .scene {
+    margin-bottom: 68px;
+  }
+  #family-tree .told .notice {
+    bottom: -62px;
+    width: calc(100% - 20px);
+    max-width: none;
+    justify-content: space-between;
+  }
+}
+#family-tree .ft-demo .vx-see {
+  align-self: center;
+  margin: 3px 0;
+  background: var(--v-glass);
+  color: var(--strong);
+  box-shadow: inset 0 0 0 1px var(--v-border);
+}
+
+/* Who is looking: the control in the settings, the page behind it, and the card on a first visit. */
+#family-tree .ft-demo .seen-as {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 0.8em;
+  padding: 0.5em 0 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  gap: 0.5em;
+}
+#family-tree .seen-as b {
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 520;
+}
+#family-tree .seen-as svg {
+  width: 1em;
+  height: 1em;
+  color: var(--muted);
+}
+#family-tree .fits {
+  margin: 0.5em 0 0;
+}
+#family-tree .links .unnamed {
+  align-self: center;
+  color: var(--muted);
+  font-size: 0.94em;
+  padding: 0 0.3em;
+}
+#family-tree .manythere {
+  align-self: center;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  padding-right: 1em;
+}
+#family-tree .whois h2 {
+  text-wrap: balance;
+}
+#family-tree .ft-demo .linkto {
+  flex: none;
+  width: 44px;
+  min-height: 48px;
+  color: var(--muted);
+}
+#family-tree .linkto svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+#family-tree .linkbox {
+  padding: 0.6em 0;
+}
+#family-tree .linkbox p {
+  margin: 0;
+}
+#family-tree .ft-demo .whois :is(input, select) {
+  font: inherit;
+  font-size: max(16px, 1em);
+  color: var(--strong);
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  height: 44px;
+  padding: 0 0.7em;
+  min-width: 0;
+}
+#family-tree .ft-demo .whois :is(.find, .linkbox input) {
+  width: 100%;
+  margin: 0.3em 0 0.5em;
+  appearance: none;
+}
+#family-tree .either {
+  display: flex;
+  gap: 3px;
+  margin: 1.1em 0 0.5em;
+  padding: 3px;
+  background: var(--pale);
+  border-radius: 10px;
+}
+#family-tree .ft-demo .either button {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 0.5em;
+  color: var(--muted);
+  border-radius: 8px;
+}
+#family-tree .ft-demo .either button[aria-pressed="true"] {
+  background: var(--panel);
+  color: var(--strong);
+  font-weight: 520;
+}
+#family-tree .whois label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+  margin-top: 0.9em;
+}
+#family-tree .whois label input {
+  flex: 0 1 58%;
+}
+/* As wide as its longest choice. */
+#family-tree .whois label select {
+  flex: 0 0 auto;
+  max-width: 74%;
+}
+#family-tree .whois .sofar {
+  margin: 1.1em 0 0.4em;
+  line-height: 1.45;
+}
+#family-tree .ft-demo :is(.more-from, .copylink) {
+  min-height: 40px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+#family-tree .ft-demo .copylink {
+  width: 100%;
+}
+#family-tree .ft-demo .whois button:disabled {
+  opacity: 0.45;
+}
+/* A strip with a row of its own between the tree and its controls, so it covers no name. */
+#family-tree .askwho {
+  position: relative;
+  z-index: 4;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1em;
+  margin: 0 var(--pad) clamp(6px, 0.9cqw, 15px);
+  padding: 4px 4px 4px 1em;
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+  animation: askwho 0.5s 0.9s both;
+}
+@keyframes askwho {
+  from {
+    opacity: 0;
+  }
+}
+#family-tree .askwho p {
+  margin: 0;
+  padding: 0.3em 0;
+  color: var(--muted);
+  line-height: 1.35;
+}
+#family-tree .askwho strong {
+  color: var(--strong);
+  font-weight: 560;
+  margin-right: 0.3em;
+}
+#family-tree .askwho div {
+  display: flex;
+  gap: 0.2em;
+}
+#family-tree .ft-demo .askwho button {
+  min-height: 44px;
+  padding: 0 0.9em;
+}
+#family-tree .ft-demo .askwho .yes {
+  background: var(--strong);
+  color: var(--bg);
+  font-weight: 510;
+}
+@container (max-width: 710px) {
+  #family-tree .askwho {
+    padding: 4px;
+  }
+  #family-tree .askwho p {
+    padding: 0.4em 0.7em 0.3em;
+  }
+  #family-tree .askwho div {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #family-tree .askwho {
+    animation: none;
+  }
+}
+#family-tree .ft-demo .kinship button[role="option"] {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15em;
+}
+#family-tree .kinship small {
+  max-width: none;
+  padding-left: 1.52em;
+}

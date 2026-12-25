@@ -1,0 +1,905 @@
+/* Phones and iPads. src/device.js names the form that fits the page, on .ft-demo[data-form]:
+   phone, short (a phone on its side), upright (an iPad held upright) and desk.
+   Loaded last. Sizes for fingers depend on the pointer, layouts only on the form. */
+html,
+body {
+  touch-action: pan-x pan-y;
+}
+#family-tree {
+  container-type: size;
+  touch-action: pan-x pan-y;
+}
+#family-tree .ft-demo {
+  --left: env(safe-area-inset-left, 0px);
+  --right: env(safe-area-inset-right, 0px);
+  --side-l: max(var(--pad), var(--left));
+  --side-r: max(var(--pad), var(--right));
+}
+#family-tree .ft-demo :is(button, select, .ft-top, .dock, .tools, .vx-pins, .vx-key) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+#family-tree .ft-demo :is(button, img, canvas) {
+  -webkit-touch-callout: none;
+}
+#family-tree .ft-demo :is(button, select, label, summary, input) {
+  touch-action: manipulation;
+}
+#family-tree .ft-demo :is(.track input, .vx-ruler) {
+  touch-action: none;
+}
+/* The deck does not scroll, so nothing competes with the finger. */
+#family-tree .vx-rail {
+  touch-action: none;
+}
+#family-tree :is(.ft-top, .dock, .tools) {
+  margin-inline: var(--side-l) var(--side-r);
+}
+#family-tree .st-key-see svg {
+  display: inline-block;
+}
+/* The drawing order of the page never lets a scroll escape to the browser. */
+#family-tree :is(.profile, .rd-text, .matches, .configure, .vx-grid, .st-scroll, .st-sheet) {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+#family-tree .configure {
+  max-height: calc(100cqh - var(--h) - 40px);
+  overflow: auto;
+}
+/* With the keyboard up, the results end where it begins. */
+#family-tree .typing .matches {
+  max-height: calc(var(--seen, 60vh) - var(--h) - 34px - var(--top));
+}
+
+/* A text box in the profile: room to bring it above the keyboard. */
+#family-tree .typing > aside .profile {
+  padding-bottom: 60cqh;
+}
+
+/* ---------- fingers ---------- */
+@media (pointer: coarse) {
+  #family-tree .ft-demo {
+    --h: clamp(44px, 3.8cqw, 60px);
+    --b: clamp(44px, 3.35cqw, 54px);
+    --text: clamp(14px, 1.23cqw, 19px);
+  }
+  #family-tree :is(.vx-view, .reader) {
+    --v-button: 44px;
+  }
+  #family-tree .ft-demo :is(.lines button, .brand, .close, .groupoff, .groupname, .vx-scope button, .vx-legend, .rd-back, .vx-jump, .matches button, .notice button, .configure select, .allgroups, .rd-passages button, .st-jump, .vx-party button, .vx-parts button, .askwho button, .either button, .more-from, .copylink, .seen-as) {
+    min-height: 44px;
+  }
+  #family-tree .ft-demo .close {
+    width: 44px;
+  }
+  #family-tree .pick {
+    height: 44px;
+  }
+  #family-tree .configure label {
+    min-height: 44px;
+    margin-top: 0.3em;
+  }
+  #family-tree .ft-demo .configure input[type="range"] {
+    height: 40px;
+  }
+  /* A switch is drawn small, but its whole row answers. */
+  #family-tree .ft-demo .configure input[type="checkbox"] {
+    width: 51px;
+    height: 31px;
+  }
+  #family-tree .configure input[type="checkbox"]:after {
+    width: 25px;
+  }
+  #family-tree .configure input[type="checkbox"]:checked:after {
+    transform: translateX(20px);
+  }
+  #family-tree .ft-demo .links button {
+    min-height: 44px;
+    padding-inline: 0.9em;
+  }
+  #family-tree .links {
+    gap: 8px;
+  }
+  #family-tree .ft-demo :is(.rd-tools, .rd-pages) button {
+    width: 44px;
+    height: 44px;
+  }
+  #family-tree .lookup kbd {
+    display: none;
+  }
+  /* Room around a name for a fingertip. Chosen by the nearest name, so these may overlap. */
+  .pc-ribbon .pc-people .pc-person:after {
+    inset: -11px -4px;
+  }
+  #family-tree .vx-view :is(.vx-tag, .vx-pin):after {
+    content: "";
+    position: absolute;
+    inset: -11px -3px;
+  }
+  #family-tree .vx-view .vx-name {
+    min-height: 44px;
+  }
+  #family-tree .ft-demo .vx-thead .vx-name {
+    position: relative;
+    min-height: 0;
+  }
+  #family-tree .ft-demo .vx-thead .vx-name:before {
+    content: "";
+    position: absolute;
+    inset: -11px 0;
+  }
+  #family-tree .actions {
+    padding: 0;
+  }
+  #family-tree .ft-demo :is(.layouts, .tabs) button {
+    min-width: 44px;
+  }
+  #family-tree .ft-demo .vx-keys .vx-line {
+    position: relative;
+    z-index: 3;
+    min-height: 44px;
+    margin-block: -14px;
+  }
+  #family-tree .ft-demo .vx-steps .vx-buttons button,
+  #family-tree .vx-view .vx-buttons button {
+    width: 44px;
+    height: 44px;
+  }
+}
+/* No finger leaves a hover behind. */
+@media (hover: none) {
+  #family-tree :where(.ft-demo button:not(.pc-person)):hover {
+    background: none;
+  }
+  #family-tree .vx-cell:hover .cv {
+    transform: none;
+  }
+  #family-tree .ft-demo button:active {
+    opacity: 0.72;
+  }
+  .pc-ribbon .pc-people .pc-person:hover {
+    border-color: var(--pc-outline);
+  }
+}
+
+/* ---------- a phone held upright, and a narrow split view ---------- */
+#family-tree .ft-demo[data-form="phone"] {
+  --text: 13px;
+  --side-l: 10px;
+  --side-r: 10px;
+}
+#family-tree [data-form="phone"] .ft-top {
+  padding-top: calc(8px + var(--top));
+  gap: 6px;
+}
+#family-tree [data-form="phone"] .scene {
+  margin-block: 4px;
+}
+#family-tree .ft-demo[data-form="phone"] :is(.profile, .rd-text, .configure, .matches) {
+  font-size: 15px;
+}
+/* On the tree the search is a button until it is used, so that Current and Fan have their names. */
+#family-tree .ft-demo[data-form="phone"][data-screen="Tree"]:not(.record-open) .lookup:not(:focus-within) {
+  position: relative;
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+}
+#family-tree .ft-demo[data-form="phone"][data-screen="Tree"]:not(.record-open) .lookup:not(:focus-within) input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+#family-tree .ft-demo[data-form="phone"] .lookup svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+#family-tree .ft-demo[data-form="phone"] .lookup:focus-within {
+  position: absolute;
+  inset: calc(8px + var(--top)) 0 auto 0;
+  width: 100%;
+  padding: 0 12px;
+  z-index: 2;
+}
+#family-tree [data-form="phone"] .lookup:focus-within .matches {
+  width: 100%;
+  top: calc(100% + 6px);
+}
+/* One row: the four lines, then what can be done with them. */
+#family-tree [data-form="phone"] .tools {
+  position: relative;
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-height: 44px;
+}
+#family-tree [data-form="phone"] .lines {
+  width: auto;
+  flex: 1;
+  justify-content: flex-start;
+  gap: 2px;
+  background: none;
+}
+#family-tree .ft-demo[data-form="phone"] .lines button {
+  flex-direction: column;
+  flex: 0 1 58px;
+  gap: 7px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 2px;
+  font-size: 12.5px;
+}
+#family-tree [data-form="phone"] .lines button:before {
+  width: 24px;
+}
+#family-tree .long-lines[data-form="phone"] .lines button {
+  flex: 1 1 58px;
+  max-width: 84px;
+  font-size: 10.5px;
+  letter-spacing: -0.01em;
+}
+#family-tree .ft-demo.long-name[data-form="phone"] .brand {
+  gap: 0;
+  font-size: 0;
+}
+#family-tree .ft-demo.long-name[data-form="phone"] .brand svg {
+  display: block;
+  width: 34px;
+  height: 26px;
+}
+#family-tree .ft-demo[data-form="phone"] .spread {
+  width: 44px;
+  padding: 0;
+}
+#family-tree .ft-demo[data-form="phone"] .spread svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+#family-tree .ft-demo[data-form="phone"] .trace {
+  padding: 0 12px;
+  font-size: 13px;
+}
+/* Fingers do the zooming. What is left is the way back to the whole picture, once it has moved. */
+#family-tree :is([data-form="phone"], [data-form="short"]) .actions {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  background: color-mix(in srgb, var(--panel) 86%, transparent);
+  z-index: 3;
+}
+#family-tree :is([data-form="phone"], [data-form="short"]) .actions :is(.zin, .zout),
+#family-tree :is([data-form="phone"], [data-form="short"]):not(.moved) .actions {
+  display: none;
+}
+#family-tree .ft-demo[data-form="phone"] .actions button,
+#family-tree .ft-demo[data-form="short"] .actions button {
+  width: 44px;
+  height: 44px;
+}
+#family-tree [data-form="phone"] .actions {
+  right: 0;
+  bottom: calc(100% + 8px);
+}
+#family-tree :is([data-form="phone"], [data-form="short"]) .spread span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+}
+#family-tree .fan-mode[data-form="phone"] .lines {
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+}
+#family-tree [data-form="phone"] .dock {
+  flex-direction: column-reverse;
+  gap: 6px;
+  padding: 6px 0 max(8px, calc(var(--foot) - 8px));
+}
+#family-tree [data-form="phone"] :is(.time, .views) {
+  width: 100%;
+}
+#family-tree [data-form="phone"] .time {
+  height: 48px;
+  padding: 2px 4px 2px 2px;
+}
+#family-tree .ft-demo[data-form="phone"] .views {
+  height: 48px;
+  padding: 2px;
+}
+#family-tree .ft-demo[data-form="phone"] .views button {
+  flex: 1;
+  padding: 0;
+}
+#family-tree .fan-mode[data-form="phone"] .ft-space:after {
+  height: calc(150px + var(--foot));
+}
+/* An open record takes the top line too. Its own Back stands there. */
+#family-tree [data-form="phone"].record-open .ft-top {
+  display: none;
+}
+#family-tree [data-form="phone"].record-open .scene {
+  margin-top: max(6px, var(--top));
+}
+#family-tree .ft-demo[data-form="phone"] .vx-records .vx-types {
+  flex: 0 1 auto;
+  max-width: 33cqw;
+  padding-inline: 6px;
+}
+#family-tree .ft-demo[data-form="phone"] .vx-records .vx-rail {
+  --vw-card: min(74cqw, 52cqh);
+}
+#family-tree .ft-demo[data-form="phone"] .vx-records .vx-rec-title {
+  font-size: 16px;
+}
+/* The sheet */
+#family-tree [data-form="phone"].sheet.on-tree :is(.vx-map .vx-info, .vx-legend, .vx-map > .vx-buttons, .vx-credit) {
+  display: none;
+}
+#family-tree .ft-demo[data-form="phone"] > aside {
+  will-change: transform;
+}
+#family-tree .ft-demo[data-form="phone"] .grip-area {
+  height: 24px;
+}
+#family-tree .ft-demo[data-form="phone"] .grip {
+  height: 24px;
+}
+/* The part that answers to a finger is taller than the stroke it shows. */
+#family-tree .ft-demo[data-form="phone"] .grip-area:after {
+  content: "";
+  position: absolute;
+  inset: 0 64px auto 0;
+  height: 44px;
+  z-index: 2;
+}
+#family-tree .ft-demo[data-form="phone"] .low .profile {
+  overflow: hidden;
+}
+#family-tree .ft-demo[data-form="phone"] .low .proof {
+  display: none;
+}
+
+/* ---------- a phone on its side ---------- */
+#family-tree .ft-demo[data-form="short"] {
+  --pad: 8px;
+  --h: 44px;
+  --b: 44px;
+  --text: 13px;
+  --side-l: max(10px, var(--left));
+  --side-r: max(10px, var(--right));
+}
+#family-tree [data-form="short"] .ft-top {
+  padding-top: max(4px, var(--top));
+  gap: 6px;
+}
+#family-tree .ft-demo[data-form="short"] .brand {
+  font-size: 20px;
+}
+#family-tree .ft-demo[data-form="short"] :is(.brand svg, .layouts svg, .count-line) {
+  display: none;
+}
+#family-tree [data-form="short"] .layouts {
+  position: static;
+  transform: none;
+}
+#family-tree .ft-demo[data-form="short"] .layouts button {
+  padding: 0 0.75em;
+}
+#family-tree .ft-demo[data-form="short"] .lookup input {
+  width: clamp(60px, 12cqw, 130px);
+}
+#family-tree .ft-demo[data-form="short"] .lookup:focus-within input {
+  width: 100%;
+}
+#family-tree [data-form="short"] .scene {
+  margin-block: 2px;
+}
+#family-tree [data-form="short"] :is(.mount, .loading) {
+  left: var(--left);
+  width: calc(100% - var(--left));
+}
+#family-tree [data-form="short"] .dock {
+  flex-direction: row;
+  gap: 8px;
+  padding: 2px 0 max(4px, calc(var(--foot) - 9px));
+}
+#family-tree .ft-demo[data-form="short"] :is(.views, .time) {
+  height: 44px;
+  padding: 0;
+  width: auto;
+}
+#family-tree .ft-demo[data-form="short"] .views button {
+  padding: 0 11px;
+}
+#family-tree .ft-demo[data-form="short"] .time {
+  flex: 1;
+  padding-right: 4px;
+}
+/* On the tree the four lines share the top line, and the actions stand at the right edge. */
+#family-tree [data-form="short"] .tools {
+  display: contents;
+}
+#family-tree [data-form="short"][data-screen="Tree"]:not(.record-open) .ft-top {
+  margin-right: calc(var(--side-r) + 214px);
+}
+#family-tree [data-form="short"] .lines {
+  position: absolute;
+  z-index: 7;
+  top: max(4px, var(--top));
+  right: var(--side-r);
+  width: 208px;
+  height: 44px;
+  margin: 0;
+  gap: 0;
+  justify-content: space-between;
+  background: none;
+}
+#family-tree .ft-demo[data-form="short"] .lines button {
+  flex-direction: column;
+  gap: 7px;
+  min-width: 50px;
+  height: 44px;
+  padding: 0;
+  font-size: 12.5px;
+}
+#family-tree [data-form="short"] .lines button:before {
+  width: 24px;
+}
+#family-tree [data-form="short"][data-screen="Tree"]:not(.record-open, .sheet, .fan-mode) .scene {
+  margin-right: calc(var(--side-r) + 46px);
+}
+#family-tree .ft-demo[data-form="short"] :is(.trace, .spread, .actions) {
+  position: absolute;
+  z-index: 3;
+  right: var(--side-r);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+#family-tree .ft-demo[data-form="short"] .trace {
+  top: calc(max(4px, var(--top)) + 54px);
+}
+#family-tree .ft-demo[data-form="short"] .spread {
+  top: calc(max(4px, var(--top)) + 104px);
+}
+#family-tree .ft-demo[data-form="short"] .actions {
+  top: calc(max(4px, var(--top)) + 154px);
+}
+#family-tree .ft-demo[data-form="short"].fan-mode .actions {
+  top: calc(max(4px, var(--top)) + 104px);
+}
+#family-tree .ft-demo[data-form="short"] :is(.trace, .spread) svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+#family-tree [data-form="short"] .trace span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+}
+#family-tree .fan-mode[data-form="short"] .ft-space:before {
+  height: 60px;
+}
+#family-tree .fan-mode[data-form="short"] .ft-space:after {
+  height: 76px;
+}
+#family-tree [data-form="short"] .groupbar {
+  align-self: flex-start;
+  height: 40px;
+  margin: 2px var(--side-l) 0;
+}
+/* With a profile open the picture and the words share the whole height. Closing brings the rest back. */
+#family-tree .ft-demo[data-form="short"].sheet :is(.ft-top, .dock, .groupbar, .lines, .trace, .spread, .actions) {
+  display: none;
+}
+#family-tree .ft-demo[data-form="short"]:has(aside:not([hidden])) .ft-space {
+  opacity: 1;
+}
+#family-tree .ft-demo[data-form="short"] > aside {
+  position: relative;
+  inset: auto;
+  width: min(47cqw, 400px);
+  max-width: none;
+  height: auto;
+  margin: 6px max(6px, var(--right)) max(6px, calc(var(--foot) - 12px)) 0;
+}
+#family-tree .ft-demo[data-form="short"] .profile {
+  padding: 14px 16px 40px;
+  font-size: 14px;
+}
+#family-tree .ft-demo[data-form="short"] .profile h2 {
+  font-size: 23px;
+}
+#family-tree .ft-demo[data-form="short"] .tabs {
+  top: -14px;
+}
+#family-tree .ft-demo[data-form="short"] .close {
+  top: 6px;
+  right: 6px;
+}
+#family-tree .ft-demo[data-form="short"] .face {
+  width: 84px;
+  float: left;
+  margin: 0 14px 8px 0;
+  border-radius: 10px;
+}
+#family-tree .ft-demo[data-form="short"] .face img {
+  height: 100px;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+#family-tree .ft-demo[data-form="short"] :is(.face span, .face:after, .face + h2:before) {
+  display: none;
+}
+#family-tree .ft-demo[data-form="short"] .face + h2 {
+  padding-right: 46px;
+}
+#family-tree .ft-demo[data-form="short"] .face ~ :is(.show, .proof) {
+  clear: both;
+}
+/* Views */
+#family-tree [data-form="short"] .vx-view {
+  --v-pad: max(12px, var(--left), var(--right));
+}
+#family-tree .ft-demo[data-form="short"] .vx-map .vx-name {
+  font-size: 21px;
+  min-height: 0;
+}
+#family-tree [data-form="short"] .vx-map .vx-info {
+  bottom: 4px;
+  max-width: 232px;
+}
+/* The names at both ends say the places. Beside them there is room for what happened there. */
+#family-tree .ft-demo[data-form="short"] .vx-map .vx-end strong {
+  display: none;
+}
+#family-tree .ft-demo[data-form="short"] .vx-map .vx-end {
+  min-height: 36px;
+}
+#family-tree .ft-demo[data-form="short"] .vx-map .vx-end small {
+  font-size: 13px;
+  text-decoration: underline dotted color-mix(in srgb, var(--strong) 45%, transparent);
+  text-underline-offset: 4px;
+}
+#family-tree .ft-demo[data-form="short"] .vx-map .vx-party button {
+  min-height: 36px;
+}
+#family-tree .ft-demo[data-form="short"] :is(.vx-credit, .vx-fine, .vx-map .vx-of) {
+  display: none;
+}
+/* How the trip is known, and by whose account. The rest of those words comes with a tap on its last place. */
+#family-tree .ft-demo[data-form="short"] .vx-map .vx-info > .vx-eye {
+  font: 400 12px/1.3 var(--face);
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 0;
+}
+#family-tree .ft-demo[data-form="short"] .vx-map .vx-by {
+  display: inline;
+}
+#family-tree .ft-demo[data-form="short"] .vx-legend {
+  top: 0;
+  left: calc(var(--v-pad) + var(--vx-tabs, 310px) + 6px);
+  height: 46px;
+  padding: 0 11px 0 7px;
+  font-size: 0;
+  background: var(--v-glass);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--v-border);
+}
+/* The three marks alone. Their words come with a tap, as everywhere. */
+#family-tree [data-form="short"] .vx-legend .mk {
+  margin: 0 7px !important;
+}
+@container (max-height: 460px) {
+#family-tree .ft-demo[data-form="phone"] .vx-map .vx-legend {
+  top: 0;
+  left: calc(var(--v-pad) + var(--vx-tabs, 310px) + 6px);
+  height: 46px;
+  padding: 0 11px 0 7px;
+  font-size: 0;
+  background: var(--v-glass);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--v-border);
+}
+/* The three marks alone. Their words come with a tap, as everywhere. */
+#family-tree .ft-demo[data-form="phone"] .vx-legend .mk {
+  margin: 0 7px !important;
+}
+}
+#family-tree [data-form="short"] .vx-scope {
+  top: 0;
+}
+#family-tree .ft-demo[data-form="short"] .vx-scope button {
+  height: 40px;
+}
+#family-tree .ft-demo[data-form="short"] .vx-map > .vx-buttons:not(.vx-magnify) {
+  bottom: 4px;
+}
+/* Fingers zoom the globe. The whole globe again is one button. */
+#family-tree :is([data-form="phone"], [data-form="short"]) .vx-magnify :is(.vx-minus, .vx-plus) {
+  display: none !important;
+}
+#family-tree .ft-demo[data-form="short"] .vx-map .vx-magnify {
+  top: 0;
+}
+#family-tree [data-form="short"].sheet :is(.vx-map .vx-info, .vx-map .vx-legend, .vx-map > .vx-buttons) {
+  display: none;
+}
+/* The cards take the whole height, and their words stand beside them. */
+#family-tree .ft-demo[data-form="short"] .vx-records:not([hidden]) {
+  display: grid;
+  grid-template: auto auto 1fr / calc(var(--v-pad) + 240px) 1fr;
+  --vw-card: min(40cqw, 62cqh);
+}
+#family-tree .ft-demo[data-form="short"] .vx-records .vx-recbar {
+  grid-area: 1 / 1;
+  flex-wrap: wrap;
+  padding: 0 0 0 var(--v-pad);
+  gap: 6px;
+}
+#family-tree [data-form="short"] .vx-records .vx-heading {
+  width: 100%;
+  white-space: nowrap;
+}
+#family-tree .ft-demo[data-form="short"] .vx-records .vx-rec-title {
+  font-size: 16px;
+}
+#family-tree .ft-demo[data-form="short"] .vx-records .vx-types {
+  margin: 0;
+  width: 138px;
+  max-width: none;
+}
+#family-tree [data-form="short"] .vx-records .vx-parts {
+  grid-area: 2 / 1;
+  padding: 6px 0 0 var(--v-pad);
+}
+#family-tree .ft-demo[data-form="short"] .vx-records :is(.vx-rail, .vx-grid) {
+  grid-area: 1 / 2 / 4 / 3;
+  --vw-card: min(40cqw, 62cqh);
+}
+#family-tree .ft-demo[data-form="short"] .vx-records .vx-grid {
+  margin: 0;
+  padding: 4px var(--v-pad) 20px 20px;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+#family-tree .ft-demo[data-form="short"] .vx-recfoot {
+  grid-area: 3 / 1;
+  align-self: end;
+  width: auto;
+  margin: 0;
+  padding: 0 0 52px var(--v-pad);
+  min-height: 0;
+}
+#family-tree .ft-demo[data-form="short"] .vx-recfoot .vx-buttons {
+  inset: auto auto 2px var(--v-pad);
+  gap: 8px;
+}
+#family-tree .ft-demo[data-form="short"] .vx-recfoot .vx-cap {
+  align-items: flex-start;
+}
+#family-tree .ft-demo[data-form="short"] .vx-recfoot :is(.vx-docname, .vx-docmeta) {
+  text-align: left;
+  font-size: 13px;
+}
+#family-tree .ft-demo[data-form="short"] .vx-recfoot .vx-docname {
+  font-size: 15px;
+}
+#family-tree .ft-demo[data-form="short"] .vx-recfoot .vx-docmeta {
+  max-width: 236px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+/* Back stands below the scan, beside its own buttons, and the steps above the text. */
+#family-tree .ft-demo[data-form="short"] .rd-bar {
+  display: contents;
+}
+#family-tree .ft-demo[data-form="short"] .rd-back {
+  position: absolute;
+  z-index: 3;
+  left: var(--side-l);
+  bottom: 6px;
+  height: 44px;
+}
+#family-tree .ft-demo[data-form="short"] .rd-pages {
+  margin-left: 104px;
+}
+#family-tree [data-form="short"] .rd-steps {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: max(12px, var(--right));
+}
+#family-tree [data-form="short"] .rd-bar:has(.rd-steps:not([hidden])) ~ .rd-body .vx-eye {
+  min-height: 44px;
+}
+#family-tree [data-form="short"].record-open .ft-top,
+#family-tree [data-form="short"].record-open .dock {
+  display: none;
+}
+#family-tree .ft-demo[data-form="short"].record-open .scene {
+  margin-block: 4px max(4px, calc(var(--foot) - 12px));
+}
+#family-tree [data-form="short"] .rd-body {
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  padding: 0 0 0 var(--side-l);
+  gap: 18px;
+}
+#family-tree .rd-passages {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#family-tree .ft-demo[data-form="short"] .rd-passages button {
+  padding: 0 0.7em;
+  font-size: 13px;
+}
+#family-tree [data-form="short"] .rd-text {
+  padding: 4px max(12px, var(--right)) 40px 0;
+}
+#family-tree [data-form="short"] .rd-title {
+  font-size: 22px;
+}
+#family-tree .ft-demo[data-form="short"] .st-layout {
+  padding-inline: calc(max(46px, 11cqw) + var(--left)) max(20px, var(--right));
+}
+#family-tree .ft-demo[data-form="short"] .st-jump {
+  left: var(--side-l);
+  right: var(--side-r);
+  top: 0;
+}
+#family-tree [data-form="short"] .notice {
+  bottom: 4px;
+}
+
+/* ---------- an iPad held upright ---------- */
+#family-tree .ft-demo[data-form="upright"] {
+  --text: clamp(14px, 1.5cqw, 16px);
+  --below: 40cqh;
+  --foothold: calc(var(--h) + 21px + max(var(--pad), var(--foot)));
+}
+#family-tree [data-form="upright"] .dock {
+  padding-top: 12px;
+}
+/* The profile lies under the picture, in two columns, with the views still below it. */
+#family-tree .ft-demo[data-form="upright"] > aside {
+  position: absolute;
+  inset: auto var(--pad) var(--foothold) var(--pad);
+  width: auto;
+  height: var(--below);
+  margin: 0;
+}
+#family-tree .ft-demo[data-form="upright"].sheet .dock {
+  margin-top: calc(var(--below) + 10px);
+}
+#family-tree .ft-demo[data-form="upright"] .profile {
+  padding: 22px 26px 40px;
+}
+#family-tree .ft-demo[data-form="upright"] .profile:has(> .tabs) {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.62fr) 1fr;
+  grid-template-rows: repeat(6, auto) 1fr;
+  column-gap: 34px;
+}
+#family-tree .ft-demo[data-form="upright"] .profile > * {
+  grid-column: 1;
+}
+#family-tree .ft-demo[data-form="upright"] .profile > .tabs {
+  grid-area: 1 / 2;
+  top: -22px;
+  margin-right: 48px;
+}
+#family-tree .ft-demo[data-form="upright"] .profile > .tab-body {
+  grid-area: 2 / 2 / 8 / 3;
+}
+#family-tree .ft-demo[data-form="upright"] .profile > .face {
+  width: 100%;
+  margin: 0 0 16px;
+  border-radius: 12px;
+  grid-row: 1 / 3;
+}
+#family-tree .ft-demo[data-form="upright"] .profile:has(> .tabs) > .allgroups {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+#family-tree .ft-demo[data-form="upright"] .profile > .allgroups + .face {
+  grid-row: 2 / 3;
+}
+#family-tree .ft-demo[data-form="upright"] .face img {
+  height: 200px;
+}
+#family-tree .ft-demo[data-form="upright"] .face:after {
+  display: none;
+}
+#family-tree .ft-demo[data-form="upright"] .profile:has(> .tabs) h2 {
+  padding-right: 0;
+}
+/* The profile says who it is, so the map keeps only its arrows. */
+#family-tree [data-form="upright"].sheet :is(.vx-map .vx-info, .vx-credit) {
+  display: none;
+}
+/* No words lie over the map then, so nothing has to darken behind them. */
+#family-tree .ft-demo.sheet:is([data-form="phone"], [data-form="short"], [data-form="upright"]) .vx-map:after {
+  display: none;
+}
+/* Lists of groups and people run in two columns too. */
+#family-tree .ft-demo[data-form="upright"] .profile:is(.groups, .who) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 34px;
+  align-content: start;
+}
+#family-tree .ft-demo[data-form="upright"] .profile:is(.groups, .who) > * {
+  grid-column: auto;
+}
+#family-tree .ft-demo[data-form="upright"] .profile:is(.groups, .who) > :is(h2, h3, p, .aside, .kin, .proof, .allgroups, .show) {
+  grid-column: 1 / -1;
+}
+#family-tree .ft-demo[data-form="upright"] .profile:is(.groups, .who) > .allgroups {
+  justify-self: start;
+}
+#family-tree .ft-demo[data-form="upright"] .profile.who > .tale {
+  align-self: start;
+}
+#family-tree .ft-demo[data-form="upright"] .profile:is(.groups, .who) > .show {
+  width: max-content;
+  padding-inline: 1.6em;
+}
+
+/* ---------- iPads, either way up ---------- */
+@media (pointer: coarse) {
+  #family-tree .ft-demo:is([data-form="desk"], [data-form="upright"]) .lookup:focus-within {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+  #family-tree .ft-demo:is([data-form="desk"], [data-form="upright"]) .lookup:focus-within input {
+    width: min(230px, 22cqw);
+  }
+  #family-tree .ft-demo:is([data-form="desk"], [data-form="upright"]) .lookup:focus-within .matches {
+    width: min(420px, 70cqw);
+  }
+  #family-tree .ft-demo:is([data-form="desk"], [data-form="upright"]) .views {
+    height: calc(var(--h) + 9px);
+  }
+}
+#family-tree .ft-demo:is([data-form="desk"], [data-form="upright"]) .vx-grid {
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+}
+/* The cards are as large as the frame allows, which upright is its width. */
+@container (max-aspect-ratio: 1/1) and (min-width: 651px) {
+  #family-tree .vx-view .vx-rail {
+    --vw-card: min(60cqw, 56cqh);
+    --v-step: 0.86;
+  }
+}
+@container (min-aspect-ratio: 1/1) and (min-width: 900px) {
+  #family-tree .vx-view .vx-rail {
+    --vw-card: min(31cqw, 58cqh);
+  }
+}
+
+/* On a desk a card is measured against the room the deck really has, whatever else is on the page, so
+   the words below never lie on it. */
+#family-tree .ft-demo[data-form="desk"] .vx-deck {
+  container-type: size;
+}
+@container (min-aspect-ratio: 1/1) and (min-width: 900px) {
+  #family-tree .ft-demo[data-form="desk"] .vx-view .vx-rail {
+    --vw-card: min(31cqw, 70cqh);
+  }
+}
+
+/* ---------- an open record ---------- */
+/* Scan and text stand side by side where the page is wider than tall, and one above the other where it is not. */
+#family-tree .reader {
+  container-type: size;
+}
+#family-tree .askwho {
+  margin-inline: var(--side-l) var(--side-r);
+}

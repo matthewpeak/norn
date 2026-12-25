@@ -1,0 +1,23 @@
+[
+ {
+  "id": "harbor",
+  "section": "Settling America",
+  "name": "Lantern Harbor",
+  "why": "Born, married, buried or died in Lantern Harbor, Maine",
+  "place": "Lantern Harbor"
+ },
+ {
+  "id": "prairie",
+  "section": "Settling America",
+  "name": "The prairie farms",
+  "why": "Born or died in Fiddlehead Prairie or Moosebell",
+  "people": ["leif-fjellhatt", "ingrid-snowgoose", "oskar-fjellhatt", "ragnhild-regnbue", "halvard-snowgoose", "hedda-kaldfisk", "torvald-fjellhatt", "astrid-lundefugl", "gunnar-regnbue", "sigrid-torskhode", "anders-kaldfisk", "unni-fjordglimt"]
+ },
+ {
+  "id": "keepers",
+  "section": "Settling America",
+  "name": "Four keepers and a bell",
+  "why": "The Quillfeathers from Petroc to Barnaby",
+  "people": ["petroc-quillfeather", "silas-quillfeather", "phineas-quillfeather", "tobias-quillfeather", "barnaby-quillfeather"]
+ }
+]
