@@ -17,7 +17,7 @@ The other danger is the **namesake**: a real record about someone else of the sa
 
 Ask these together, in one message, and say that “I don't know” is fine:
 
-1. Whom should the tree start from? What are the names of their parents and four grandparents, and who of all these is living?
+1. Whom should the tree start from? Who are their parents and four grandparents: full names, mothers with the name they were born with, and when and where each was born, as far as they know? A year and a state are enough to begin. Who of all these is living?
 2. Do they have a GEDCOM file, or a tree on a genealogy site that can export one?
 3. What papers, photographs, letters, recordings or remembered stories are there, and where?
 4. Which country did the later generations live in, and where do they think the family came from?
@@ -39,6 +39,8 @@ Start at the grandparents and move back. A line rests on its weakest link, so a 
 For each person, look for the record that **names the link to their child**: birth and baptism, marriage, death, census households, wills, obituaries. Then the ones that fill in a life: draft cards, passenger lists, land, newspapers, letters.
 
 - Use what they already have first, then free archives that you can reach. For a site that needs an account, tell them what to look for there and let them fetch it. Leave accounts, payments and messages to other people to them.
+- The first search is a grandparent's full name with a birth year and a place. Find them as a child in a census or a birth record, with both parents: that is the first proven link, and it gives the next two names.
+- Good places to begin: FamilySearch (free, needs an account; the largest), Find a Grave, the Internet Archive and HathiTrust for county histories, the old newspapers of the Library of Congress, the National Archives, state archives and county clerks. For the old country: FreeBMD and FreeREG (England and Wales), irishgenealogy.ie and the Irish censuses of 1901 and 1911, Matricula (Catholic parishes in central Europe), Digitalarkivet (Norway). Look up what exists for theirs.
 - Before you attach a record, rule out the namesake. Two things beyond the name should agree: age, place, spouse, children, work. Look for a second person of that name in the same place, and say in `note` if there is one.
 - When two records disagree, keep both and say so. Prefer the one made nearer to the event, by someone who was there.
 - Someone else's online tree is a lead. It enters as `tree` until a record is found.
