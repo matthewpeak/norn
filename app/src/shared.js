@@ -61,8 +61,9 @@ export const wrap = (n, size) => ((n % size) + size) % size
 export function setText(node, t) {
   if (node.textContent !== t) node.textContent = t
 }
+// A record or an event whose subject is not known to be in the family has no family's color.
 export const lineColor = (entry, light) =>
-  light ? tones[entry?.branch]?.day || "#4b5261" : entry?.color || "#c3cbd9"
+  light ? tones[entry?.doubt === true ? null : entry?.branch]?.day || "#4b5261" : entry?.color || "#c3cbd9"
 export const seed = (k) => {
   let t = Math.sin(k * 456.128 + 0.139) * 46173.1
   return t - Math.floor(t)

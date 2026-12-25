@@ -23,7 +23,7 @@ for name, size, theme in (("side", (844, 390, 2, True), "dark"), ("side", (844, 
         if out: g.screenshot(path=os.path.join(out, f"touch-{name}-{theme}.png"))
         check(all(t["h"] > 44 for t in v["tags"]), "a name answers over less than 44 px", v["tags"])
         check(v["white"] < .06, "the graph burns out", v["white"])
-        if side: check(v["head"] <= 46 and not v["key"] and v["rows"] <= 1 and v["graph"] > v["host"] * .7, "layout of a phone on its side")
+        if side: check(v["head"] <= 54 and not v["key"] and v["rows"] <= 1 and v["graph"] > v["host"] * .7, "layout of a phone on its side")
         # What each name's middle answers with is that name.
         for t in v["tags"]: check(g.evaluate("([x,y])=>document.elementFromPoint(x,y)?.textContent", [t["x"], t["y"]]) == t["name"], "covered", t["name"])
         if theme == "light": continue

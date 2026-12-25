@@ -31,7 +31,10 @@ function report() {
   return family
 }
 async function build() {
-  const { data, content, pictures } = makeData(report())
+  const { data, content, pictures } = makeData(report()),
+    sharp = await import("sharp").then((m) => m.default, () => null)
+  // Without sharp there are no small copies, and the app is told to show the pictures themselves.
+  if (!sharp) data.plain = pictures
   rmSync(join(app, "content"), { recursive: true, force: true })
   for (const [k, v] of Object.entries(content)) write(join(app, "content", k + ".json"), v)
   write(join(app, "data.json"), JSON.stringify(data))
@@ -39,21 +42,18 @@ async function build() {
     dist = join(app, "dist")
   rmSync(img, { recursive: true, force: true })
   mkdirSync(join(img, "s"), { recursive: true })
-  const sharp = await import("sharp").then((m) => m.default, () => null)
   for (const f of pictures) {
     const from = join(folder, "pictures", f),
       small = join(img, "s", f.replace(/\.[a-z]+$/i, "") + ".webp")
     cpSync(from, join(img, f))
-    // Without sharp the full picture stands in for its small copy; browsers go by what is in the file.
     if (sharp) await sharp(from).rotate().resize({ width: 1200, height: 860, fit: "inside", withoutEnlargement: true }).webp({ quality: 78 }).toFile(small)
-    else cpSync(from, small)
   }
   rmSync(dist, { recursive: true, force: true })
   mkdirSync(join(dist, "src"), { recursive: true })
   const { build } = await import("esbuild")
   await build({ absWorkingDir: app, entryPoints: ["app.js"], bundle: true, minify: true, format: "iife", target: "es2022", loader: { ".json": "json" }, outfile: "dist/app.js", logLevel: "warning" })
   for (const f of ["app.css", "base.css", "fonts", "vendor", "countries-50m.json", "states-10m.json", "data.json", "img"]) cpSync(join(app, f), join(dist, f), { recursive: true })
-  for (const f of readdirSync(join(app, "src")).filter((f) => f.endsWith(".css"))) cpSync(join(app, "src", f), join(dist, "src", f))
+  for (const f of readdirSync(join(app, "src"), { recursive: true }).filter((f) => f.endsWith(".css"))) cpSync(join(app, "src", f), join(dist, "src", f), { recursive: true })
   await icons(sharp, content.settings)
   const page = spawnSync(process.execPath, ["tools/page.mjs"], { cwd: app, stdio: "inherit" })
   if (page.status) process.exit(page.status)

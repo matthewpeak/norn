@@ -67,7 +67,7 @@ body {
   #family-tree :is(.vx-view, .reader) {
     --v-button: 44px;
   }
-  #family-tree .ft-demo :is(.lines button, .brand, .close, .groupoff, .groupname, .vx-scope button, .vx-legend, .rd-back, .vx-jump, .matches button, .notice button, .configure select, .allgroups, .rd-passages button, .st-jump, .vx-party button, .vx-parts button, .askwho button, .either button, .more-from, .copylink, .seen-as) {
+  #family-tree .ft-demo :is(.lines button, .brand, .close, .groupoff, .groupname, .vx-scope button, .rd-back, .vx-jump, .matches button, .notice button, .configure select, .allgroups, .rd-passages button, .vx-party button, .vx-parts button, .askwho button, .either button, .more-from, .copylink, .seen-as) {
     min-height: 44px;
   }
   #family-tree .ft-demo .close {
@@ -105,29 +105,19 @@ body {
     width: 44px;
     height: 44px;
   }
+  #family-tree .ft-demo .rd-whole {
+    height: 44px;
+  }
   #family-tree .lookup kbd {
     display: none;
   }
-  /* Room around a name for a fingertip. Chosen by the nearest name, so these may overlap. */
-  .pc-ribbon .pc-people .pc-person:after {
-    inset: -11px -4px;
-  }
-  #family-tree .vx-view :is(.vx-tag, .vx-pin):after {
+  #family-tree .vx-view .vx-pin:after {
     content: "";
     position: absolute;
     inset: -11px -3px;
   }
   #family-tree .vx-view .vx-name {
     min-height: 44px;
-  }
-  #family-tree .ft-demo .vx-thead .vx-name {
-    position: relative;
-    min-height: 0;
-  }
-  #family-tree .ft-demo .vx-thead .vx-name:before {
-    content: "";
-    position: absolute;
-    inset: -11px 0;
   }
   #family-tree .actions {
     padding: 0;
@@ -149,7 +139,7 @@ body {
 }
 /* No finger leaves a hover behind. */
 @media (hover: none) {
-  #family-tree :where(.ft-demo button:not(.pc-person)):hover {
+  #family-tree :where(.ft-demo button:not(.br-name)):hover {
     background: none;
   }
   #family-tree .vx-cell:hover .cv {
@@ -157,9 +147,6 @@ body {
   }
   #family-tree .ft-demo button:active {
     opacity: 0.72;
-  }
-  .pc-ribbon .pc-people .pc-person:hover {
-    border-color: var(--pc-outline);
   }
 }
 
@@ -248,11 +235,11 @@ body {
   width: 34px;
   height: 26px;
 }
-#family-tree .ft-demo[data-form="phone"] .spread {
+#family-tree .ft-demo[data-form="phone"] .lives {
   width: 44px;
   padding: 0;
 }
-#family-tree .ft-demo[data-form="phone"] .spread svg {
+#family-tree .ft-demo[data-form="phone"] .lives svg {
   display: block;
   width: 21px;
   height: 21px;
@@ -282,7 +269,7 @@ body {
   right: 0;
   bottom: calc(100% + 8px);
 }
-#family-tree :is([data-form="phone"], [data-form="short"]) .spread span {
+#family-tree :is([data-form="phone"], [data-form="short"]) .lives span {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -292,25 +279,106 @@ body {
 #family-tree .fan-mode[data-form="phone"] .lines {
   background: color-mix(in srgb, var(--panel) 88%, transparent);
 }
+/* One row: the views, and the year as a small tile. A tap on the tile brings the whole player in over
+   the picture, just above the row, so nothing changes its size for it. */
 #family-tree [data-form="phone"] .dock {
-  flex-direction: column-reverse;
+  flex-direction: row;
   gap: 6px;
   padding: 6px 0 max(8px, calc(var(--foot) - 8px));
 }
-#family-tree [data-form="phone"] :is(.time, .views) {
-  width: 100%;
-}
-#family-tree [data-form="phone"] .time {
-  height: 48px;
-  padding: 2px 4px 2px 2px;
-}
 #family-tree .ft-demo[data-form="phone"] .views {
+  flex: 1;
+  width: auto;
   height: 48px;
   padding: 2px;
 }
 #family-tree .ft-demo[data-form="phone"] .views button {
-  flex: 1;
+  flex: 1 1 auto;
   padding: 0;
+}
+#family-tree .ft-demo[data-form="phone"]:not([data-player="none"]) .tile {
+  display: flex;
+  flex: none;
+  width: 62px;
+  height: 48px;
+  gap: 3px;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+/* The player in use ends where the scale begins. */
+#family-tree [data-form="phone"] .vx-key {
+  height: 48px;
+  padding-block: 0;
+}
+#family-tree .tile span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#family-tree .tile svg {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+  stroke: none;
+}
+#family-tree .tile .shut,
+#family-tree [data-player="back"] .tile svg {
+  display: none;
+}
+#family-tree .ft-demo[data-form="phone"]:not([data-player="none"]) .tile[data-says=""] {
+  font-size: 12px;
+  font-weight: 450;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+#family-tree [data-player="use"] .tile :is(b, .go),
+#family-tree .ft-demo[data-player="use"] .tile:before {
+  display: none;
+}
+#family-tree [data-player="use"] .tile .shut {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+#family-tree [data-player="use"] .tile svg {
+  width: 20px;
+  height: 20px;
+}
+#family-tree [data-form="phone"] .time {
+  position: absolute;
+  inset: auto 0 100%;
+  width: auto;
+  height: 52px;
+  padding: 3px calc(var(--year) + 12px) 3px 3px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.18s,
+    transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s 0.2s;
+}
+#family-tree [data-form="phone"][data-player="use"] .time {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+#family-tree [data-form="phone"] .return {
+  display: none !important;
+}
+/* What stands at the foot of the tree makes room for it. */
+#family-tree [data-form="phone"] .tools {
+  transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#family-tree [data-form="phone"][data-player="use"] .tools {
+  transform: translateY(-54px);
 }
 #family-tree .fan-mode[data-form="phone"] .ft-space:after {
   height: calc(150px + var(--foot));
@@ -328,13 +396,13 @@ body {
   padding-inline: 6px;
 }
 #family-tree .ft-demo[data-form="phone"] .vx-records .vx-rail {
-  --vw-card: min(74cqw, 52cqh);
+  --vw-card: min(79cqw, 55cqh);
 }
 #family-tree .ft-demo[data-form="phone"] .vx-records .vx-rec-title {
   font-size: 16px;
 }
 /* The sheet */
-#family-tree [data-form="phone"].sheet.on-tree :is(.vx-map .vx-info, .vx-legend, .vx-map > .vx-buttons, .vx-credit) {
+#family-tree [data-form="phone"].sheet.on-tree :is(.vx-map .vx-info, .vx-map > .vx-buttons, .vx-credit) {
   display: none;
 }
 #family-tree .ft-demo[data-form="phone"] > aside {
@@ -357,7 +425,7 @@ body {
 #family-tree .ft-demo[data-form="phone"] .low .profile {
   overflow: hidden;
 }
-#family-tree .ft-demo[data-form="phone"] .low .proof {
+#family-tree .ft-demo[data-form="phone"] .low .how summary:after {
   display: none;
 }
 
@@ -415,7 +483,7 @@ body {
 }
 #family-tree .ft-demo[data-form="short"] .time {
   flex: 1;
-  padding-right: 4px;
+  padding-right: calc(var(--year) + 10px);
 }
 /* On the tree the four lines share the top line, and the actions stand at the right edge. */
 #family-tree [data-form="short"] .tools {
@@ -450,7 +518,7 @@ body {
 #family-tree [data-form="short"][data-screen="Tree"]:not(.record-open, .sheet, .fan-mode) .scene {
   margin-right: calc(var(--side-r) + 46px);
 }
-#family-tree .ft-demo[data-form="short"] :is(.trace, .spread, .actions) {
+#family-tree .ft-demo[data-form="short"] :is(.trace, .lives, .actions) {
   position: absolute;
   z-index: 3;
   right: var(--side-r);
@@ -461,7 +529,7 @@ body {
 #family-tree .ft-demo[data-form="short"] .trace {
   top: calc(max(4px, var(--top)) + 54px);
 }
-#family-tree .ft-demo[data-form="short"] .spread {
+#family-tree .ft-demo[data-form="short"] .lives {
   top: calc(max(4px, var(--top)) + 104px);
 }
 #family-tree .ft-demo[data-form="short"] .actions {
@@ -470,7 +538,7 @@ body {
 #family-tree .ft-demo[data-form="short"].fan-mode .actions {
   top: calc(max(4px, var(--top)) + 104px);
 }
-#family-tree .ft-demo[data-form="short"] :is(.trace, .spread) svg {
+#family-tree .ft-demo[data-form="short"] :is(.trace, .lives) svg {
   display: block;
   width: 21px;
   height: 21px;
@@ -493,11 +561,20 @@ body {
   height: 40px;
   margin: 2px var(--side-l) 0;
 }
+/* Beside the tree's own buttons there is no room for it. In every other view it shares the top line. */
+#family-tree [data-form="short"]:not([data-screen="Tree"]) .groupbar {
+  position: absolute;
+  z-index: 7;
+  top: calc(max(4px, var(--top)) + 2px);
+  left: calc(var(--side-l) + 142px);
+  max-width: calc(100% - var(--side-l) - var(--side-r) - 356px);
+  margin: 0;
+}
 /* With a profile open the picture and the words share the whole height. Closing brings the rest back. */
-#family-tree .ft-demo[data-form="short"].sheet :is(.ft-top, .dock, .groupbar, .lines, .trace, .spread, .actions) {
+#family-tree .ft-demo[data-form="short"].sheet :is(.ft-top, .dock, .groupbar, .lines, .trace, .lives, .actions) {
   display: none;
 }
-#family-tree .ft-demo[data-form="short"]:has(aside:not([hidden])) .ft-space {
+#family-tree .ft-demo[data-form="short"].sheet .ft-space {
   opacity: 1;
 }
 #family-tree .ft-demo[data-form="short"] > aside {
@@ -512,11 +589,25 @@ body {
   padding: 14px 16px 40px;
   font-size: 14px;
 }
+#family-tree .ft-demo[data-form="short"] .profile.person {
+  display: block;
+  overflow: auto;
+  padding: 12px 16px 40px;
+}
+#family-tree .ft-demo[data-form="short"] .person > .id {
+  max-height: none;
+  overflow: visible;
+  padding: 0 0 10px;
+}
+#family-tree .ft-demo[data-form="short"] .person > .detail {
+  overflow: visible;
+  padding: 0;
+}
+#family-tree .ft-demo[data-form="short"] .person > .allgroups {
+  margin: 0 0 2px;
+}
 #family-tree .ft-demo[data-form="short"] .profile h2 {
   font-size: 23px;
-}
-#family-tree .ft-demo[data-form="short"] .tabs {
-  top: -14px;
 }
 #family-tree .ft-demo[data-form="short"] .close {
   top: 6px;
@@ -533,13 +624,15 @@ body {
   object-fit: cover;
   object-position: 50% 12%;
 }
-#family-tree .ft-demo[data-form="short"] :is(.face span, .face:after, .face + h2:before) {
+#family-tree .ft-demo[data-form="short"] .face span,
+#family-tree .ft-demo[data-form="short"] .face:after {
   display: none;
 }
 #family-tree .ft-demo[data-form="short"] .face + h2 {
   padding-right: 46px;
+  margin-top: 0;
 }
-#family-tree .ft-demo[data-form="short"] .face ~ :is(.show, .proof) {
+#family-tree .ft-demo[data-form="short"] .face ~ :is(.says, .acts) {
   clear: both;
 }
 /* Views */
@@ -552,7 +645,36 @@ body {
 }
 #family-tree [data-form="short"] .vx-map .vx-info {
   bottom: 4px;
-  max-width: 232px;
+  max-width: 264px;
+}
+#family-tree .ft-demo[data-form="short"] .vx-map .vx-when {
+  font-size: 13.5px;
+  line-height: 1.3;
+  min-height: 0;
+  margin: 0;
+}
+#family-tree .ft-demo[data-form="short"] .vx-map .vx-says {
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 3px 0 5px;
+  -webkit-line-clamp: 2;
+}
+#family-tree .ft-demo[data-form="short"] .vx-map .vx-apart {
+  margin-top: 0;
+}
+#family-tree .ft-demo[data-form="short"] .vx-map .vx-apart h4 {
+  display: none;
+}
+#family-tree .ft-demo[data-form="short"] .vx-map :is(.vx-trip, .vx-maybe) :is(strong, small, button) {
+  font-size: 13px;
+  line-height: 1.3;
+}
+#family-tree .ft-demo[data-form="short"] .vx-map .vx-maybe button {
+  min-height: 22px;
+}
+#family-tree .ft-demo[data-form="short"] .vx-map :is(.vx-when, .vx-apart) > .vx-see {
+  min-height: 34px;
+  margin: 3px 0 2px;
 }
 /* The names at both ends say the places. Beside them there is room for what happened there. */
 #family-tree .ft-demo[data-form="short"] .vx-map .vx-end strong {
@@ -567,9 +689,9 @@ body {
   text-underline-offset: 4px;
 }
 #family-tree .ft-demo[data-form="short"] .vx-map .vx-party button {
-  min-height: 36px;
+  min-height: 24px;
 }
-#family-tree .ft-demo[data-form="short"] :is(.vx-credit, .vx-fine, .vx-map .vx-of) {
+#family-tree .ft-demo[data-form="short"] :is(.vx-credit, .vx-fine:not(:has(.vx-lines)), .vx-map .vx-of) {
   display: none;
 }
 /* How the trip is known, and by whose account. The rest of those words comes with a tap on its last place. */
@@ -582,38 +704,39 @@ body {
 #family-tree .ft-demo[data-form="short"] .vx-map .vx-by {
   display: inline;
 }
-#family-tree .ft-demo[data-form="short"] .vx-legend {
+/* A phone whose browser keeps its bars on screen has less height. The words give way to the globe:
+   those about the line then come with a tap on its last place. */
+@container (max-width: 500px) and (max-height: 740px) {
+  #family-tree .ft-demo .vx-map .vx-fine:not(:has(.vx-lines)) {
+    display: none;
+  }
+  #family-tree .ft-demo .vx-map .vx-says {
+    -webkit-line-clamp: 2;
+  }
+  #family-tree .ft-demo .vx-map .vx-end {
+    min-height: 44px;
+  }
+  #family-tree .ft-demo .vx-map .vx-apart h4 {
+    display: none;
+  }
+}
+/* The words about a journey need the whole height of the left side, so the filters stand on the right. */
+#family-tree .ft-demo[data-form="short"] .vx-map .vx-scope {
   top: 0;
-  left: calc(var(--v-pad) + var(--vx-tabs, 310px) + 6px);
-  height: 46px;
-  padding: 0 11px 0 7px;
-  font-size: 0;
-  background: var(--v-glass);
-  border-radius: var(--radius);
-  box-shadow: inset 0 0 0 1px var(--v-border);
+  left: auto;
+  right: 62px;
 }
-/* The three marks alone. Their words come with a tap, as everywhere. */
-#family-tree [data-form="short"] .vx-legend .mk {
-  margin: 0 7px !important;
-}
-@container (max-height: 460px) {
-#family-tree .ft-demo[data-form="phone"] .vx-map .vx-legend {
-  top: 0;
-  left: calc(var(--v-pad) + var(--vx-tabs, 310px) + 6px);
-  height: 46px;
-  padding: 0 11px 0 7px;
-  font-size: 0;
-  background: var(--v-glass);
-  border-radius: var(--radius);
-  box-shadow: inset 0 0 0 1px var(--v-border);
-}
-/* The three marks alone. Their words come with a tap, as everywhere. */
-#family-tree .ft-demo[data-form="phone"] .vx-legend .mk {
-  margin: 0 7px !important;
-}
-}
-#family-tree [data-form="short"] .vx-scope {
-  top: 0;
+@container (max-width: 760px) {
+  #family-tree .ft-demo[data-form="short"] .groupbar span {
+    display: none;
+  }
+  #family-tree .ft-demo[data-form="short"] .vx-map .vx-scope button {
+    flex-direction: column;
+    gap: 0;
+    padding: 0 0.7em;
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
 }
 #family-tree .ft-demo[data-form="short"] .vx-scope button {
   height: 40px;
@@ -628,7 +751,7 @@ body {
 #family-tree .ft-demo[data-form="short"] .vx-map .vx-magnify {
   top: 0;
 }
-#family-tree [data-form="short"].sheet :is(.vx-map .vx-info, .vx-map .vx-legend, .vx-map > .vx-buttons) {
+#family-tree [data-form="short"].sheet :is(.vx-map .vx-info, .vx-map > .vx-buttons) {
   display: none;
 }
 /* The cards take the whole height, and their words stand beside them. */
@@ -707,8 +830,8 @@ body {
   bottom: 6px;
   height: 44px;
 }
-#family-tree .ft-demo[data-form="short"] .rd-pages {
-  margin-left: 104px;
+#family-tree .ft-demo[data-form="short"] .rd-holder .rd-strip {
+  padding-left: 112px;
 }
 #family-tree [data-form="short"] .rd-steps {
   position: absolute;
@@ -720,13 +843,14 @@ body {
   min-height: 44px;
 }
 #family-tree [data-form="short"].record-open .ft-top,
+#family-tree [data-form="short"].record-open .groupbar,
 #family-tree [data-form="short"].record-open .dock {
   display: none;
 }
 #family-tree .ft-demo[data-form="short"].record-open .scene {
   margin-block: 4px max(4px, calc(var(--foot) - 12px));
 }
-#family-tree [data-form="short"] .rd-body {
+#family-tree [data-form="short"] .rd-body:not(.rd-stacked, .rd-single) {
   grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
   padding: 0 0 0 var(--side-l);
   gap: 18px;
@@ -735,23 +859,46 @@ body {
   overflow-x: auto;
   scrollbar-width: none;
 }
+/* Without a picture the text keeps clear of Back on both sides. */
+#family-tree [data-form="short"] .rd-single .rd-text {
+  padding: 10px max(124px + var(--side-l), (100% - 560px) / 2) 40px;
+}
+/* Beside an open profile there is room for one thing: the picture, or the text of a record without one. */
+#family-tree [data-form="short"].sheet .rd-stacked .rd-text {
+  display: none;
+}
+#family-tree [data-form="short"].sheet .rd-stacked .rd-holder {
+  height: auto !important;
+  flex: 1;
+}
+#family-tree [data-form="short"].sheet .rd-single {
+  margin-bottom: 54px;
+}
+#family-tree [data-form="short"].sheet .rd-single .rd-text {
+  padding-inline: max(18px, var(--side-l));
+}
+/* While a passage is shown its words need the height that the title takes. */
+#family-tree [data-form="short"] .rd-close > :is(.vx-eye, .rd-title) {
+  display: none;
+}
+#family-tree [data-form="short"] .rd-close .rd-proof {
+  margin-top: 0;
+}
+#family-tree [data-form="short"] .rd-bar:has(.rd-steps:not([hidden])) ~ .rd-body .rd-text.rd-close {
+  padding-top: 50px;
+}
 #family-tree .ft-demo[data-form="short"] .rd-passages button {
   padding: 0 0.7em;
   font-size: 13px;
 }
-#family-tree [data-form="short"] .rd-text {
+#family-tree [data-form="short"] .rd-body:not(.rd-stacked, .rd-single) .rd-text {
   padding: 4px max(12px, var(--right)) 40px 0;
 }
 #family-tree [data-form="short"] .rd-title {
   font-size: 22px;
 }
-#family-tree .ft-demo[data-form="short"] .st-layout {
-  padding-inline: calc(max(46px, 11cqw) + var(--left)) max(20px, var(--right));
-}
-#family-tree .ft-demo[data-form="short"] .st-jump {
-  left: var(--side-l);
-  right: var(--side-r);
-  top: 0;
+#family-tree .ft-demo[data-form="short"] .story {
+  --edge: max(24px, var(--left), var(--right));
 }
 #family-tree [data-form="short"] .notice {
   bottom: 4px;
@@ -780,44 +927,44 @@ body {
 #family-tree .ft-demo[data-form="upright"] .profile {
   padding: 22px 26px 40px;
 }
-#family-tree .ft-demo[data-form="upright"] .profile:has(> .tabs) {
+/* Who it is and what shows it on the left, what is told about them on the right. Each scrolls by itself. */
+#family-tree .ft-demo[data-form="upright"] .profile.person {
   display: grid;
-  grid-template-columns: minmax(230px, 0.62fr) 1fr;
-  grid-template-rows: repeat(6, auto) 1fr;
-  column-gap: 34px;
+  grid-template: auto 1fr / minmax(332px, 0.8fr) 1fr;
+  padding: 0;
 }
-#family-tree .ft-demo[data-form="upright"] .profile > * {
-  grid-column: 1;
-}
-#family-tree .ft-demo[data-form="upright"] .profile > .tabs {
-  grid-area: 1 / 2;
-  top: -22px;
-  margin-right: 48px;
-}
-#family-tree .ft-demo[data-form="upright"] .profile > .tab-body {
-  grid-area: 2 / 2 / 8 / 3;
-}
-#family-tree .ft-demo[data-form="upright"] .profile > .face {
-  width: 100%;
-  margin: 0 0 16px;
-  border-radius: 12px;
-  grid-row: 1 / 3;
-}
-#family-tree .ft-demo[data-form="upright"] .profile:has(> .tabs) > .allgroups {
+#family-tree .ft-demo[data-form="upright"] .person > .allgroups {
   grid-area: 1 / 1;
   justify-self: start;
+  margin: 14px 26px 0;
 }
-#family-tree .ft-demo[data-form="upright"] .profile > .allgroups + .face {
-  grid-row: 2 / 3;
+#family-tree .ft-demo[data-form="upright"] .person > .id {
+  grid-area: 2 / 1;
+  max-height: none;
+  padding: 22px 0 26px 26px;
+}
+#family-tree .ft-demo[data-form="upright"] .person > .detail {
+  grid-area: 1 / 2 / 3 / 3;
+  padding: 10px 26px 40px 30px;
+}
+#family-tree .ft-demo[data-form="upright"] .person .tabs {
+  top: -10px;
+  margin-right: 48px;
+}
+#family-tree .ft-demo[data-form="upright"] .person .face {
+  width: 100%;
+  margin: 0;
+  border-radius: 12px;
 }
 #family-tree .ft-demo[data-form="upright"] .face img {
-  height: 200px;
+  height: 210px;
 }
-#family-tree .ft-demo[data-form="upright"] .face:after {
-  display: none;
-}
-#family-tree .ft-demo[data-form="upright"] .profile:has(> .tabs) h2 {
+#family-tree .ft-demo[data-form="upright"] .person h2 {
+  font-size: 30px;
   padding-right: 0;
+}
+#family-tree .ft-demo[data-form="upright"] .face + h2 {
+  padding-left: 12px;
 }
 /* The profile says who it is, so the map keeps only its arrows. */
 #family-tree [data-form="upright"].sheet :is(.vx-map .vx-info, .vx-credit) {
@@ -902,4 +1049,66 @@ body {
 }
 #family-tree .askwho {
   margin-inline: var(--side-l) var(--side-r);
+}
+
+/* ---------- the narrowest pages ---------- */
+/* A narrow window beside another app, or a phone whose browser shows everything at 130 %. Whatever has
+   to give way here is said somewhere else on the same page, so that nothing lies on anything. */
+@container (max-width: 345px) {
+  /* On the tree a press beside it leads back to the start, so the name of the tree is not needed for that. */
+  #family-tree .ft-demo[data-form="phone"][data-screen="Tree"] .brand,
+  #family-tree .ft-demo[data-form="phone"] .groupbar span {
+    display: none;
+  }
+  #family-tree .ft-demo[data-form="phone"][data-screen="Tree"] .scope {
+    margin: 0;
+  }
+  #family-tree .ft-demo[data-form="phone"] .trace span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(100%);
+  }
+  #family-tree .ft-demo[data-form="phone"] .tools {
+    gap: 2px;
+  }
+  #family-tree .ft-demo[data-form="phone"] .lines button {
+    min-width: 40px;
+  }
+  #family-tree .ft-demo[data-form="phone"] .tools :is(.trace, .lives) {
+    flex: none;
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  /* The four filters and the button for the whole globe share one line. */
+  #family-tree .ft-demo[data-form="phone"] .vx-map .vx-scope {
+    left: 5px;
+  }
+  #family-tree .ft-demo[data-form="phone"] .vx-map .vx-scope button {
+    padding-inline: 0.35em;
+    font-size: 12px;
+  }
+  #family-tree .ft-demo[data-form="phone"] .vx-map .vx-magnify {
+    right: 5px;
+  }
+  #family-tree .ft-demo[data-form="phone"] .vx-view .vx-rec-title {
+    font-size: 14px;
+    line-height: 1.1;
+    white-space: normal;
+  }
+  #family-tree .ft-demo[data-form="phone"] .vx-ahead {
+    display: none;
+  }
+  #family-tree .ft-demo[data-form="phone"] .tl-facts {
+    flex-wrap: wrap;
+  }
+}
+/* On a small phone held sideways the way back, the way out of a passage and the full screen fill the line
+   under a scan. Two fingers zoom it there. */
+@container (max-width: 720px) {
+  #family-tree .ft-demo[data-form="short"] .rd-stage:not(.rd-full) .rd-tools button:not(:last-child) {
+    display: none;
+  }
 }

@@ -2,6 +2,8 @@
 // person or record, so the file can be rebuilt with more people, records or chapters.
 import { atHome, branchColors, lineNames } from "./settings.js"
 import { weigh } from "./certain.js"
+import { gatherEvents, tellAccounts } from "./events.js"
+import { LINKS, holds, linkRecord } from "./links.js"
 import { createViewpoint, identityOf } from "./viewpoint.js"
 
 // Strongest first. "group" is the group in data.json that shows the same people.
@@ -171,12 +173,21 @@ export function buildFamily(J, view = createViewpoint(J.people || {})) {
 
   // Records: the original index is kept because chapters, photos and links refer to it.
   const records = list(J.records).map((r, index) => {
-    const ids = known(r.people)
-    const lead = get(ids.find((n) => n > 3 && mine(n)) ?? ids.find((n) => n > 3) ?? ids[0])
+    const ids = known(r.people),
+      title = r.title || r.kind || "Record",
+      id = r.id || "r" + index,
+      { links, doubt, doubtWhy } = linkRecord({ ...r, id, title, caution: r.fit_note || "" }, ids.map(get), (n) => get(n ^ 1)),
+      rank = (n) => LINKS[links.get(n).state].rank,
+      // Whose record this is: the people it does name before those it may name, and them before the rest.
+      among = (list) => list.reduce((a, n) => (a == null || rank(n) < rank(a) ? n : a), null),
+      lead = get(among(ids.filter((n) => n > 3 && mine(n))) ?? among(ids.filter((n) => n > 3)) ?? ids[0])
     return {
       index,
-      id: r.id || "r" + index,
-      title: r.title || r.kind || "Record",
+      id,
+      title,
+      links,
+      doubt,
+      doubtWhy,
       kind: r.kind || "Other",
       year: Number.isFinite(r.year) ? r.year : null,
       place: r.place || "",
@@ -191,7 +202,7 @@ export function buildFamily(J, view = createViewpoint(J.people || {})) {
       personId: lead?.n ?? null,
       name: lead?.brief || "",
       branch: lead?.branch ?? null,
-      color: lead?.color || neutral,
+      color: (!doubt && lead?.color) || neutral, // no family's color until someone is known to be in it
       branches: [...new Set(ids.map((n) => get(n).branch))].filter((b) => b != null),
     }
   })
@@ -309,38 +320,8 @@ export function buildFamily(J, view = createViewpoint(J.people || {})) {
     }
     return out
   }
-  const life = new Map(lives.map((l) => [l.personId, l]))
-  const asEvent = (id, year, headline, p, record, major, named) => ({
-    ...(p ? life.get(p.n) : null),
-    id,
-    year,
-    headline,
-    major,
-    record,
-    personId: p?.n ?? null,
-    people: record ? record.people : named.map((q) => q.n),
-    name: p?.brief || headline,
-    short: p?.short || headline,
-    family: p ? familyOf(p.n) : "",
-    branch: p?.branch ?? null,
-    color: p?.color || neutral,
-    born: p?.born ?? null,
-    died: p?.died ?? null,
-  })
-  const events = list(J.events)
-    .filter((e) => Number.isFinite(e?.[0]))
-    .map(([year, text], i) => {
-      const named = whoIsIn(text, year)
-      return asEvent("e" + i, year, text, named.find((p) => mine(p.n)) || named[0], null, true, named)
-    })
-  for (const r of records)
-    if (r.year && r.personId) {
-      const there = r.people.map(get).filter((p) => p.born && p.died && p.born <= r.year && p.died >= r.year),
-        alive = there.find((p) => mine(p.n)) || there[0]
-      events.push(asEvent("s-" + r.id, r.year, r.title, alive || get(r.personId), r, false))
-    }
-  const told = (e) => (e.major ? 0 : e.record.kind === "Story" ? 1 : 2)
-  events.sort((a, b) => a.year - b.year || told(a) - told(b))
+  const life = new Map(lives.map((l) => [l.personId, l])),
+    { events, eventOf } = gatherEvents({ J, records, get, mine, placesOf, whoIsIn, life, familyOf, neutral })
 
   const places = list(J.places).map(([name, lat, lon, approx, ev], i) => ({
     i,
@@ -380,6 +361,11 @@ export function buildFamily(J, view = createViewpoint(J.people || {})) {
     featured,
     lives,
     events,
+    // The shared facts about evidence. See src/links.js and src/events.js.
+    linkOf: (record, n) => placesOf(+n).map((k) => record?.links.get(k)).filter(Boolean).sort((a, b) => LINKS[a.state].rank - LINKS[b.state].rank)[0] || null,
+    holds,
+    eventOf,
+    ...tellAccounts({ placesOf, recordById, eventOf }),
     places,
     journeys,
     groups,

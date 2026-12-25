@@ -23,4 +23,7 @@ The build copies these notices into the site, so nothing more is needed.
 
 ## In the pictures of the demo family
 
-The sample documents were drawn for this project, with Homemade Apple and Special Elite (Apache-2.0), and IM Fell English and Pinyon Script (SIL Open Font License 1.1). Pictures made with a font carry no conditions, and the fonts themselves are not in this repository.
+The documents and portraits were drawn for this project. Their lettering is set in free typefaces, and pictures made with a font carry no conditions. The fonts themselves are not in this repository.
+
+- Apache-2.0: Homemade Apple, Special Elite.
+- SIL Open Font License 1.1: Bilbo, Cedarville Cursive, Cutive Mono, Dawning of a New Day, GFS Didot, Goudy Bookletter 1911, Herr Von Muellerhoff, Holtwood One SC, IM Fell Double Pica, IM Fell DW Pica SC, IM Fell English, Jim Nightshade, La Belle Aurore, Libre Bodoni, Meddon, Mr De Haviland, Mrs Saint Delafield, Nothing You Could Do, Old Standard TT, Oswald, Petit Formal Script, Pinyon Script, Playfair Display SC, Reenie Beanie, Rye, Sorts Mill Goudy, Stalemate, Tangerine, UnifrakturMaguntia, Zeyada.

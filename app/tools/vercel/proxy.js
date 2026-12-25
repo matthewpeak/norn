@@ -4,9 +4,9 @@
 //
 // SITE_PASSWORD   the shared password
 // SESSION_SECRET  optional: 32 characters or more, used in place of the key in session-key.js
-import { createHmac, timingSafeEqual } from "node:crypto"
+import { createHash, createHmac, timingSafeEqual } from "node:crypto"
 import { next } from "@vercel/functions/middleware"
-import { signInPage, unfinishedPage } from "./signin.js"
+import { SCRIPT, signInPage, unfinishedPage } from "./signin.js"
 import { SESSION_KEY } from "./session-key.js"
 
 const COOKIE = "__Host-family"
@@ -25,8 +25,7 @@ const closed = {
 const pageHeaders = {
   ...closed,
   "Content-Type": "text/html; charset=utf-8",
-  "Content-Security-Policy":
-    "default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+  "Content-Security-Policy": `default-src 'none'; script-src 'sha256-${createHash("sha256").update(SCRIPT).digest("base64")}'; connect-src 'self'; style-src 'unsafe-inline'; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
 }
 const page = (html, status, more) => new Response(html, { status, headers: { ...pageHeaders, ...more } })
 const words = (text, status, more) => new Response(text + "\n", { status, headers: { ...closed, "Content-Type": "text/plain; charset=utf-8", ...more } })

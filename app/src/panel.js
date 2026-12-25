@@ -2,14 +2,18 @@
 import { el, button, lineColor, setText } from "./shared.js"
 import { mountSheet } from "./sheet.js"
 import { LINK, crossingOf, mark, plain, sureOf } from "./certain.js"
+import { LINKS, holds } from "./links.js"
+import { BOTH, tieOf } from "./ties.js"
 import { EVIDENCE, brokenLink, gen, provenTo, pathToRoot, peopleAt } from "./data.js"
 import { home } from "./settings.js"
-import { tiesOf } from "./evidence.js"
 import scopes from "../content/scopes.json"
 import { renderCover, src, small, kindLabel } from "./covers.js"
 
 // How firmly someone's service is known. What it rests on follows: "Service confirmed by his own sworn statement".
 const SERVED = { confirmed: "Service confirmed by ", probable: "Service probable, from ", account: "No military record found. It comes from " }
+
+// How sure a family link is, in a few words. The line beside them says it too: whole, thin, with gaps or unlit.
+const LINE = { Confirmed: ["Confirmed family link", "whole"], Probable: ["Probable family link", "thin"], "Shared tree only": ["Shared tree only", "gaps"], Conflict: ["Family link in doubt", "unlit"] }
 
 const TRACE =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="17" r="2.3"/><circle cx="19" cy="7" r="2.3"/><path d="M7.5 17h8a2.5 2.5 0 0 0 0-5h-7a2.5 2.5 0 1 1 0-5h8"/></svg>'
@@ -23,7 +27,12 @@ export function mountPanel(aside, model, actions) {
   close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>'
   let light = false
   // The words scroll in the box. Every new page of the panel starts at its first line.
-  const toTop = () => (box.scrollTop = aside.scrollTop = 0)
+  // On a desk and an iPad the profile stands still at the top, and what is told about the person scrolls below or beside it.
+  const more = () => box.querySelector(":scope > .detail")
+  const toTop = () => {
+    box.scrollTop = aside.scrollTop = 0
+    if (more()) more().scrollTop = 0
+  }
   // On a phone the panel is a sheet: src/sheet.js. Elsewhere none of this does anything.
   const area = el(aside, "div", "grip-area")
   area.append(grip)
@@ -34,7 +43,7 @@ export function mountPanel(aside, model, actions) {
     on: actions.asSheet,
     // Low shows who it is and the main action.
     lowest() {
-      const last = box.querySelector(":scope > .show") || box.querySelector(":scope > .kin") || box.querySelector("h2")
+      const last = box.querySelector(".id > .how") || box.querySelector(":scope > .show") || box.querySelector(".kin") || box.querySelector("h2")
       return last ? Math.min(300, last.offsetTop + last.offsetHeight + area.offsetHeight + 14) : 180
     },
     onClose,
@@ -87,46 +96,71 @@ export function mountPanel(aside, model, actions) {
     const path = links(body, ids)
     if (mine) path.lastChild.before(...view.between(n).map((words) => el(path, "span", "unnamed", words)))
   }
-  function recordRow(host, d) {
+  // n: whose profile it stands in, so that the row can say how sure it is that this is them.
+  function recordRow(host, d, n) {
     const b = button(host, "recrow", "Open: " + d.title, () => onRecord(d))
     const frame = el(b, "span", "recthumb")
     renderCover(el(frame, "span", "cv"), d)
     const t = el(b, "span", "", d.title)
-    el(t, "small", "", [kindLabel(d), d.year].filter(Boolean).join(", "))
+    const link = n && model.linkOf(d, n)
+    el(t, "small", "", [kindLabel(d), d.year].filter(Boolean).join(", ") + (["probable", "possible"].includes(link?.state) ? " · " + LINKS[link.state].label : ""))
   }
 
-  // The record that names a parent and child, with the way to it.
-  function tieCard(host, tie, text) {
-    const box = el(host, "div", "proven")
-    box.style.setProperty("--tone", tone(tie.parent))
-    el(box, "p", "", text || tie.says)
-    const b = button(box, "vx-jump", "See the record: " + tie.record.title, () => actions.onTie(tie), "See the record")
-    b.dataset.tie = tie.child + "-" + tie.parent
+  // Opens the record behind a tie, on the marked words where there are some.
+  const seeTie = (t) => (t.tie ? actions.onTie(t.tie) : onRecord(t.record))
+  function tieLine(host, n, t = tieOf(n, model)) {
+    if (!t) return
+    const line = el(host, "div", "bond")
+    el(line, "p", "", t.says)
+    if (!t.record) return
+    const b = button(line, "vx-jump", "See the record: " + t.record.title, () => seeTie(t), "See the record")
+    b.dataset.tie = (n >> 1) + "-" + n
   }
+  // One event, told in more than one way: what the sources agree on, what they do not, and each of them.
+  function toldTwice(host, x) {
+    const box = el(host, "details", "accounts"),
+      top = el(box, "summary", "")
+    el(el(top, "span", "", x.summary + " "), "small", "", "· " + x.differs)
+    for (const a of x.accounts) {
+      const one = el(box, "div", "account")
+      el(one, "p", "", a.says)
+      el(one, "small", "", a.by)
+      if (a.record) button(one, "vx-jump", "See the record: " + a.record.title, () => onRecord(a.record), "See the record")
+    }
+    return box
+  }
+  // A note of the data that gives only one of several accounts leaves it to the place where they all stand.
+  const evenly = (n, words) => model.everyAccount(n).reduce((t, x) => (x.oneSide ? t.replace(x.oneSide, "").trim() : t), words)
 
   const sections = {
     Story(body, p) {
-      const mine = (model.recordsOf.get(p.n) || []).filter((r) => r.kind === "Story")
+      const all = (model.recordsOf.get(p.n) || []).filter((r) => r.kind === "Story"),
+        is = (r) => model.linkOf(r, p.n)?.state,
+        mine = all.filter((r) => is(r) !== "context").sort((a, b) => (is(a) === "possible") - (is(b) === "possible")),
+        near = all.filter((r) => is(r) === "context")
       const lead = p.raw.story
-      if (lead) el(body, "p", "lead", lead)
-      if (p.raw.n) el(body, "p", lead ? "" : "lead", p.raw.n)
-      const ties = tiesOf(p.n, model),
-        up = ties.find((t) => t.child === p.n)
-      if (ties.length) el(body, "h3", "", "Why the link is believed")
-      for (const t of ties) tieCard(body, t, t === up ? p.raw.link : "")
-      if (mine.length) {
-        el(body, "h3", "", mine.length > 1 ? "Stories" : "A story")
-        for (const r of mine) {
-          const b = button(body, "tale", "Read: " + r.title, () => onRecord(r))
+      if (lead) el(body, "p", "lead", evenly(p.n, lead))
+      const note = p.raw.n && evenly(p.n, p.raw.n)
+      if (note) el(body, "p", lead ? "" : "lead", note)
+      const move = model.accountsOf(p.n, "move")
+      if (move) toldTwice(body, move)
+      const tales = (title, list) => {
+        if (!list.length) return
+        el(body, "h3", "", title)
+        for (const r of list) {
+          const b = button(body, "tale", "Read: " + r.title, () => onRecord(r)),
+            how = ["probable", "possible"].includes(is(r)) ? LINKS[is(r)].label : ""
           el(b, "strong", "", r.title)
           el(b, "span", "", r.says)
-          el(b, "small", "", [r.year, r.images.length ? "See the page" : "Read the source"].filter(Boolean).join("   ·   "))
+          el(b, "small", "", [r.year, how, r.images.length ? "See the page" : "Read the source"].filter(Boolean).join("   ·   "))
         }
       }
+      tales(mine.length > 1 ? "Stories" : "A story", mine)
+      tales("About the people around them", near)
       if (p.raw.facts?.length) {
         el(body, "h3", "", "From the records")
         const ul = el(body, "ul", "facts")
-        for (const f of p.raw.facts) el(ul, "li", "", f)
+        for (const f of p.raw.facts) el(ul, "li", "", evenly(p.n, f))
       }
       const ids = pathToRoot(p.n, view).slice(1)
       const broken = brokenLink(model, p.n)
@@ -138,11 +172,7 @@ export function mountPanel(aside, model, actions) {
       } else if (ids.length > 2) {
         const k = provenTo(model, p.n)
         if (k && k !== p.n)
-          el(body, "p", "aside", "Records prove this line as far as " + (k === ids[0] ? "" : "back as ") + model.get(k).short + ". Beyond that it rests on a shared family tree.")
-      }
-      if (p.raw.link && !up) {
-        el(body, "h3", "", "Why the link is believed")
-        el(body, "p", "", p.raw.link)
+          el(body, "p", "aside", "Records support this line as far as " + (k === ids[0] ? "" : "back as ") + model.get(k).short + ". Beyond that it rests on a shared family tree.")
       }
       if (ids.length) pathLinks(body, p.n, ids)
       life(body, p)
@@ -154,8 +184,8 @@ export function mountPanel(aside, model, actions) {
         const birth = sureOf(p, "birth"),
           trip = crossingOf(p.n)
         el(body, "p", "", "Came from: " + (birth.label || o?.from || p.raw.bp) + ".")
-        if (trip) el(body, "p", "aside", trip.text)
-        else if (known(o?.crossed)) el(body, "p", "aside", "The shared tree gives the crossing as " + o.crossed + ".")
+        if (trip && !model.accountsOf(p.n, "move")) el(body, "p", "aside", trip.text)
+        else if (!trip && known(o?.crossed)) el(body, "p", "aside", "The shared tree gives the crossing as " + o.crossed + ".")
         if (known(o?.settled)) el(body, "p", "aside", "Settled in " + o.settled + ".")
         if (o?.doubt) el(body, "p", "aside", plain(o.doubt, model.get))
       }
@@ -173,9 +203,12 @@ export function mountPanel(aside, model, actions) {
         ids = have(ids)
         if (!ids.length) return
         el(body, "h3", "", title)
+        const rests = ids.map((k) => (k >> 1 === n ? tieOf(k, model)?.rest : null)),
+          alike = ids.length === 2 && rests[0] && rests[0] === rests[1]
         for (const k of ids) {
           kinRow(body, k)
-          for (const t of tiesOf(n, model)) if (t.child === k || t.parent === k) tieCard(body, t)
+          if (k >> 1 === n && !alike) tieLine(body, k)
+          else if (alike && k === ids[1]) el(el(body, "div", "bond"), "p", "", BOTH[rests[0]])
         }
       }
       block("Parents", [2 * n, 2 * n + 1])
@@ -210,8 +243,18 @@ export function mountPanel(aside, model, actions) {
       if (ids.length > 1) pathLinks(body, n, ids)
     },
     Records(body, p) {
-      const mine = model.recordsOf.get(p.n) || []
-      for (const d of [...mine].sort((a, b) => b.images.length - a.images.length || (a.year ?? 9999) - (b.year ?? 9999))) recordRow(body, d)
+      const mine = [...(model.recordsOf.get(p.n) || [])].sort((a, b) => b.images.length - a.images.length || (a.year ?? 9999) - (b.year ?? 9999)),
+        is = (d) => model.linkOf(d, p.n).state
+      for (const [title, note, those] of [
+        ["", "", mine.filter((d) => holds(model.linkOf(d, p.n)))],
+        ["Possible matches", "Nothing proves that these are about the same person, so nothing said here rests on them.", mine.filter((d) => is(d) === "possible")],
+        ["About the people around them", "These do not name " + p.short + ".", mine.filter((d) => is(d) === "context")],
+      ]) {
+        if (!those.length) continue
+        if (title) el(body, "h3", "", title)
+        if (note) el(body, "p", "aside", note)
+        for (const d of those) recordRow(body, d, p.n)
+      }
       for (const s of p.raw.src || []) el(body, "p", "aside", s)
       if (!mine.length && !p.raw.src?.length)
         el(body, "p", "aside", p.status === "Living" ? "No records are shown for living people." : "No record has been found for this person yet.")
@@ -239,7 +282,14 @@ export function mountPanel(aside, model, actions) {
     if (!p.solid) el(body, "p", "unsure", "These dates and places come from a shared online tree. None of them has been matched to a record yet.")
     const open = [birth, death].filter((s) => s?.silent).length
     for (const [when, what, where, year, sure] of rows) {
-      const line = row(body, when, what, sure?.label || where, year ? () => onYear(year) : null)
+      const line = row(body, when, what, sure?.label || where, year ? () => onYear(year) : null),
+        told = model.accountsOf(n, { Born: "birth", Died: "death" }[what] || (what.startsWith("Married") ? "marriage" : "none"))
+      if (told) {
+        const small = line.querySelector("span small")
+        if (sure && small) small.prepend(mark(small, sure.known ? "known" : "likely"))
+        toldTwice(body, told)
+        continue
+      }
       if (!sure) continue
       const small = line.querySelector("span small")
       if (small) small.prepend(mark(small, sure.known ? "known" : "likely"))
@@ -255,17 +305,19 @@ export function mountPanel(aside, model, actions) {
       }
     }
   }
-  // act: the main action, [words, words for a screen reader, what it does]. "trace" has its mark.
+  // act: the main action, [words, words for a screen reader, what it does, why it is needed]. "trace" has its mark.
   // from: the list this person was reached from, [its name, the way back], or null.
   function person(n, tab, act, from) {
     const p = model.get(n)
     box.replaceChildren()
-    box.className = "profile"
+    box.className = "profile person"
     if (from) back(...from)
     aside.setAttribute("aria-label", p.brief)
     aside.style.setProperty("--tone", tone(n))
+    const id = el(box, "div", "id")
     if (p.photo) {
-      const b = button(box, "face", "Open the photograph of " + p.brief, () => onRecord(model.records[p.raw.photo.r]))
+      const d = model.records[p.raw.photo.r],
+        b = button(id, "face", "Open the photograph of " + p.brief, () => onRecord(d))
       // The whole photograph shows, over a soft copy of itself.
       const back = el(b, "span", "")
       back.style.backgroundImage = 'url("' + src(p.photo) + '")'
@@ -273,26 +325,40 @@ export function mountPanel(aside, model, actions) {
       im.src = src(p.photo)
       im.alt = "Photograph of " + p.brief
     }
-    const h = el(box, "h2", "", p.name)
+    const h = el(id, "h2", "", p.name)
     h.tabIndex = -1
-    el(box, "div", "kin", [p.relation, p.status === "Living" ? "" : p.years || "dates not found"].filter(Boolean).join(" · "))
+    el(id, "div", "kin", [p.relation, p.status === "Living" ? "" : p.years || "dates not found"].filter(Boolean).join(" · "))
     // Someone who is not an ancestor of whoever is looking stays here, and says how they fit in.
     const both = view.sharedWith(n)
-    if (both.length) el(box, "p", "aside fits", "You both come down from " + both.map((k) => model.get(k).short).join(" and ") + ".")
-    else if (!view.related(n)) el(box, "p", "aside fits", "No ancestor in this tree is shared with you.")
-    const e = EVIDENCE[p.status]
+    if (both.length) el(id, "p", "aside fits", "You both come down from " + both.map((k) => model.get(k).short).join(" and ") + ".")
+    else if (!view.related(n)) el(id, "p", "aside fits", "No ancestor in this tree is shared with you.")
+    const e = EVIDENCE[p.status],
+      tie = e && tieOf(n, model)
     if (e) {
-      const proof = el(box, "div", "proof")
-      proof.style.setProperty("--proof", light ? e.day : e.color)
-      el(proof, "strong", "", LINK[p.status]?.label || p.status)
-      el(proof, "span", "", LINK[p.status]?.means || e.means)
+      const how = el(id, "details", "how"),
+        top = el(how, "summary", ""),
+        [words, line] = LINE[p.status]
+      el(top, "i", "sure-" + line).setAttribute("aria-hidden", "true")
+      el(top, "span", "", words)
+      el(how, "p", "", LINK[p.status]?.means || e.means)
+      // What is written about this link or the one above it, in full.
+      if (p.raw.link) el(how, "p", "", p.raw.link)
+    }
+    if (tie) el(id, "p", "says", tie.says)
+    if (act?.[3]) el(id, "p", "aside fits", act[3])
+    const acts = el(id, "div", "acts")
+    if (tie?.record) {
+      const b = button(acts, "see", "See the record: " + tie.record.title, () => seeTie(tie), "See the record")
+      b.dataset.tie = (n >> 1) + "-" + n
     }
     if (act) {
-      const b = button(box, "show", act[1], () => onShow(act[2]), act[0])
+      const b = button(acts, "show", act[1], () => onShow(act[2]), act[0])
       if (act[2] === "trace") b.insertAdjacentHTML("afterbegin", TRACE)
     }
-    const tabs = el(box, "div", "tabs"),
-      body = el(box, "div", "tab-body")
+    if (p.photo && model.linkOf(model.records[p.raw.photo.r], n)?.state === "possible") el(id, "p", "aside fits", "The photograph: " + LINKS.possible.label.toLowerCase().replace("· i", "· I") + ".")
+    const rest = el(box, "div", "detail")
+    const tabs = el(rest, "div", "tabs"),
+      body = el(rest, "div", "tab-body")
     tabs.setAttribute("role", "tablist")
     const paint = (name) => {
       for (const b of tabs.children) {
@@ -377,7 +443,7 @@ export function mountPanel(aside, model, actions) {
     if (within) back("All groups", onGroups)
     const h = el(box, "h2", "", within ? within.name : "Groups")
     h.tabIndex = -1
-    el(box, "p", "aside", "Choose one to see only those people, and their lines to " + view.toStart + ", in every view. Choose its number for " + (within ? "their names and how each of them served." : "a list of names."))
+    el(box, "p", "aside", "Choose one to see only those people in every view. Choose its number for " + (within ? "their names and how each of them served." : "a list of names."))
     const add = (host, id, name, when, ids, open) => {
       const row = el(host, "div", "grouprow"),
         many = ids.length + (ids.length === 1 ? " person" : " people")
@@ -540,10 +606,11 @@ export function mountPanel(aside, model, actions) {
     get lowered() {
       return sheet.at === "low"
     },
-    where: () => ({ at: box.scrollTop, all: aside.scrollTop, sheet: sheet.at }),
+    where: () => ({ at: box.scrollTop, more: more()?.scrollTop || 0, all: aside.scrollTop, sheet: sheet.at }),
     stand(spot) {
       sheet.stand(spot.sheet || "half")
       box.scrollTop = spot.at
+      if (more()) more().scrollTop = spot.more || 0
       aside.scrollTop = spot.all
     },
     focus: () => box.querySelector("h2")?.focus({ preventScroll: true }),

@@ -1,28 +1,29 @@
-import { button, controls, el, halo, openContext, bound, wrap, lineColor, surface2d, release, setText, reducedMotion, dashOf } from "./shared.js"
+import { button, controls, el, halo, openContext, bound, wrap, lineColor, surface2d, release, setText, reducedMotion, dashOf, coarse } from "./shared.js"
 import { zoomPad } from "./gestures.js"
 import { clock, shine } from "./pulse.js"
 import { globeSurface, worldMask, borderArcs, areaLabels } from "./globe.js"
-import { globeStart, home } from "./settings.js"
-import { AREA, explain, mark } from "./certain.js"
+import { globeStart, home, tones } from "./settings.js"
+import { explain, mark } from "./certain.js"
+import { LINKS } from "./links.js"
+import { kindLabel } from "./covers.js"
+import { byThen } from "./gather.js"
 
 const deg = Math.PI / 180
+const plainly = (words) => words[0].toLowerCase() + words.slice(1)
+// Every journey is of one of the first three kinds, so their counts add up to the last.
 const SCOPES = [
-  ["ocean", "Crossings"],
-  ["land", home.inside],
-  ["all", "All"],
+  { key: "ocean", name: "Crossings", one: "crossing", many: "crossings", each: "Each crosses an ocean." },
+  { key: "land", name: home.inside, one: "move " + plainly(home.inside), many: "moves " + plainly(home.inside), each: "Each stays " + plainly(home.inside) + "." },
+  { key: "europe", name: home.outside, one: "move " + plainly(home.outside), many: "moves " + plainly(home.outside), each: "Each stays " + plainly(home.outside) + "." },
+  { key: "all", name: "All", one: "journey", many: "journeys", each: "" },
 ]
-const KEY = [
-  ["known", "Documented"],
-  ["area", "Area only"],
-  ["likely", "Not proven"],
-]
-const MEANS = [
-  ["known", "Documented place", "A record names it."],
-  ["area", "Documented area", "A record names only the county or region. " + AREA],
-  ["likely", "Not proven", "Likely, disputed, or from the shared tree alone."],
-  ["line", "Solid line", "A record documents the crossing."],
-  ["dash", "Broken line", "Drawn between two life events. No record documents the crossing or move."],
-]
+// What a line that is not whole stands for, said with the journey it belongs to.
+const MEANS = {
+  broken: "The broken line joins two life events.",
+  ways: "The broken lines join the voyage to life events before and after it.",
+}
+const amount = (n, of) => n + " " + (n === 1 ? of.one : of.many)
+const inWords = (list) => list.slice(0, -1).join(", ") + (list.length > 1 ? " and " : "") + (list.at(-1) || "")
 // The shapes of the land, worked out in short steps while nothing else is going on.
 // take() finishes whatever is left at once.
 export function readyLand(world, states) {
@@ -76,37 +77,44 @@ function* steps(world, states) {
 // wide    the visitor asked for the whole globe, so the chosen journey steps back among the others
 // placed  where each label sits beside its mark. It is worked out for the view a camera move will
 //         end in, before the move starts, so labels keep their place while the globe turns.
+// site    a record's own place, shown alone: see siteFor() in app.js. While it is there, no journey is
 export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onScope, onFull, onBrowse, recordOf, onRecord, onLost }) {
   const globe = el(host, "canvas", "vx-globe")
   globe.setAttribute("role", "img")
   globe.setAttribute("aria-label", "Globe of family journeys. Drag to turn it, pinch or scroll to zoom.")
   const still = el(host, "canvas", "vx-sky")
   const overlay = el(host, "canvas", "vx-sky")
+  still.style.transformOrigin = overlay.style.transformOrigin = "0 0"
   still.setAttribute("aria-hidden", "true")
   overlay.setAttribute("aria-hidden", "true")
   const labels = el(host, "div", "vx-pins")
   const scopes = el(host, "div", "vx-scope")
   scopes.setAttribute("role", "group")
   scopes.setAttribute("aria-label", "Which journeys to show")
-  const scopeButtons = SCOPES.map(([key, text]) => {
-    const b = button(scopes, "", text, () => onScope(key), text)
+  const scopeButtons = SCOPES.map(({ key, name }) => {
+    const b = button(scopes, "", name, () => onScope(key), name)
     b.dataset.scope = key
     el(b, "small", "")
     return b
   })
-  const info = openContext(host, "Open traveler", () => (active || own) && onOpen(active || waiting, lead()))
+  const info = openContext(host, "Open traveler", () => (site ? site.spot.place && onPlace(site.spot.place) : (active || own) && onOpen(active || waiting, lead())))
   info.sub.remove()
+  // One line under the name: when it was, or what lies around a record's place, and then who came along.
+  const line = el(info.box, "div", "vx-when")
+  const when = el(line, "span", "")
+  const party = el(line, "span", "vx-party")
+  const says = el(info.box, "p", "vx-says")
   const ends = el(info.box, "div", "vx-ends")
   const endRows = ["from", "to"].map((side) => {
     const b = button(ends, "vx-end", "", () => told() && toggleTip(b, told()[side]))
     b._end = () => told()?.[side]
     return b
   })
-  const party = el(info.box, "div", "vx-party")
   const fine = el(info.box, "div", "vx-fine")
   const way = button(info.box, "vx-jump vx-way", "", null, "")
   way.hidden = true
-  const see = button(ends, "vx-jump vx-way vx-see", "", () => onRecord(recordOf(active)), "")
+  const see = button(line, "vx-jump vx-see", "", () => onRecord(site?.record || recordOf(active)), "")
+  const apart = el(info.box, "div", "vx-apart")
   const arrows = controls(host, "journey", step)
   const place = el(arrows.group, "span", "vx-place-count")
   arrows.group.insertBefore(place, arrows.next)
@@ -115,9 +123,7 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
   button(zoom, "vx-plus", "Zoom in on map", () => scale(1.62), "+")
   button(zoom, "vx-center", "Show the whole globe", reset, "◎")
   el(host, "small", "vx-credit", "Natural Earth · World Atlas 2.0.2 · US Atlas")
-  // What the marks mean, and a place to say why one of them is uncertain.
-  const legend = button(host, "vx-legend", "What the marks on the map mean", () => toggleTip(legend, "key"))
-  for (const [kind, word] of KEY) mark(legend, kind).after(word)
+  // A place to say why something is uncertain.
   const tip = el(host, "div", "vx-tip")
   tip.id = "vx-tip"
   tip.setAttribute("role", "tooltip")
@@ -139,37 +145,43 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     subset = [],
     drawn = [],
     active,
+    site = null,
     waiting = null, // the selected person's journey, when the year hides it
     own = false, // the frame is about the selected person, with or without a journey
     raf = 0,
     last = 0,
+    bloomWas = 1,
     glowing = 0, // how far the lights have come up, 0 to 1
-    runFrom = 0, // where in its round the runner was when the chosen route was complete
     beacons = [], // the marks that breathe
     dirty = true,
     moving = null,
     chosen = false,
+    alone = false, // the words are about one journey, person or place, so everything else recedes
     wide = false,
     calm = 0,
     bloom = 1,
     framed = false, // the camera still stands where the last journey put it
     planned = false,
     planAt = 0,
-    wheelAt = -1e4,
     revealAt = -1e4,
     related = new Set(),
     inDrawn = new Set(),
     fading = false,
     fresh = true, // nothing has been drawn yet, so nothing fades in
     bare = false, // a passage is bringing the chosen route in, so it is left out until it lands
-    stale = false, // the view moved since names and lines were chosen
+    grounded = "", // the globe as it was last drawn
+    livelier = true, // something stands on the live layer
+    unsettled = 0, // the hand moved the view: which step of putting everything in order comes next
+    restir = false, // a year passed or a journey fades, and the page's own layers stay as they are
+    laid = null, // the view that the page's own layers were drawn for
+    gripped = null, // the place under the hand, which stays there while those layers are stretched
+    handAt = -1e4,
     risen = 1, // how far the route on show has taken over from the one before it
     ebbing = null, // that one
     drawnTo = -1 // how much of the chosen route the still layer shows
   let placed = []
   const strokes = [0, 0, 0, 0]
   const strength = new Map() // how far each journey on the globe has faded in
-  const REVEAL = 950
   const fingers = new Map()
   let grab = null,
     coast = null // the turn that runs on after a flick, in radians a millisecond
@@ -298,17 +310,27 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
   // How much of the frame a journey takes, with room for the names of its two ends.
   const reach = [0, 0, 0, 0]
   function extent(j, slim) {
-    const q = shape(j)
-    if (!q || q.deep < 0.1) return null
-    const [L, R] = q.X < q.E ? [j.from, j.to] : [j.to, j.from]
-    const room = (loc) => (small() || slim ? 20 : h < 320 ? 56 : Math.min(250, loc.label.length * 8 + 62))
-    const top = Math.min(q.Y, q.F, (q.Y + q.F + 2 * q.cy) / 4),
+    let left = 1e9,
+      right = -1e9,
+      top = 1e9,
+      low = -1e9
+    for (const leg of j.legs) {
+      const q = shape(leg)
+      if (!q || q.deep < 0.1) return null
+      left = Math.min(left, q.X, q.E)
+      right = Math.max(right, q.X, q.E)
+      top = Math.min(top, q.Y, q.F, (q.Y + q.F + 2 * q.cy) / 4)
+      low = Math.max(low, q.Y, q.F)
+    }
+    const q = shape(j),
+      [L, R] = q.X < q.E ? [j.from, j.to] : [j.to, j.from]
+    const room = (loc) => (small() || slim ? 20 : h < 320 ? 56 : Math.min(250, Math.max(...cutName(loc.label).map((t) => t.length)) * 9 + 34)),
       air = slim ? 16 : small() ? 50 : 34
-    reach[0] = Math.min(q.X, q.E) - room(L)
+    reach[0] = left - room(L)
     reach[1] = top - air
-    reach[2] = Math.max(q.X, q.E) + room(R)
-    reach[3] = Math.max(q.Y, q.F) + air
-    return q
+    reach[2] = right + room(R)
+    reach[3] = low + air
+    return Math.max(right - left, q.length)
   }
   const fitsIn = (c) => reach[0] >= c[0] - 1 && reach[1] >= c[1] - 1 && reach[2] <= c[2] + 1 && reach[3] <= c[3] + 1
   // The closest view that holds both ends, the curve and the two names inside a clear part.
@@ -339,7 +361,7 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
           view.lat = bound(Math.atan2(up, q) - Math.asin(bound(dy / Math.hypot(up, q), -0.95, 0.95)), -1.45, 1.45)
           const shown = within(view, () => {
             const e = extent(j, slim)
-            ok = !!e && fitsIn(c) && e.length <= most
+            ok = !!e && fitsIn(c) && e <= most
             return !!e
           })
           if (!shown) return null
@@ -375,6 +397,19 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     }
     return best || { lon, lat, zoom: 1 }
   }
+  // Stands on one place, as close as it is known: near a town, further off for a county or a state.
+  function standOn({ loc, spot }, ms) {
+    if (!w) return
+    if (!loc) {
+      framed = false
+      return fly(defaultCam, ms)
+    }
+    const all = clearings(),
+      c = all.length > 1 && !small() ? all[1] : all[0]
+    const zoom = { town: 6.4, area: 5, state: 3 }[spot.exact] * (small() ? 1.25 : 1)
+    lookAt({ lat: loc.xy[1] * deg, lon: loc.xy[0] * deg }, zoom, ms, c)
+    framed = true
+  }
   function focus(j, ms) {
     if (!w) return
     const view = frameFor(j)
@@ -390,23 +425,124 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     }
     fly(view, ms)
   }
-  function pick(j) {
+  // about: whose side of the journey to tell, when it is not the selected person's.
+  function pick(j, about) {
     const again = j === active && chosen
     wide = false
     if (again) {
       begin(performance.now())
       focus(j)
     }
-    onSelect(j)
+    onSelect(j, about)
+  }
+  // ---------- the years play
+  // Every place lights up when somebody of the family is known to be there, and stays lit. Journeys
+  // come up in their year and then fade to threads. The camera leaves its place for one thing only, a
+  // crossing that a record documents: it frames the voyage, the light runs it once, and the camera
+  // goes back. As soon as a hand touches the globe it is the visitor's, and the camera stays out of it.
+  // A journey that is only inferred appears and never moves.
+  const RECENT = 16 // years for which a journey stays bright
+  const VOYAGE = 1900 // how long the camera stays once the voyage has been drawn
+  let voyage = null, // { j, back: the view before it, ends }
+    handed = false,
+    spoken = null, // the voyage that the words tell of
+    lastYear = 0,
+    tickAt = 0,
+    picked = 0
+  const madeIn = (j) => j.route.year || j.year
+  // Called for each year that passes. Changes nothing on the page but a few words.
+  function pass(first) {
+    const now = performance.now(),
+      from = first ? s.year : lastYear
+    if (first) handed = false
+    lastYear = s.year
+    tickAt = now
+    const sailed = handed || voyage ? null : subset.find((j) => madeIn(j) > from && madeIn(j) <= s.year && j.legs.some((l) => l.line === "whole"))
+    if (sailed && allowedMotion()) {
+      voyage = { j: sailed, back: { ...cam }, ends: Infinity }
+      fly(frameFor(sailed), 1000)
+      begin(now)
+      voyage.ends = revealAt + timing(sailed).total + VOYAGE
+    }
+    if (first || (sailed && voyage) || now - planAt > 600) planned = false
+    restir = true
+    // The words keep up in steps of three years, which reads the same and is a third of the work.
+    const sail = voyage?.j
+    if (!first && sail === spoken && s.year % 3) return
+    spoken = sail
+    const n = byThen(s.gathering.people, s.year)
+    plainEyebrow([s.name || "Everyone", "by " + s.year].join(gap().slice(5)))
+    setText(info.name, people(n))
+    setText(when, sail ? sail.name + (sail.legs.length > 2 ? ", " + sail.legs[1].from.label + " to " + sail.legs[1].to.label : ", " + sail.from.label + " to " + sail.to.label) : "in " + amount(s.gathering.spots.filter((at) => at.now).length, { one: "place", many: "places" }))
+    setText(party, sail ? sail.route.title.toLowerCase() : "")
+  }
+  // The voyage is over: the camera goes back to where the visitor had it, unless they have moved it.
+  function homeward(now) {
+    if (!voyage || (now < voyage.ends && !handed && s.playing)) return
+    const { back } = voyage
+    voyage = null
+    ebbing = active
+    risen = 0
+    active = null
+    planned = false
+    if (!handed && s.playing) fly(back, 1100)
+  }
+  // How many people had been at each place by the year on show.
+  let counted = 0,
+    countedIn = null
+  function count() {
+    if (!s.gathering || (counted === s.year && countedIn === s.gathering)) return
+    const now = performance.now()
+    for (const at of s.gathering.spots) {
+      const n = byThen(at.people, s.year)
+      if (n > (at.now || 0) && s.playing) {
+        at.since = now
+        at.burst = at.now ? 0.3 : 1 // the first to come there count most
+        if (!flares.includes(at)) flares.push(at)
+      }
+      at.now = n
+    }
+    counted = s.year
+    countedIn = s.gathering
+    restir = true
   }
   // Something other than a turning globe changed: labels and lines have to be chosen anew.
   function changed() {
     dirty = true
     planned = false
   }
-  // The chosen route draws itself from its first place to its last, and lights follow it for a while.
+  // The camera has both ends in the frame first. Then the stretches of the way come one after the
+  // other. One that an account tells of is drawn from its first place to its last with a light at its
+  // head, once. One that is only inferred appears where it is, all at once, because nobody knows the
+  // way that was taken. After that the picture is still.
   function begin(now) {
-    revealAt = now + (moving ? moving.ms * 0.4 : 80)
+    revealAt = now + (moving ? moving.ms : 60)
+  }
+  const known = (leg) => leg.line === "whole" || leg.line === "thin"
+  function timing(j) {
+    if (j.legs.total) return j.legs
+    let at = 0,
+      end = 0
+    for (const leg of j.legs) {
+      const a = (leg.from.v ??= vector(leg.from.xy)),
+        b = (leg.to.v ??= vector(leg.to.xy)),
+        far = Math.acos(bound(a[0] * b[0] + a[1] * b[1] + a[2] * b[2], -1, 1))
+      leg.starts = at
+      leg.lasts = known(leg) ? bound(560 + far * 820, 620, 1350) : 360
+      end = at + leg.lasts
+      at += leg.lasts * (known(leg) ? 0.94 : 0.6)
+    }
+    j.legs.total = end + 420 // the light goes out where it arrived
+    return j.legs
+  }
+  const eased = (t) => t * t * (3 - 2 * t)
+  const partOf = (leg, elapsed) => eased(bound((elapsed - leg.starts) / leg.lasts, 0, 1))
+  // A hand on the globe takes over at once. What is left of the journey is drawn under it.
+  function takeOver() {
+    if (moving) unsettled = 1
+    moving = coast = null
+    revealAt = Math.min(revealAt, performance.now())
+    handed = true
   }
   function step(dir) {
     if (!subset.length) return
@@ -419,20 +555,18 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
   function openTip(anchor, about, at) {
     if (!about) return
     tip.replaceChildren()
-    if (about === "key")
-      for (const [kind, name, means] of MEANS) {
-        const row = el(tip, "p", "vx-tip-row")
-        mark(row, kind)
-        const t = el(row, "span", "")
-        el(t, "strong", "", name)
-        t.append(" " + means)
+    if (about.accounts)
+      for (const { says, by } of about.accounts) {
+        const p = el(tip, "p", "", says)
+        el(p, "small", "", by)
       }
-    if (about === "key") el(tip, "p", "", "The curves only join two places. They do not show the way anyone traveled.")
     else {
       const e = explain(about)
-      const head = el(tip, "strong", "", e.title)
-      head.style.setProperty("--vx", lineColor(told(), s.light))
-      el(tip, "small", "", [about.what, e.word].filter(Boolean).join("  ·  "))
+      el(tip, "strong", "", e.title)
+      el(tip, "small", "", about.what)
+      const how = el(tip, "p", "vx-sure")
+      how.style.setProperty("--vx", at ? lineColor(at[2], s.light) : anchor.style?.getPropertyValue("--vx") || lineColor(told(), s.light))
+      mark(how, about.mark, about.approx).after(e.word)
       for (const line of e.lines) el(tip, "p", "", line)
       // Where the words about the trip have no room of their own, they come with its last place.
       const trip = told()
@@ -450,7 +584,7 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
       below = a.bottom - box.top + 9
     let top = above > 6 ? above : below + th < h - 6 ? below : bound(above, 6, Math.max(6, h - th - 6)),
       left = bound(a.left - box.left, 8, Math.max(8, w - tw - 8))
-    if (small() && about !== "key") [left, top] = clearing(a, box, left, top, tw, th)
+    if (small()) [left, top] = clearing(a, box, left, top, tw, th)
     tip.style.transform = "translate(" + Math.round(left) + "px," + Math.round(top) + "px)"
   }
   // On a phone an explanation is as wide as the map. It goes where it hides least of what it is
@@ -461,7 +595,7 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     if (q) for (const [u, v] of [[q.X, q.Y], [q.E, q.F]]) keep.push([{ left: box.left + u - 15, right: box.left + u + 15, top: box.top + v - 15, bottom: box.top + v + 15 }, 40])
     for (const n of labels.querySelectorAll(".vx-chosen")) keep.push([n.getBoundingClientRect(), 9])
     for (const n of [info.eyebrow, info.name, ...endRows]) keep.push([n.getBoundingClientRect(), 14])
-    keep.push([info.box.getBoundingClientRect(), 1], [legend.getBoundingClientRect(), 3])
+    keep.push([info.box.getBoundingClientRect(), 1])
     let best = null
     for (const x of [left, 8, w - tw - 8])
       for (let y = 6; y <= Math.max(6, h - th - 6); y += 6) {
@@ -500,8 +634,6 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     node.addEventListener("blur", closeTip)
   }
   endRows.forEach((b) => (b.setAttribute("aria-expanded", "false"), tells(b, b._end)))
-  legend.setAttribute("aria-expanded", "false")
-  legend.addEventListener("blur", closeTip)
   const away = (e) => held && !tipFor?.contains?.(e.target) && closeTip()
   document.addEventListener("pointerdown", away, true)
   host.addEventListener("keydown", (e) => {
@@ -511,60 +643,92 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
   })
   // Each traveler has events and certainty of their own, so the journey on show takes the side of
   // the person it is about, and goes back to the lead traveler's when another is on show.
-  let turned = null
+  // With a group in view a journey is about someone in it, and nobody else is named or gives it a color.
+  const sideOf = (j) => (!s.members || s.members.has(j.personId) ? j.personId : (j.people.find((n) => s.members.has(n)) ?? j.personId))
   function takeSides() {
     const j = told()
-    if (turned && turned !== j) turned.tell(turned.personId)
-    turned = j || null
-    j?.tell(lead())
+    for (const o of s.journeys) {
+      const n = o === j ? lead() : sideOf(o)
+      if (o.side !== n) o.tell((o.side = n))
+    }
   }
   // j.party names each person once, even someone two lines lead back to.
-  const others = (j) => j.party.filter((n) => n !== lead() && !s.places?.includes(n))
+  const others = (j) => j.party.filter((n) => n !== lead() && !s.places?.includes(n) && (!s.members || s.members.has(n)))
   const gap = () => (small() ? " line  /  " : " line    /    ")
   // The journey the words are about: the one shown, or the selected person's own while it waits.
-  const told = () => active || waiting
+  const told = () => (s.playing ? null : active || waiting)
   // A journey shared by several people is told from the selected one's side.
   const lead = () => {
     const j = told()
-    return !j || j === s.journey || j.people.includes(s.id) ? s.id : j.personId
+    return !j || j === s.journey || j.people.includes(s.id) ? s.id : sideOf(j)
   }
   // The line, how the trip is known and by whose account. A phone on its side leaves out the first.
+  // The stroke before the words is drawn as the journey is: whole, thin, broken or unlit.
   function sayHow(j) {
     info.eyebrow.replaceChildren()
+    info.eyebrow.dataset.line = j.route.line
     const words = el(info.eyebrow, "span", "vx-how")
     if (j.family) el(words, "span", "vx-of", j.family + gap())
     words.append(j.route.title)
     if (j.route.by) el(words, "span", "vx-by", ", by " + j.route.by)
   }
+  function plainEyebrow(words) {
+    delete info.eyebrow.dataset.line
+    setText(info.eyebrow, words)
+  }
+  // "Crossed in September 1821", or for a trip that no account dates, the two events it lies between.
+  // Where accounts of it differ, both are one tap away.
+  function sayWhen(j) {
+    const { first, year, route } = j.as(lead()),
+      told = s.accountsOf(lead())
+    if (told?.differs && told.summary.includes(String(year))) {
+      const b = button(when, "vx-differ", told.summary + ". " + told.differs + " See the accounts", () => toggleTip(b, told), told.summary + " · " + told.differs)
+      b.setAttribute("aria-expanded", "false")
+    } else setText(when, (j.ocean ? "Crossed " : "Moved ") + (route.when || (first < year ? "between " + first + " and " + year : "in " + year)))
+  }
+  // What is on the globe while nobody's journey is chosen. The heading counts the very journeys that
+  // are drawn, and the words say what a whole and a broken line mean, by how many of them there are.
+  function overviewWords() {
+    const of = SCOPES.find((o) => o.key === s.scope),
+      n = subset.length
+    plainEyebrow([s.name || "Everyone", s.year < s.lastYear && "through " + s.year].filter(Boolean).join(gap().slice(5)))
+    setText(info.name, amount(n, of))
+    if (!n) {
+      const next = journeys.find(fits)
+      return setText(when, next ? "The first is dated " + next.year + "." : "")
+    }
+    const parts = SCOPES.slice(0, 3).map((o) => [subset.filter((j) => j.kind === o.key).length, o]).filter(([k]) => k)
+    setText(when, of.each || (parts.length > 1 ? inWords(parts.map(([k, o]) => amount(k, o))) + "." : ""))
+    const count = { whole: 0, thin: 0, broken: 0, unlit: 0 }
+    for (const j of subset) count[j.route.line]++
+    const row = el(fine, "span", "vx-lines")
+    const say = (kind, words) => count[kind] && mark(el(row, "span", ""), kind).after(words(count[kind]))
+    say("whole", (k) => k + " documented")
+    say("thin", (k) => k + " reported or probable")
+    say("broken", (k) => k + " drawn between two life events, with no record of the trip")
+    say("unlit", (k) => k + " in doubt")
+  }
   // No journey is shown as chosen. Say why, and offer the way on.
   function standIn() {
     const j = waiting,
-      name = s.nameOf(s.id),
-      next = journeys.find(fits)
+      name = s.nameOf(s.id)
     info.name.disabled = !own
     info.box.style.setProperty("--vx", j ? lineColor(j, s.light) : "var(--muted)")
     if (j) sayHow(j)
-    else setText(info.eyebrow, own ? "Selected person" : "Journeys")
-    setText(info.name, own ? name : subset.length ? "All journeys" : "No journeys here yet")
+    else if (own) plainEyebrow("Selected person")
+    else overviewWords()
+    if (own) {
+      setText(info.name, name)
+      if (!j) setText(when, s.members && !s.places.some((n) => s.members.has(n)) ? s.outside || "Not among the people shown now." : "No journey is mapped for this person.")
+      else setText(fine, "Dated by an event in " + j.as(s.id).year + ", so it is hidden while the year is " + s.year + ".")
+    }
     info.name.setAttribute("aria-label", own ? "Open " + name : info.name.textContent)
-    party.textContent = j
-      ? ""
-      : own
-        ? s.members && !s.places.some((n) => s.members.has(n))
-          ? s.outside || "Not among the people shown now."
-          : "No journey is mapped for this person."
-        : subset.length
-          ? "Choose one on the globe, or step through them."
-          : next
-            ? "First journey by " + next.year
-            : ""
-    setText(fine, j ? "Dated by an event in " + j.as(s.id).year + ", so it is hidden while the year is " + s.year + "." : "")
     if (j) offer("Show full journey", () => onFull(j))
     else if (own) offer("Browse all journeys", () => onBrowse(true))
     else if (s.browsing) offer("Back to " + name, () => onBrowse(false))
     else offer()
     arrows.group.hidden = subset.length < 1
-    setText(place, String(subset.length))
+    place.hidden = true
   }
   function offer(text, go) {
     way.hidden = !text
@@ -572,15 +736,57 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     setText(way, text || "")
     way.setAttribute("aria-label", text || "")
   }
+  // A record's own place: where it is, what the record says happened there, how exactly the place is
+  // known, and whether the record is about anyone here. Journeys belong to people and not to the
+  // record, so they stand apart from it, and only those of people it is known to name are offered.
+  function siteWords() {
+    const { record, spot, trips, maybe } = site
+    info.box.style.setProperty("--vx", site.tone)
+    plainEyebrow([kindLabel(record), record.year].filter(Boolean).join(gap().slice(5)))
+    setText(info.name, spot.label || "Place not known")
+    info.name.disabled = !spot.place
+    info.name.setAttribute("aria-label", (spot.name || "Place not known") + (spot.place ? ". See who was here" : ""))
+    setText(when, spot.around)
+    const how = el(party, "span", "vx-sure")
+    if (spot.exact) mark(how, spot.exact === "town" ? "known" : "area")
+    how.append(spot.words)
+    setText(says, record.says || record.title)
+    if (record.year > s.year) setText(fine, "Dated " + record.year + ", after the year shown, " + s.year + ".")
+    if (maybe.length) {
+      const row = el(apart, "div", "vx-maybe")
+      mark(row, "unlit")
+      const t = el(row, "span", "")
+      el(t, "strong", "", LINKS.possible.label)
+      const { n, why } = maybe[0]
+      button(t, "", "Open " + s.nameOf(n), () => onOpen(null, n), s.nameOf(n) + (s.yearsOf(n) ? ", " + s.yearsOf(n) : ""))
+      const said = record.says.toLowerCase().includes(why.toLowerCase().replace(/\.$/, ""))
+      el(t, "small", "", [!said && why, !trips.length && "No journey is drawn from this record."].filter(Boolean).join(" "))
+    } else if (record.doubtWhy) el(apart, "small", "", record.doubtWhy)
+    apart.append(see)
+    if (trips.length) {
+      el(apart, "h4", "", trips.length > 1 ? "Journeys of the people it names" : "A journey of someone it names")
+      for (const { j, n } of trips.slice(0, h < 320 ? 1 : small() ? 2 : 3)) {
+        const { from, to, route } = j.as(n)
+        const b = button(apart, "vx-trip", "Show the journey of " + s.nameOf(n) + " from " + from.title + " to " + to.title, () => pick(j, [n]))
+        b.style.setProperty("--vx", lineColor(j.as(n), s.light))
+        mark(b, route.line)
+        const t = el(b, "span", "")
+        el(t, "strong", "", s.nameOf(n))
+        el(t, "small", "", from.label + " → " + to.label)
+      }
+    }
+    arrows.group.hidden = true
+  }
   function updateInfo() {
-    const proof = active && !s.playing && recordOf(active)
+    const told0 = told(),
+      proof = !s.playing && (site ? site.record : active && recordOf(active))
     see.hidden = !proof
     if (proof) {
-      setText(see, "See the " + proof.year + " record")
+      setText(see, site ? "See the record" : "See the " + proof.year + " record")
       see.setAttribute("aria-label", see.textContent + ": " + proof.title)
     }
     endRows.forEach((row, i) => {
-      const end = told()?.[i ? "to" : "from"]
+      const end = told0?.[i ? "to" : "from"]
       row.hidden = !end
       row.replaceChildren()
       if (!end) return
@@ -588,12 +794,26 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
       const t = el(row, "span", "")
       el(t, "strong", "", end.title)
       el(t, "small", "", end.what)
+      // "By 1821, by a grandson's account"
+      if (end.what.startsWith("By ") && end.sure.word.startsWith("By ")) el(t, "i", "vx-on", plainly(end.sure.word))
+      else el(t, "i", "", end.sure.word)
       row.setAttribute("aria-label", end.title + ". " + end.what + ". " + end.sure.word + ". Why?")
     })
-    party.replaceChildren()
+    for (const n of [when, says, party, fine, apart]) n.replaceChildren()
+    offer()
+    if (site) return siteWords()
+    // The record stands behind what the line says, so its button is there too.
+    line.append(see)
+    if (s.playing) {
+      // pass() says how far the years have come.
+      info.name.disabled = true
+      info.box.style.setProperty("--vx", "var(--muted)")
+      arrows.group.hidden = true
+      return
+    }
+    if (told0) sayWhen(told0)
     if (!active) return standIn()
     if (s.full && s.later && !s.playing) offer("Back to " + s.year, () => onFull(null))
-    else offer()
     info.name.disabled = false
     info.box.style.setProperty("--vx", lineColor(active, s.light))
     sayHow(active)
@@ -602,21 +822,18 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     info.name.setAttribute("aria-label", "Open " + who)
     const more = others(active)
     if (more.length) {
-      el(party, "span", "", "With")
+      el(party, "span", "", "with")
       for (const n of more.slice(0, 3)) button(party, "", "Open " + s.nameOf(n), () => onOpen(active, n), s.nameOf(n))
       if (more.length > 3) el(party, "span", "", "and " + (more.length - 3) + " more")
     }
-    const vague = [active.from, active.to].filter((l) => l.approx).map((l) => l.short)
-    const bits = [active.route.text]
+    const vague = [active.from, active.to].filter((l) => l.approx)
+    const bits = [MEANS[active.route.line], active.route.text, active.legs.some((l) => l.line === "broken") && active.legs.length > 1 && MEANS.ways].filter(Boolean)
     if (s.full && s.later && !s.playing) bits.unshift("Shown in full. The year is still " + s.year + ".")
-    if (vague.length)
-      bits.push(
-        (vague.length > 1 ? "Pins for " + vague.join(" and ") + " mark" : "The pin for " + vague[0] + " marks") +
-          " the middle of the county or region.",
-      )
+    if (vague.length) bits.push((vague.length > 1 ? "The soft lights stand" : "The soft light stands") + " for a whole county or region.")
     if (!active.as(lead()).solid) bits.push("From the shared tree only.")
     setText(fine, bits.join(" "))
     arrows.group.hidden = subset.length < 2
+    place.hidden = false
     setText(place, subset.indexOf(active) + 1 + " / " + subset.length)
   }
   // The curve is schematic: it joins two known places and is not a surveyed route.
@@ -714,40 +931,47 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     }
   }
   const SOLID = []
-  const documented = (j) => j.route.state === "documented"
-  // Filled: a record names the place. Filled in a broken ring: a record names the area.
-  // Hollow: not proven. A hollow mark in a broken ring is an unproven area.
-  function spot(c, u, v, kind, wide, tone, k, a = 1) {
-    const paper = s.light ? "#f7f9fc" : "#0a1220"
+  // Two separate things show in a mark. Its outline says how sure the place is, as a line does:
+  // filled or whole, documented; whole and thin, by an account; broken, not proven; gray, in conflict.
+  // Its size says how exactly the place is known: a point, or a soft patch as large as the area.
+  const REACH = { town: 3, county: 20, region: 60, country: 150 }
+  const reachOf = (loc) => (loc.km ??= !loc.approx ? 0 : /\b(county|parish|shire)\b|shire,/i.test(loc.place?.name || loc.title) ? REACH.county : loc.place?.region ? REACH.region : REACH.country)
+  const patch = (km, least) => bound((r * km) / 6371, least, 74)
+  function spot(c, u, v, kind, km, tone, k, a = 1) {
+    const paper = s.light ? "#f7f9fc" : "#0a1220",
+      sure = kind === "known" || kind === "area"
+    if (kind === "unlit") tone = s.light ? "#6b7482" : "#8d97a8"
     c.save()
     c.globalCompositeOperation = "source-over"
-    c.globalAlpha = a
-    c.setLineDash(SOLID)
-    if (kind === "area" || wide) {
-      c.beginPath()
-      c.arc(u, v, 11.5 * k, 0, Math.PI * 2)
-      c.globalAlpha = 0.16 * a
-      c.fillStyle = tone
-      c.fill()
-      c.globalAlpha = 0.95 * a
-      c.setLineDash([3.1 * k, 2.4 * k])
-      c.lineWidth = Math.max(1, 1.3 * k)
-      c.strokeStyle = tone
-      c.stroke()
-      c.setLineDash(SOLID)
+    c.strokeStyle = tone
+    const R = km ? patch(km, 8.5 * k) : (sure ? 3.7 : kind === "said" ? 4.5 : 5.2) * k
+    c.beginPath()
+    c.arc(u, v, R, 0, Math.PI * 2)
+    if (km) {
+      const glow = c.createRadialGradient(u, v, 0, u, v, R)
+      glow.addColorStop(0, tone + (sure ? "a8" : "58"))
+      glow.addColorStop(0.55, tone + (sure ? "62" : "30"))
+      glow.addColorStop(1, tone + "0a")
+      c.fillStyle = glow
+      c.globalAlpha = a
+    } else {
+      // Small, an open middle would read as a black dot.
+      c.fillStyle = sure ? (s.light ? tone : "#fff") : k < 0.9 ? tone + "50" : paper
       c.globalAlpha = a
     }
-    c.beginPath()
-    c.arc(u, v, (kind === "known" ? 5.4 : kind === "area" ? 3.4 : 5.6) * k, 0, Math.PI * 2)
-    c.fillStyle = kind === "likely" ? paper : s.light ? tone : "#fff"
     c.fill()
-    c.lineWidth = Math.max(1.2, (kind === "likely" ? 2.5 : 2) * k)
-    c.strokeStyle = tone
+    if (!sure && kind !== "said") {
+      // Three gaps in a small ring, more in a large one, so a broken outline reads as broken at any size.
+      const part = (Math.PI * 2 * R) / Math.max(3, Math.round(R / 2.2))
+      c.setLineDash([part * 0.62, part * 0.38])
+    } else c.setLineDash(SOLID)
+    c.lineWidth = Math.max(1, (km ? 1.1 : kind === "known" ? 1.6 : 1.5) * k)
+    c.globalAlpha = (km ? (k < 0.9 ? 0.35 : 0.8) : 1) * a
     c.stroke()
     c.restore()
   }
   const lit = new Map()
-  const firmness = { known: 3, area: 2, likely: 1 }
+  const firmness = { known: 4, area: 3, said: 2, likely: 1, unlit: 0 }
   function light(u, v, end, j, power) {
     const key = Math.round(u / 7) * 8192 + Math.round(v / 7),
       had = lit.get(key)
@@ -755,174 +979,255 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
   }
   // calm, eased at both ends
   const settle = () => calm * calm * (3 - 2 * calm)
+  // Where the family was: a light in every place, as large as the number of people. From far away
+  // the lights of a region run together into one. Around a chosen journey they step back.
+  const toneOf = (line) => (s.light ? tones[line].day : tones[line].base)
+  // How large and how strong the lights are at this distance. From afar hundreds of them lie on one
+  // another, so each is faint.
+  const lightSize = () => bound(cam.zoom ** 0.42, 1, 3) * (small() ? 0.72 : 1) * Math.sqrt(base() / 640)
+  const lightPower = () => 0.13 + 0.25 * bound((cam.zoom - 1.2) / 5, 0, 1)
+  // The places of many people breathe, on the live layer.
+  function breathing() {
+    beacons.length = 0
+    const k = settle(),
+      size = lightSize()
+    if (!s.gathering || k > 0.5) return
+    for (const at of s.gathering.spots) {
+      if (!(at.now > 7)) continue
+      project(at)
+      if (pz < 0.04 || px < -60 || px > w + 60 || py < -60 || py > h + 60) continue
+      beacons.push({ u: px, v: py, r: (7 + 4.4 * Math.sqrt(at.now)) * size * 1.15, tone: toneOf(at.line), power: Math.min(1, pz * 5) * (1 - k), phase: px * 0.021 + py * 0.013 })
+    }
+  }
+  // A place that somebody has just reached flares up while the years play, and stays lit.
+  const FLARE = 1600
+  let flares = []
+  function flare(now) {
+    if (!flares.length) return
+    flares = flares.filter((at) => now - at.since < FLARE)
+    const size = lightSize()
+    for (const at of flares) {
+      const t = (now - at.since) / FLARE
+      project(at)
+      if (pz < 0.04 || t < 0) continue
+      const a = (1 - t) * (1 - t) * Math.min(1, pz * 5) * at.burst,
+        R = (7 + 4.4 * Math.sqrt(at.now)) * size,
+        tone = toneOf(at.line)
+      shine(g, px, py, R * (1.1 + 0.9 * t), tone, 0.75 * a)
+      shine(g, px, py, 5, s.light ? tone : "#ffffff", 0.8 * a)
+    }
+  }
   function marks(c) {
     const near = active && shape(active),
-      k = settle(),
-      glow = bloom * (1 - k)
-    beacons.length = 0
+      k = settle()
+    if (k < 0.02) return
+    lit.clear()
+    for (const [j, a] of strength) {
+      if (j === active || a < 0.05) continue
+      for (const end of [j.from, j.to]) {
+        project(end)
+        if (pz > 0.02 && px > -20 && px < w + 20 && py > -20 && py < h + 20) light(px, py, end, j, a)
+      }
+    }
     for (const { u, v, end, j, power } of lit.values()) {
       if (near && Math.min(Math.hypot(u - near.X, v - near.Y), Math.hypot(u - near.E, v - near.F)) < 9 + 12 * k) continue
       const tone = lineColor(j, s.light)
-      if (glow > 0.03) halo(c, u, v, 11, tone, 0.6 * power * glow)
-      beacons.push({ u, v, tone, power: power * (1 - k), phase: u * 0.021 + v * 0.013 })
-      spot(c, u, v, end.mark, false, tone, (j.solid ? 0.62 : 0.5) * (1 - 0.2 * k), 1 - k * (related.has(j) ? 0.35 : 0.68))
+      spot(c, u, v, end.mark, k > 0.5 ? 0 : reachOf(end), tone, (j.solid ? 0.72 : 0.58) * (1 - 0.2 * k), k * power * (related.has(j) ? 0.55 : 0.24))
     }
   }
-  function quiet(c, j, shown) {
-    const q = shape(j)
-    if (!q || !q.inside || q.length < 9) return
-    trim(q)
-    const k = settle(),
-      glow = bloom * (1 - k)
-    const tone = lineColor(j, s.light),
-      power =
-        shown *
-        Math.min(1, q.deep * 9) *
-        (chosen && cam.zoom > 2.4 ? 0.5 + 0.35 * k : 1) *
-        (j.solid ? 0.8 : 0.34) *
-        (s.light ? 1 : 0.95) *
-        (1 - k * (related.has(j) ? 0.4 : 0.78))
-    if (glow > 0.03) {
-      curve(c, q, 0, 15, 0.05 * power * glow, tone)
-      curve(c, q, 0, 6, 0.13 * power * glow, tone)
-      const fan = Math.min(1, q.length / 120)
-      for (let i = -4; i < 5; i += 2) if (i) curve(c, q, i * fan, 0.5, 0.3 * power * glow, tone)
+  // Closer by the people matter more than the lines between far places.
+  const receding = () => (alone && !wide ? 1 : 1 - 0.8 * bound((cam.zoom - 2.6) / 4, 0, 1))
+  // ---------- what the graphics chip draws
+  // Every journey and every light is on the globe itself, so turning it or coming closer sends
+  // nothing to the chip but where it stands. weave() writes down where they are and in which color.
+  // stir() says how strongly each shows, and sends it only when that has changed.
+  const KINDS = { broken: 0, thin: 1, whole: 2, unlit: 3 }
+  const colorOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+  let stirred = 0 // counts the changes, so the globe is drawn again for each
+  function weave() {
+    const all = s.journeys,
+      n = all.reduce((k, j) => k + j.legs.length, 0),
+      { position, ahead, tone, how, state } = scene.threads.open(n)
+    let i = 0
+    for (const j of all) {
+      const color = colorOf(lineColor(j, s.light))
+      j.at = i
+      for (const leg of j.legs) {
+        position.set((leg.from.v ??= vector(leg.from.xy)), i * 3)
+        ahead.set((leg.to.v ??= vector(leg.to.xy)), i * 3)
+        tone.set(color, i * 3)
+        how.set([leg.bend ?? 0.75, leg.slant ?? 0, KINDS[leg.line], +j.solid], i * 4)
+        state.set([-1, 0], i * 2)
+        i++
+      }
     }
-    curve(c, q, 0, (j.solid ? 1.4 : 0.9) * (1 - 0.25 * k), 0.8 * power, tone, 1, documented(j) ? null : FAINT)
-    light(q.X, q.Y, j.from, j, shown)
-    light(q.E, q.F, j.to, j, shown)
+    if (n) scene.threads.send()
+    const spots = s.gathering?.spots || [],
+      dots = scene.lights.open(spots.length)
+    spots.forEach((at, i) => {
+      dots.position.set((at.v ??= vector(at.xy)), i * 3)
+      dots.tone.set(colorOf(toneOf(at.line)), i * 3)
+      dots.count[i] = 0
+    })
+    if (spots.length) scene.lights.send()
+    stirred++
   }
-  const FAINT = [7, 4],
-    BROKEN = [11, 7]
-  // Fades a light in after it sets off and out before it arrives, so its round has no seam.
-  const onItsWay = (t) => Math.min(1, t * 9, (1 - t) * 9)
-  function spark(j, power) {
-    const q = shape(j)
-    if (!q || !q.inside || q.length < 46) return
-    const t = time.turns(0.105, 0.17 + (j.phase ?? 0)),
-      tone = lineColor(j, s.light)
-    power *= onItsWay(t)
-    along(q, t)
-    const u = px,
-      v = py
-    g.beginPath()
-    g.moveTo(u, v)
-    for (let k = 1; k <= 7 && t - k * 0.016 > 0; k++) {
-      along(q, t - k * 0.016)
-      g.lineTo(px, py)
+  function stir() {
+    const state = scene.threads.array("state"),
+      count = scene.lights.array("count")
+    let changed = false
+    const put = (list, i, v) => {
+      if (Math.abs(list[i] - v) < 1e-3) return
+      list[i] = v
+      changed = true
     }
-    g.lineWidth = 1.7
-    g.globalAlpha = 0.62 * power
-    g.strokeStyle = s.light ? tone : "#e4ffff"
-    g.stroke()
-    shine(g, u, v, 11, tone, 0.95 * power)
+    if (s.journeys.length) {
+      const seen = new Set(subset)
+      for (const j of s.journeys)
+        for (let i = j.at, k = 0; k < j.legs.length; k++, i++) {
+          // The chosen one is drawn over this in full. It is here for the moments when the hand moves.
+          const own = j === active && risen === 1
+          put(state, i * 2, !seen.has(j) && !own ? -1 : own ? (drawnTo >= timing(j).total ? 1 : -1) : (strength.get(j) || 0) * (j === active ? 1 - risen : 1))
+          put(state, i * 2 + 1, own ? 2 : related.has(j) ? 1 : 0)
+        }
+      if (changed) scene.threads.send("state")
+    }
+    if (changed) stirred++
+    changed = false
+    s.gathering?.spots.forEach((at, i) => put(count, i, at.now || 0))
+    if (changed) scene.lights.send("count"), stirred++
   }
+  const BROKEN = [11, 7],
+    DIM = [2, 6],
+    UNLIT = "#8d97a8"
   // The places breathe, each in its own time.
   function breathe(power) {
     for (let i = 0; i < beacons.length; i++) {
       const b = beacons[i],
         a = (0.5 + 0.5 * Math.sin(time.t * 0.9 + b.phase)) * b.power * power
-      if (a > 0.02) shine(g, b.u, b.v, 15, b.tone, 0.5 * a)
+      if (a > 0.02) shine(g, b.u, b.v, b.r, b.tone, 0.2 * a)
     }
   }
   const routePower = (q) => (s.light ? 0.88 : 1) * Math.min(1, q.deep * 9) * (s.playing || !chosen ? 1 : 0.62 + 0.38 * settle())
-  // The chosen route, on the still layer. shown: how much of it is drawn so far.
-  function route(c, j, shown, much = 1) {
-    const q = shape(j)
-    if (!q) return
-    trim(q)
-    const tone = lineColor(j, s.light),
-      power = routePower(q) * much,
-      sure = documented(j)
+  // The chosen route, on the still layer, as much of it as has come after this many milliseconds.
+  function route(c, j, elapsed, much = 1) {
+    const tone = lineColor(j, s.light)
+    timing(j)
     c.save()
     if (!s.light) c.globalCompositeOperation = "screen"
-    if (shown > 0) {
-      curve(c, q, 0, 30, 0.027 * power, tone, shown)
-      curve(c, q, 0, 16, 0.05 * power, tone, shown)
-      curve(c, q, 0, 7, 0.14 * power, tone, shown)
-      if (sure) curve(c, q, 0, 3, 0.26 * power, tone, shown)
-      // A broken line has to read as broken, so its sheath stays thin.
-      for (let k = -6; k <= 6; k++) curve(c, q, k * 1.5, 0.47, (0.45 - 0.047 * Math.abs(k)) * power * (sure ? 1 : 0.42), tone, shown)
-      const dash = sure ? null : BROKEN
-      curve(c, q, 0, 2.3, 0.95 * power, tone, shown, dash)
-      if (!s.light) curve(c, q, -0.48, 0.9, 0.86 * power, "#fff", shown, dash)
+    for (const leg of j.legs) {
+      const q = shape(leg),
+        part = partOf(leg, elapsed)
+      if (!q || !part) continue
+      trim(q)
+      const { line } = leg,
+        shown = known(leg) ? part : 1,
+        power = routePower(q) * much * (known(leg) ? 1 : part)
+      if (line === "unlit") curve(c, q, 0, 1.6, 0.9 * power, UNLIT, 1, DIM)
+      else if (line === "broken") {
+        curve(c, q, 0, 7, 0.1 * power, tone)
+        curve(c, q, 0, 1.9, 0.92 * power, tone, 1, BROKEN)
+        if (!s.light) curve(c, q, -0.4, 0.7, 0.7 * power, "#fff", 1, BROKEN)
+      } else if (line === "thin") {
+        curve(c, q, 0, 16, 0.045 * power, tone, shown)
+        curve(c, q, 0, 6, 0.13 * power, tone, shown)
+        curve(c, q, 0, 1.5, 0.95 * power, tone, shown)
+        if (!s.light) curve(c, q, -0.3, 0.6, 0.8 * power, "#fff", shown)
+      } else {
+        curve(c, q, 0, 30, 0.027 * power, tone, shown)
+        curve(c, q, 0, 16, 0.05 * power, tone, shown)
+        curve(c, q, 0, 7, 0.14 * power, tone, shown)
+        curve(c, q, 0, 3, 0.26 * power, tone, shown)
+        strands(c, q, 0.4 * power, tone, shown)
+        curve(c, q, 0, 2.5, 0.95 * power, tone, shown)
+        if (!s.light) curve(c, q, -0.48, 1, 0.9 * power, "#fff", shown)
+      }
     }
-    for (let i = 0; i < 2; i++) {
-      const come = i ? Math.max(0, shown * 4 - 3) : 1
-      halo(c, i ? q.E : q.X, i ? q.F : q.Y, 34, tone, 0.68 * power * (0.35 + 0.65 * come))
+    for (const end of [j.from, j.to]) {
+      project(end)
+      if (pz > 0.02 && end.mark !== "unlit") halo(c, px, py, 34, tone, 0.6 * (s.light ? 0.8 : 1) * much * Math.min(1, pz * 9))
     }
     c.restore()
   }
-  // What lives along it: strands that curl, a light that runs its length, places that breathe.
-  function lively(j, moved, shown) {
-    const q = shape(j)
-    if (!q) return
-    const c = lineColor(j, s.light),
-      near = Math.min(1, q.deep * 9),
-      power = routePower(q) * risen,
-      now = time.t
+  // Fibers that twist about a stretch that a record documents, and no other. They lie still.
+  function strands(c, q, opacity, tone, shown) {
+    if (q.length < 80) return
+    const steps = 44,
+      wide = Math.min(9, q.length * 0.02)
+    c.lineWidth = 0.6
+    c.globalAlpha = opacity
+    c.strokeStyle = tone
+    c.beginPath()
+    for (let k = 0; k < 9; k++)
+      for (let i = 0; i <= steps; i++) {
+        const t = q.a + ((Math.min(shown, q.b) - q.a) * i) / steps
+        along(q, t, Math.sin(t * 13 + k * 0.7) * wide * Math.sin(Math.PI * Math.min(1, t * 1.02)))
+        if (i) c.lineTo(px, py)
+        else c.moveTo(px, py)
+      }
+    c.stroke()
+  }
+  // The light at the head of a stretch that is being drawn, and the place it reaches.
+  function runner(j, elapsed) {
+    const c = lineColor(j, s.light)
     g.save()
     if (!s.light) g.globalCompositeOperation = "screen"
-    if (q.length > 80 && shown > 0) {
-      // Parallel light strands curl around the selected connection.
-      g.lineWidth = 0.72
-      g.globalAlpha = 0.33 * power * (documented(j) ? 1 : 0.6)
-      g.strokeStyle = c
-      g.beginPath()
-      for (let k = 0; k < 12; k++)
-        for (let i = 0; i <= 48; i++) {
-          const t = (i / 48) * shown,
-            phase = t * 13 + k * 0.47 + now * 0.58
-          along(q, t, Math.sin(phase) * 11)
-          px += Math.sin(Math.PI * t) * 2 * Math.cos(phase)
-          if (i) g.lineTo(px, py)
-          else g.moveTo(px, py)
+    for (const leg of j.legs) {
+      const since = elapsed - leg.starts
+      if (!known(leg) || since <= 0 || since > leg.lasts + 420) continue
+      const q = shape(leg)
+      if (!q) continue
+      const t = partOf(leg, elapsed),
+        bright = Math.min(1, q.deep * 9, since / 160)
+      if (since < leg.lasts) {
+        g.lineWidth = 2.3
+        g.strokeStyle = s.light ? c : "#e4ffff"
+        for (let k = 1; k <= 14 && t - k * 0.011 > 0; k++) {
+          g.beginPath()
+          along(q, t - (k - 1) * 0.011)
+          g.moveTo(px, py)
+          along(q, t - k * 0.011)
+          g.lineTo(px, py)
+          g.globalAlpha = (1 - k / 14) * 0.93 * bright
+          g.stroke()
         }
-      g.stroke()
-    }
-    // The light leads while the route draws itself, then runs its length again and again.
-    const t = shown < 1 ? shown : time.turns(0.2, 1 - runFrom),
-      bright = near * (shown < 1 ? Math.min(1, shown * 8, 0.15 + (1 - shown) * 8) : moved * risen * onItsWay(t))
-    if (bright > 0.02 && allowedMotion()) {
-      g.lineWidth = 2.3
-      g.strokeStyle = s.light ? c : "#e4ffff"
-      for (let k = 1; k <= 12 && t - k * 0.01 > 0; k++) {
-        g.beginPath()
-        along(q, t - (k - 1) * 0.01)
-        g.moveTo(px, py)
-        along(q, t - k * 0.01)
-        g.lineTo(px, py)
-        g.globalAlpha = (1 - k / 12) * 0.93 * bright
-        g.stroke()
+        along(q, t)
+        const u = px,
+          v = py
+        shine(g, u, v, 18, c, bright)
+        shine(g, u, v, 4.5, "#ffffff", bright)
+      } else {
+        const fade = 1 - (since - leg.lasts) / 420
+        shine(g, q.E, q.F, 18 + 26 * (1 - fade), c, 0.9 * fade)
       }
-      along(q, t)
-      const u = px,
-        v = py
-      shine(g, u, v, 16, c, bright)
-      shine(g, u, v, 4, "#ffffff", bright)
     }
-    if (moved > 0)
-      for (let i = 0; i < 2; i++) {
-        const u = i ? q.E : q.X,
-          v = i ? q.F : q.Y,
-          come = i ? Math.max(0, shown * 4 - 3) : 1,
-          p = time.turns(0.23, 0.3 + i * 0.5)
-        shine(g, u, v, 34, c, 0.42 * power * moved * come * (0.5 + 0.5 * Math.sin(now * 0.9 + i * 1.9)))
-        g.globalAlpha = 0.8 * Math.min(1, p * 7) * (1 - p) * power * moved * come
-        g.lineWidth = 1
-        g.strokeStyle = c
-        g.beginPath()
-        g.arc(u, v, 11 + p * 17, 0, Math.PI * 2)
-        g.stroke()
-      }
     g.restore()
   }
-  // Drawn last, so no line crosses the open middle of a hollow mark.
-  function endMarks(j) {
-    const q = shape(j)
-    if (!q) return
-    spot(g, q.X, q.Y, j.from.mark, j.from.approx, lineColor(j, s.light), 1.12)
-    spot(g, q.E, q.F, j.to.mark, j.to.approx, lineColor(j, s.light), 1.12)
+  // Drawn last, so no line crosses the open middle of a hollow mark. The ports on the way come with
+  // the stretch that leads to them.
+  function endMarks(j, elapsed) {
+    const tone = lineColor(j, s.light)
+    for (const end of [j.from, j.to]) {
+      project(end)
+      if (pz > 0.02) spot(g, px, py, end.mark, reachOf(end), tone, 1.12)
+    }
+    for (const leg of j.legs) {
+      if (leg.to === j.to) continue
+      project(leg.to)
+      const a = bound((elapsed - leg.starts - leg.lasts * 0.8) / 200, 0, 1)
+      if (pz > 0.02 && a) spot(g, px, py, leg.to.mark, 0, tone, 0.86, a)
+    }
+  }
+  // A record's place, alone. Its light has the color of a line only when the record is known to be about them.
+  function siteMark(g) {
+    if (!site.loc) return
+    project(site.loc)
+    if (pz < 0.05) return
+    const u = px,
+      v = py,
+      { exact, km } = site.spot
+    halo(g, u, v, 46, site.tone, (s.light ? 0.34 : 0.5) * risen)
+    spot(g, u, v, exact === "town" ? "known" : "area", exact === "town" ? 0 : km, site.tone, 1.25, risen)
   }
   // Names of the states, written once into one picture and stamped from it.
   const stamps = document.createElement("canvas")
@@ -961,35 +1266,38 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
       c.drawImage(stamps, 0, i * 40, 440, 40, px - 110, py - 10, 220, 20)
     })
   }
-  // Widths come from letter widths and a few sample labels, so drawing never waits for the page.
+  // Widths come from letter widths and two sample labels, so drawing never waits for the page.
   const ruler = document.createElement("canvas").getContext("2d")
   const sizes = new Map(),
     samples = new Map()
   function sample() {
     if (samples.size) return
-    const kinds = []
-    for (const kind of ["known", "area", "likely"])
-      for (const first of [false, true]) {
-        const b = el(labels, "button", "vx-pin" + (first ? " vx-chosen" : ""))
-        b.style.visibility = "hidden"
-        mark(b, kind)
-        b.append("n")
-        kinds.push([kind + first, b])
-      }
-    for (const [key, b] of kinds) {
-      const c = getComputedStyle(b),
-        font = c.fontWeight + " " + c.fontSize + " " + c.fontFamily
-      ruler.font = font
-      samples.set(key, { font, tight: parseFloat(c.letterSpacing) || 0, more: b.offsetWidth - ruler.measureText("n").width, h: b.offsetHeight })
+    const kinds = [false, true].map((first) => {
+      const b = el(labels, "button", "vx-pin" + (first ? " vx-chosen" : ""))
+      b.style.visibility = "hidden"
+      return [first, b, el(b, "b", "", "n"), el(b, "small", "", "n")]
+    })
+    for (const [first, b, ...parts] of kinds) {
+      const [main, small] = parts.map((n) => {
+        const c = getComputedStyle(n)
+        return { font: c.fontWeight + " " + c.fontSize + " " + c.fontFamily, tight: parseFloat(c.letterSpacing) || 0, h: n.offsetHeight }
+      })
+      samples.set(first, { main, small, h: b.offsetHeight, bare: b.offsetHeight - (first ? small.h : 0) })
     }
     for (const [, b] of kinds) b.remove()
   }
+  function widthOf(text, { font, tight }) {
+    ruler.font = font
+    return ruler.measureText(text).width + tight * text.length
+  }
+  // A chosen place has its second line under the name, any other beside it.
   function sizeOf(p) {
     let at = sizes.get(p.size)
     if (!at) {
-      const m = samples.get(p.loc.mark + p.first)
-      ruler.font = m.font
-      at = [Math.ceil(ruler.measureText(p.words).width + m.tight * p.words.length + m.more), m.h]
+      const m = samples.get(p.first),
+        a = widthOf(p.words, m.main),
+        b = p.more ? widthOf(p.more, m.small) : 0
+      at = [Math.ceil(p.first ? Math.max(a, b) : a + (b && b + 6)) + 1, p.first && !p.more ? m.bare : m.h]
       sizes.set(p.size, at)
     }
     return at
@@ -999,9 +1307,132 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     for (const p of list) if (x0 < p.x + p.w + 5 && x0 + bw + 5 > p.x && y0 < p.y + p.h + 4 && y0 + bh + 4 > p.y) n++
     return n
   }
-  // Chooses which places get a name and where each name sits beside its mark.
-  function plan() {
-    const k = !!active && chosen && !wide && !s.playing
+  // "Marsh County · possibly Hill End" is a name and a doubt. The doubt is said more quietly.
+  const cutName = (label) => {
+    const at = label.indexOf(" · ")
+    return at < 0 ? [label, ""] : [label.slice(0, at), label.slice(at + 3)]
+  }
+  // Where a name can stand beside its light: close by first, all around, and further off only for the
+  // two ends of a journey, with a hairline back to the light.
+  function slotsFor(bw, bh, side, gap, far) {
+    const X = bw / 2 + gap,
+      Y = bh / 2 + gap - 2
+    const near = [
+      [side * X, 0],
+      [0, Y],
+      [0, -Y],
+      [-side * X, 0],
+      [side * (X - 4), Y * 0.72],
+      [side * (X - 4), -Y * 0.72],
+      [-side * (X - 4), Y * 0.72],
+      [-side * (X - 4), -Y * 0.72],
+    ]
+    if (!far) return near
+    for (const d of [22, 40, 62]) near.push([0, Y + d], [0, -Y - d], [side * (X * 0.7 + d), Y + d], [side * (X * 0.7 + d), -Y - d], [side * (X + d), 0], [-side * (X * 0.7 + d), Y + d], [-side * (X * 0.7 + d), -Y - d], [-side * (X + d), 0])
+    return near
+  }
+  // ---------- who was where, from regions to people
+  // Three distances: whole regions, then towns and counties, then the people of a place by name.
+  const levelAt = (zoom) => (zoom < 2.2 ? 0 : zoom < (small() ? 8.5 : 7.5) ? 1 : 2)
+  const ROW = coarse.matches ? 30 : 23
+  const people = (n) => n + (n === 1 ? " person" : " people")
+  // The names that can stand on the globe at this distance, those of the most people first.
+  function gathered() {
+    const level = levelAt(cam.zoom),
+      out = []
+    const seen = (at, margin) => {
+      project(at)
+      return pz > 0.12 && px > margin && px < w - margin && py > foot.top - 20 && py < h - 40
+    }
+    const name = (at, words, more, n, go, does, rows) => out.push({ loc: at, j: null, line: at.line, first: false, other: null, words, more, X: px, Y: py, pull: n, x: 0, y: 0, w: 0, h: 0, dx: 0, dy: 0, far: false, shown: false, size: words + "|" + more + "|false", go, does, rowsOf: rows, rows: null, light: level ? 7 : 5 + Math.sqrt(n) })
+    if (!level) {
+      const least = Math.max(1, ...s.gathering.regions.map((at) => byThen(at.people, s.year))) / 25
+      for (const at of s.gathering.regions) {
+        const n = byThen(at.people, s.year)
+        at.title ??= at.name
+        // A few people among hundreds are a light without a name until one comes closer.
+        if (n >= least && seen(at, 4)) name(at, at.name, people(n), n, () => flyOver(at.spots), "Closer")
+      }
+      return out
+    }
+    // Places that stand together share a name until they come apart, and are counted together.
+    const near = small() ? 34 : 46,
+      heads = []
+    // A whole state or country gives its name to nothing around it, so those come last.
+    for (const at of s.gathering.spots.concat().sort((a, b) => !a.place.region - !b.place.region)) {
+      const broad = !at.place.region // only the state or the country is known
+      if (!at.now || (broad && level === 2) || !seen(at, 4)) continue
+      const X = px,
+        Y = py,
+        head = level === 1 && heads.find((o) => Math.hypot(o.X - X, o.Y - Y) < near)
+      if (head) head.spots.push(at)
+      else heads.push({ X, Y, at, spots: [at] })
+    }
+    for (const { X, Y, at, spots } of heads) {
+      const broad = !at.place.region
+      px = X
+      py = Y
+      const all = new Set(spots.flatMap((o) => o.people.slice(0, o.now).map((p) => p.n)))
+      const more = (spots.length > 1 ? "and nearby, " : "") + people(all.size) + (broad && spots.length < 2 ? ", town not known" : "")
+      // Where the town is not known the name comes last: there is no such spot.
+      if (level === 1) name(at, at.name, more, broad ? 0.5 : all.size, spots.length > 1 ? () => flyOver(spots) : () => closeTo(at), "Closer")
+      else name(at, at.name, more, all.size / (1 + Math.hypot(X - w / 2, Y - middle()) / 160), () => onPlace(at.place), "See who was here", () => rowsOf(at))
+    }
+    return out
+  }
+  // The people of a place, those with most to tell first, and then its records.
+  function rowsOf(at) {
+    const room = small() ? (cam.zoom > 14 ? 5 : 3) : cam.zoom > 14 ? 5 : 4,
+      who = at.people.slice(0, at.now).sort((a, b) => s.tells(b.n) - s.tells(a.n) || a.year - b.year),
+      papers = at.records.filter((r) => !r.year || r.year <= s.year).slice(0, small() ? 1 : 2),
+      rows = who.slice(0, room).map(({ n, year, what }) => ({ text: s.nameOf(n), more: what + " " + year, does: "Open " + s.nameOf(n), go: () => onOpen(null, n) }))
+    if (who.length > room) rows.push({ text: "and " + (who.length - room) + " more", paper: true, does: "See everyone who was here", go: () => onPlace(at.place) })
+    for (const r of papers) rows.push({ text: [r.year, r.kind === "Other" ? "record" : r.kind.toLowerCase()].filter(Boolean).join(" ") + " ↗", paper: true, does: "Read: " + r.title, go: () => onRecord(r) })
+    return rows
+  }
+  function writeRows(b, p) {
+    if (!p.rows) return b._rows && (b._rows.hidden = true)
+    b._rows ??= el(labels, "div", "vx-rows")
+    b._rowsFor = p
+    const key = p.rows.map((r) => r.text + r.more).join("|")
+    if (b._rowed !== key) {
+      b._rowed = key
+      b._rows.replaceChildren()
+      for (const r of p.rows) {
+        const row = button(b._rows, r.paper ? "vx-source" : "", r.does, r.go, r.text)
+        if (r.more) el(row, "small", "", r.more)
+      }
+    }
+    b._rows.dataset.at = p.x + p.w / 2 < p.X ? "left" : "right"
+    b._rows.style.width = p.w + "px"
+    b._rows.hidden = false
+  }
+  // Comes so close that all of these places are in the clear part of the frame.
+  function flyOver(spots) {
+    const v = spots.map((o) => (o.v ??= vector(o.xy))),
+      mid = [0, 1, 2].map((i) => v.reduce((a, q, k) => a + q[i] * Math.sqrt(spots[k].now || 1), 0)),
+      size = Math.hypot(...mid),
+      far = Math.max(0.012, ...v.map((q) => Math.acos(bound((q[0] * mid[0] + q[1] * mid[1] + q[2] * mid[2]) / size, -1, 1))))
+    const c = clearings()[0],
+      zoom = (Math.min(c[2] - c[0], c[3] - c[1]) * 0.62) / (base() * Math.min(far, 0.2))
+    // From a region to its towns, and only then to the people: each step shows the next thing.
+    lookAt({ lat: Math.asin(mid[1] / size), lon: Math.atan2(mid[0], mid[2]) }, bound(zoom, Math.max(2.8, cam.zoom * 1.5), levelAt(cam.zoom) ? 18 : small() ? 7 : 5.6))
+  }
+  const closeTo = (at) => lookAt({ lat: at.xy[1] * deg, lon: at.xy[0] * deg }, Math.max(9.5, cam.zoom * 1.6))
+  function lookAt(place, zoom, ms, c = clearings()[0]) {
+    const was = { ...cam }
+    cam.zoom = Math.min(zoom, 34)
+    putAt(place, (c[0] + c[2]) / 2, (c[1] + c[3]) / 2)
+    const view = { ...cam }
+    Object.assign(cam, was)
+    stand()
+    framed = false
+    fly(view, ms)
+  }
+  // Chooses which places get a name and where each name stands.
+  function plan(inPieces) {
+    later = []
+    const k = alone && !wide && !s.playing
     const fixed = [
         { x: 0, y: foot.y - 8, w: Math.min(foot.right + 20, w * 0.9), h: h },
         { x: foot.tools, y: 0, w: w, h: foot.under },
@@ -1009,106 +1440,134 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
         { x: w - 190, y: h - 92, w: 190, h: 92 },
       ],
       soft = []
-    const marked = active ? [active, ...drawn.filter((j) => j !== active)] : drawn
-    const line = active && shape(active)
-    if (line)
-      for (let t = 0.08; t < 0.95; t += 0.07) {
-        along(line, t)
-        soft.push({ x: px - 5, y: py - 5, w: 10, h: 10 })
-      }
-    for (const j of marked.slice(0, k ? 1 : 40))
-      for (const loc of [j.from, j.to]) {
-        project(loc)
-        const m = j === active ? 13 : 5
-        if (pz > 0) soft.push({ x: px - m, y: py - m, w: m * 2, h: m * 2 })
-      }
-    // The two ends of the chosen journey come first. While it has the stage, only a few others follow.
-    const most = k ? (small() ? 2 : 6) : small() ? 7 : 18,
-      seen = new Map(),
+    const strew = (leg, from, to, by, size) => {
+      const q = shape(leg)
+      if (q) for (let t = from; t <= to; t += by) along(q, t), soft.push({ x: px - size, y: py - size, w: size * 2, h: size * 2 })
+    }
+    if (active) for (const leg of active.legs) strew(leg, 0, 1, 0.05, 7)
+    // From afar a name keeps off the lines. Closer by they are faint, and names may cross them.
+    else if (!site && !levelAt(cam.zoom)) for (const j of drawn) for (const leg of j.legs) strew(leg, 0.12, 0.9, 0.095, 4)
+    // Every place of the journeys on the globe once, with how much of the family stands there.
+    const seen = new Map(),
       wanted = []
-    for (const j of marked)
-      for (const loc of [j.from, j.to]) {
-        const first = j === active,
-          key = loc.place.i
-        if (seen.has(key) || (!first && wanted.length >= most * 2)) continue
-        project(loc)
-        if (pz < 0.06 || (!first && (px < 6 || px > w - 6 || py < 6 || py > h - 30 || (k && line && Math.min(Math.hypot(px - line.X, py - line.Y), Math.hypot(px - line.E, py - line.F)) < 110)))) continue
-        let b = pins.get(key)
-        if (!b) {
-          b = button(labels, "vx-pin", "", () => onPlace(b._loc.place))
-          b.hidden = true
-          pins.set(key, b)
-          tells(b, () => b._loc)
-        }
-        // Someone with real records gets the full wording. The rest keep the short name and a hollow mark.
-        const words = first || (j.solid && loc.label.length < 30) ? loc.label : loc.short,
-          size = words + "|" + loc.mark + "|" + first
-        if (b._words !== words + loc.mark) {
-          b._words = words + loc.mark
-          b.replaceChildren()
-          mark(b, loc.mark)
-          b.append(words)
-        }
-        if (b._loc !== loc) {
-          b._loc = loc
-          b.setAttribute("aria-label", loc.title + ". " + loc.sure.word + ". See who was here")
-        }
-        b.classList.toggle("vx-chosen", first)
-        b.classList.toggle("vx-faint", k && !first)
-        b.style.setProperty("--vx", lineColor(j, s.light))
-        const item = { b, loc, j, first, size, words, X: px, Y: py, other: first ? (loc === j.from ? j.to : j.from) : null, x: 0, y: 0, w: 0, h: 0, dx: 0, dy: 0, tone: lineColor(j, s.light), was: b._first === first ? b._slot : null, shown: false }
-        seen.set(key, item)
-        wanted.push(item)
+    const want = (loc, j, first, other, more) => {
+      const key = loc.place?.i ?? loc,
+        had = seen.get(key)
+      if (had) {
+        had.pull += j.weight
+        return
       }
-    const next = []
+      project(loc)
+      if (pz < 0.06 || (!first && (px < 6 || px > w - 6 || py < 6 || py > h - 30))) return
+      const [words, doubt] = cutName(first || loc.label.length < 34 ? loc.label : loc.short),
+        item = { loc, j, first, other, words, more: [doubt, more].filter(Boolean).join(" · "), X: px, Y: py, pull: j.weight + (first ? 1e4 : loc.port ? 1e3 : 0), x: 0, y: 0, w: 0, h: 0, dx: 0, dy: 0, far: false, shown: false }
+      item.size = item.words + "|" + item.more + "|" + first
+      seen.set(key, item)
+      wanted.push(item)
+    }
+    const crowded = !k && s.gathering
+    if (crowded) wanted.push(...gathered())
+    if (site?.loc) want(site.loc, site, true, null, "")
+    if (active) {
+      // Where the account of the crossing says when they came, that is the year.
+      const { first, year: event, route } = active.as(lead()),
+        year = active.legs.length === 1 && active.route.line !== "broken" ? route.year || event : event
+      want(active.from, active, true, active.to, String(first))
+      want(active.to, active, true, active.from, String(year))
+      // The ports on the way are named where there is room.
+      for (const leg of active.legs) if (leg.to !== active.to) want(leg.to, active, false, null, leg.to.when)
+    }
+    wanted.sort((a, b) => b.pull - a.pull)
+    // Places that stand together at this distance share the light, and the one where most of the
+    // family's journeys meet gives its name. Closer by they come apart, and more of them are named.
+    const level = levelAt(cam.zoom),
+      most = small() ? [6, 7, 4][level] : [13, 14, 7][level],
+      close = small() ? 30 : 40,
+      next = []
+    let listed = 0
     for (const p of wanted) {
-      if (!p.first && next.length >= most) break
-      const [bw, bh] = sizeOf(p)
+      if (!p.first && (next.length >= most || next.some((o) => Math.hypot(o.X - p.X, o.Y - p.Y) < (p.loc.port ? 12 : close)))) continue
+      let b = pins.get(p.loc.place?.i ?? p.loc.title)
+      if (!b) {
+        b = button(labels, "vx-pin", "", () => (b._go ? b._go() : b._loc.place && onPlace(b._loc.place)))
+        b.hidden = true
+        b._main = el(b, "b", "")
+        b._more = el(b, "small", "")
+        pins.set(p.loc.place?.i ?? p.loc.title, b)
+        tells(b, () => b._loc.sure && b._loc)
+      }
+      p.b = b
+      p.was = b._first === p.first ? (b._slot ?? null) : null
+      const [hw, hh] = sizeOf(p)
+      let bw = hw,
+        bh = hh
+      // From close by the people and the records stand under the name of their place, for as many
+      // places as have room for it.
+      p.rows = p.rowsOf && listed < (small() ? 2 : 3) ? p.rowsOf() : null
+      if (p.rows) {
+        for (const row of p.rows) bw = Math.max(bw, Math.ceil(widthOf(row.text + " " + (row.more || ""), samples.get(false).main)) + 2)
+        bh += p.rows.length * ROW
+      }
       let side = p.X < w / 2 ? -1 : 1
       if (p.other) {
         project(p.other)
         side = p.X < px ? -1 : 1
       }
-      const slots = [
-        [side * (bw / 2 + 19), 0],
-        [0, -33],
-        [0, 34],
-        [-side * (bw / 2 + 18), 0],
-        [side * 23, -47],
-        [side * 31, 51],
-        [-side * 44, -58],
-        [side * 16, 71],
-        [side * 21, -77],
-        [side * 75, 38],
-        [-side * 66, 62],
-        [side * 68, -47],
-        [side * 95, -5],
-        [-side * 81, 62],
-      ]
-      const beside = slots[0]
-      slots.sort((a, b) => Math.hypot(...a) - Math.hypot(...b))
-      if (p.first) slots.unshift(beside)
+      const light = p.light || (p.loc.approx || p.loc.km ? patch(reachOf(p.loc), 9) : 5),
+        gap = light + (p.first ? 9 : 6)
+      let slots = slotsFor(bw, bh, side, gap, p.first),
+        best = null
       // A name stays where it was if that still works.
-      if (p.was) slots.unshift(p.was)
-      let best = null
-      for (const [dx, dy] of slots) {
-        const x0 = bound(p.X + dx - bw / 2, 5, w - bw - 5),
-          y0 = bound(p.Y + dy - bh / 2, 7, h - bh - 45)
-        if (x0 - 8 < p.X && p.X < x0 + bw + 8 && y0 - 8 < p.Y && p.Y < y0 + bh + 8) continue
-        const cost = 100 * hits(fixed, x0, y0, bw, bh) + 100 * hits(next, x0, y0, bw, bh) + hits(soft, x0, y0, bw, bh)
-        if (!best || cost < best.cost) best = { cost, x0, y0, slot: [dx, dy] }
+      for (let n = p.was != null ? -1 : 0; n < slots.length || (p.rows && (!best || best.cost > 12)); n++) {
+        if (n >= slots.length) {
+          // No room for all of them. The name of the place alone then.
+          p.rows = best = null
+          bw = hw
+          bh = hh
+          slots = slotsFor(bw, bh, side, gap, p.first)
+          n = 0
+        }
+        const i = n < 0 ? p.was : n,
+          [dx, dy] = slots[i]
+        const x0 = bound(p.X + dx - bw / 2, 8, w - bw - 8),
+          y0 = bound(p.Y + dy - bh / 2, 7, h - bh - 12)
+        if (x0 - 5 < p.X && p.X < x0 + bw + 5 && y0 - 4 < p.Y && p.Y < y0 + bh + 4) continue
+        const cost = 100 * hits(fixed, x0, y0, bw, bh) + 100 * hits(next, x0, y0, bw, bh) + 4 * hits(soft, x0, y0, bw, bh)
+        if (!best || cost < best.cost) best = { cost, x0, y0, slot: i }
         if (!cost) break
       }
-      // The two ends are always named. Anything else needs a free place.
-      if (!best || (best.cost && !p.first)) continue
+      // The two ends are always named. Anything else needs a place that is free, or nearly.
+      if (!best || (best.cost > 12 && !p.first)) continue
+      if (p.rows) listed++
       p.w = bw
       p.h = bh
+      p.hw = hw
       p.x = best.x0
       p.y = best.y0
       p.dx = best.x0 - p.X
       p.dy = best.y0 - p.Y
-      p.b._slot = best.slot
-      p.b._first = p.first
+      p.far = Math.hypot(Math.max(p.x - p.X, 0, p.X - p.x - bw), Math.max(p.y - p.Y, 0, p.Y - p.y - bh)) > gap + 10
+      b._slot = best.slot
+      b._first = p.first
+      b._go = p.go || null
+      p.top = hh
+      if (inPieces && p.rows) {
+        if (b._rows) b._rows.hidden = true
+        later.push(() => writeRows(b, p))
+      } else writeRows(b, p)
+      if (b._words !== p.size) {
+        b._words = p.size
+        setText(b._main, p.words)
+        setText(b._more, p.more)
+      }
+      if (b._loc !== p.loc) {
+        b._loc = p.loc
+        if (!p.go) b.setAttribute("aria-label", p.loc.title + (p.loc.sure ? ". " + p.loc.sure.word : "") + (p.loc.place ? ". See who was here" : ""))
+      }
+      if (p.go) b.setAttribute("aria-label", p.loc.title + ", " + p.more + ". " + p.does)
+      b.classList.toggle("vx-chosen", p.first)
+      b.dataset.at = p.x + bw < p.X ? "left" : p.x > p.X ? "right" : "middle"
+      b.style.setProperty("--vx", (p.tone = p.line != null ? toneOf(p.line) : lineColor(p.j, s.light)))
       next.push(p)
     }
     const keep = new Set(next.map((p) => p.b))
@@ -1116,11 +1575,16 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
       if (!keep.has(b)) {
         b._slot = null
         if (!b.hidden) b.hidden = true
+        if (b._rows) b._rows.hidden = true
       }
     placed = next
   }
-  // Every frame: the names travel with their marks.
+  // Every frame: the names travel with their marks. Each is a layer of its own that the graphics chip
+  // moves, on whole pixels, so nothing is written anew while the globe turns.
+  const crisp = (v) => Math.round(v * grid) / grid
+  let grid = 1
   function carry() {
+    grid = window.devicePixelRatio || 1
     for (let i = 0; i < placed.length; i++) {
       const p = placed[i]
       project(p.loc)
@@ -1136,28 +1600,33 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
       if (p.first) p.x = bound(p.x, 5, w - p.w - 5)
       p.shown = ok
       if (p.b.hidden === ok) p.b.hidden = !ok
-      if (ok) p.b.style.transform = "translate(" + p.x.toFixed(1) + "px," + p.y.toFixed(1) + "px)"
+      if (p.rows && p.b._rowsFor === p) {
+        p.b._rows.hidden = !ok
+        if (ok) p.b._rows.style.transform = "translate3d(" + crisp(p.x) + "px," + crisp(p.y + p.top) + "px,0)"
+      }
+      if (ok) p.b.style.transform = "translate3d(" + crisp(p.x + (p.rows && p.x + p.w / 2 < p.X ? p.w - p.hw : 0)) + "px," + crisp(p.y) + "px,0)"
     }
   }
+  // A hairline back to the light, only for a name that had to stand away from it.
   function leaders(g) {
-    g.lineWidth = 0.95
+    g.lineWidth = 0.8
     for (const p of placed) {
-      if (!p.shown) continue
+      if (!p.shown || !p.far) continue
       const endX = bound(p.X, p.x + 3, p.x + p.w - 3),
         endY = bound(p.Y, p.y + 3, p.y + p.h - 3)
-      const gap = Math.min(1, ((p.loc.mark === "area" || (p.first && p.loc.approx) ? 13 : 7) * (p.first ? 1.12 : 0.6)) / (Math.hypot(endX - p.X, endY - p.Y) || 1))
+      const gap = Math.min(1, ((p.loc.approx ? patch(reachOf(p.loc), 9) : 5) + 3) / (Math.hypot(endX - p.X, endY - p.Y) || 1))
       g.beginPath()
       g.moveTo(p.X + (endX - p.X) * gap, p.Y + (endY - p.Y) * gap)
       g.lineTo(endX, endY)
       g.strokeStyle = p.tone
-      g.globalAlpha = p.first ? 1 : 1 - 0.5 * settle()
+      g.globalAlpha = 0.6
       g.stroke()
     }
   }
   function choose() {
     // Draw as many as stay readable: long routes on screen first, then well documented ones.
-    const room = small() ? 22 : 46
-    drawn = subset
+    const room = s.playing ? (small() ? 8 : 16) : small() ? 22 : 46
+    drawn = (s.playing ? subset.filter((j) => j !== active && madeIn(j) > s.year - RECENT) : subset)
       .map((j) => {
         const q = shape(j)
         return q && q.inside && q.length > 14 ? { j, rank: j.weight + Math.min(5, q.length / 90) + (related.has(j) ? 9 : 0) } : null
@@ -1171,110 +1640,219 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
   function queue() {
     if (!raf && onscreen && !host.hidden && !document.hidden) raf = requestAnimationFrame(frame)
   }
+  // While a hand turns the globe or comes closer, the graphics chip alone draws. What the page itself
+  // draws, the chosen route and the names of the states, is a picture that is only moved and
+  // stretched with the globe, and gives way as it grows. When the hand has rested for a moment
+  // everything is put in order, one thing in each frame: see tidyUp().
+  const REST = 120
+  function follow(now) {
+    laid.from ??= now
+    let zoom = cam.zoom / laid.cam.zoom,
+      a = zoom,
+      b = 0,
+      e = 0,
+      f = 0
+    const q = active && laid.ends && shape(active)
+    if (q) {
+      // Both ends of the journey stay in their places.
+      const [X, Y, E, F] = laid.ends,
+        dx = E - X,
+        dy = F - Y,
+        size = dx * dx + dy * dy || 1
+      a = ((q.E - q.X) * dx + (q.F - q.Y) * dy) / size
+      b = ((q.F - q.Y) * dx - (q.E - q.X) * dy) / size
+      e = q.X - a * X + b * Y
+      f = q.Y - b * X - a * Y
+    } else {
+      laid.hold ??= within(laid.cam, () => {
+        const [X, Y] = gripped || [w / 2, middle()],
+          at = placeAt(X, Y)
+        return { X, Y, v: at && vector([at.lon / deg, at.lat / deg]) }
+      })
+      const { X, Y, v } = laid.hold
+      if (v) look(v)
+      e = (v ? px : X) - a * X
+      f = (v ? py : Y) - a * Y
+    }
+    // An arc does not grow evenly, so a stretched one soon parts from the true one, which the chip
+    // draws. The chosen route therefore changes over to the chip's at once.
+    const far = Math.abs(Math.log2(Math.hypot(a, b) || 1))
+    still.style.opacity = overlay.style.opacity = (1 - (q ? Math.max(bound((now - laid.from) / 120, 0, 1), bound(far / 0.12, 0, 1)) : bound((far - 0.12) / 0.6, 0, 1))).toFixed(3)
+    still.style.transform = overlay.style.transform = "matrix(" + [a, b, -b, a, e, f].map((v) => v.toFixed(4)).join() + ")"
+  }
+  function tidyUp() {
+    stand()
+    if (unsettled === 1) choose()
+    else if (unsettled === 2) plan(true)
+    else if (later.length) {
+      later.shift()()
+      return (dirty = true)
+    } else {
+      planned = true
+      planAt = performance.now()
+      picked = tickAt
+      unsettled = 0
+      dirty = true
+      return
+    }
+    unsettled++
+    restir = true
+  }
+  let later = [] // rows of names that are still to be written
+  function paint() {
+    const near = active && shape(active)
+    if (near) {
+      strokes[0] = near.X
+      strokes[1] = near.Y
+      strokes[2] = near.E
+      strokes[3] = near.F
+    } else if (site?.loc) {
+      project(site.loc)
+      strokes[0] = strokes[2] = px
+      strokes[1] = strokes[3] = py
+    }
+    // While a line draws itself the globe behind it does not change, and is left as it is.
+    const k = settle(),
+      aside = receding(),
+      ends = near || site?.loc ? strokes : null,
+      ground = [w, h, cam.lat, cam.lon, cam.zoom, k, bloom, s.light, s.lightGain, stirred, chosen, ends?.join()].join()
+    if (ground === grounded) return
+    grounded = ground
+    scene.draw({ w, h, x, y, r, lat: cam.lat, lon: cam.lon, light: s.light, lightGain: s.lightGain, zoom: cam.zoom, calm: k, ends, family: { bloom, near: aside, chosen: chosen && cam.zoom > 2.4 ? 0.5 + 0.35 * k : 1, size: lightSize(), each: lightPower() } })
+  }
   function frame(now) {
     raf = 0
     if (host.hidden || !w) return
     const alive = allowedMotion(),
-      calmTo = active && chosen && !wide && !s.playing ? 1 : 0,
-      turning = !!moving || !!coast || fingers.size > 0 || now - wheelAt < 160,
-      bloomTo = turning ? 0 : 1
-    // While a hand rests on the globe without turning it, there is nothing new to draw.
-    const anew = stale && !moving && now - planAt > (turning ? 240 : 0),
-      changing = calm !== calmTo || bloom !== bloomTo || !!moving || !!coast || fading || risen < 1 || !planned || anew
-    if (!dirty && !changing && !time.due(now)) return queue()
+      calmTo = alone && !wide && !s.playing ? 1 : 0,
+      hand = !moving && !bare && !!laid && (!!coast || now - handAt < REST),
+      bloomTo = moving || hand ? 0 : 1
+    if (voyage) homeward(now)
+    const changing = calm !== calmTo || !!moving || risen < 1 || !planned
+    if (!dirty && !changing && !hand && !unsettled && !restir && !fading && bloom === bloomTo && !time.due(now)) return queue()
     const dt = Math.min(90, now - last)
     last = now
     time.beat(now, !alive)
-    const shown = bare ? 0 : !alive || !chosen || wide || s.playing ? 1 : bound((now - revealAt) / REVEAL, 0, 1)
+    const ease = (v, to, ms) => (alive ? (to > v ? Math.min(to, v + dt / ms) : Math.max(to, v - dt / ms)) : to)
+    bloom = ease(bloom, bloomTo, 220)
+    if (hand) {
+      if (coast) {
+        cam.lon += coast.lon * dt
+        cam.lat = bound(cam.lat + coast.lat * dt, -1.5, 1.5)
+        const slow = Math.exp(-dt / 260)
+        coast.lon *= slow
+        coast.lat *= slow
+        handAt = now
+        unsettled = 1
+        if (Math.hypot(coast.lon, coast.lat) * base() * cam.zoom < 0.02) coast = null
+      }
+      later = []
+      if (active && drawnTo < timing(active).total) {
+        // The hand came while the route was still drawing itself. Now all of it is there.
+        drawnTo = timing(active).total
+        stir()
+      }
+      stand()
+      paint()
+      carry()
+      follow(now)
+      return queue()
+    }
+    const whole = active ? timing(active).total : 0,
+      shown = bare ? 0 : !alive || !(chosen || voyage) || wide || (s.playing && !voyage) ? whole : bound(now - revealAt, 0, whole)
     if (bare) glowing = 0
     else if (alive) glowing = Math.min(1, glowing + dt / 1400)
     const moved = alive ? glowing * glowing * (3 - 2 * glowing) : 0
-    // The runner sets off from the first place when the route has drawn itself, and never again.
-    if (chosen && shown < 1) runFrom = time.turns(0.2)
     if (changing || shown !== drawnTo) dirty = true
+    if (moving) unsettled = 0
     drawnTo = shown
-    const ease = (v, to, ms) => (alive ? (to > v ? Math.min(to, v + dt / ms) : Math.max(to, v - dt / ms)) : to)
     calm = ease(calm, calmTo, 420)
-    bloom = ease(bloom, bloomTo, 220)
     risen = ease(risen, 1, 320)
     if (risen === 1) ebbing = null
     if (moving) travel(now)
-    else if (coast) {
-      cam.lon += coast.lon * dt
-      cam.lat = bound(cam.lat + coast.lat * dt, -1.5, 1.5)
-      const slow = Math.exp(-dt / 260)
-      coast.lon *= slow
-      coast.lat *= slow
-      stale = true
-      if (Math.hypot(coast.lon, coast.lat) * base() * cam.zoom < 0.02) coast = null
-    }
-    if (dirty) {
+    if (unsettled && planned) tidyUp()
+    if (dirty || restir || fading || bloom !== bloomWas || picked !== tickAt) {
+      bloomWas = bloom
       stand()
-      // While a hand turns the globe, names and lines are chosen again a few times a second.
-      if (!planned || anew) {
-        const at = moving?.end || cam
-        within(at, () => {
+      if (!planned) {
+        within(moving?.end || cam, () => {
           choose()
           plan()
         })
         planned = true
+        unsettled = 0
+        picked = tickAt
         planAt = now
-        stale = false
+        dirty = true
+      } else if (picked !== tickAt) {
+        // A year has passed. The new journeys are taken up at once, the names a little later.
+        within(moving?.end || cam, choose)
+        picked = tickAt
       }
-      const near = active && shape(active)
-      if (near) {
-        strokes[0] = near.X
-        strokes[1] = near.Y
-        strokes[2] = near.E
-        strokes[3] = near.F
-      }
-      scene.draw({ w, h, x, y, r, lat: cam.lat, lon: cam.lon, light: s.light, lightGain: s.lightGain, zoom: cam.zoom, calm: settle(), ends: near ? strokes : null })
       for (const j of drawn) if (!strength.has(j)) strength.set(j, fresh ? 1 : 0)
       fresh = false
       fading = false
-      b2.clearRect(0, 0, w, h)
-      b2.save()
-      if (!s.light) b2.globalCompositeOperation = "lighter"
-      lit.clear()
       for (const [j, a] of strength) {
         const to = inDrawn.has(j) ? 1 : 0,
-          v = ease(a, to, 260)
+          v = ease(a, to, s.playing && !to ? 1500 : 260)
         if (v !== a) strength.set(j, v)
         if (v !== to) fading = true
         if (!v && !to) strength.delete(j)
-        else if (j !== active || risen < 1) quiet(b2, j, j === active ? v * (1 - risen) : v)
       }
+      stir()
+      paint()
+      breathing()
+      restir = false
+    }
+    // Not while things are being put in order: the picture stays stretched until its turn comes.
+    if (dirty && !unsettled) {
+      b2.clearRect(0, 0, w, h)
+      b2.save()
+      if (!s.light) b2.globalCompositeOperation = "lighter"
       marks(b2)
       b2.restore()
       carry()
       nameStates(b2)
-      if (ebbing) route(b2, ebbing, 1, 1 - risen)
-      if (active) route(b2, active, shown * shown * (3 - 2 * shown), risen)
+      if (ebbing) route(b2, ebbing, 1e5, 1 - risen)
+      if (active) route(b2, active, shown, risen)
+      if (site) siteMark(b2)
       if (!bare) leaders(b2)
       b2.globalAlpha = 1
       dirty = false
+      const q = active && shape(active)
+      laid = { cam: { ...cam }, ends: q ? [q.X, q.Y, q.E, q.F] : null, hold: null }
+      if (still.style.transform) still.style.transform = overlay.style.transform = still.style.opacity = overlay.style.opacity = ""
+    } else if (unsettled) {
+      carry()
+      return queue()
     }
-    g.clearRect(0, 0, w, h)
-    // While a hand turns the globe only the chosen route keeps its lights.
-    const sparks = moved * bloom * (1 - settle())
-    if (sparks > 0.02) {
+    const lively = !!active || (moved > 0 && bloom * (1 - settle()) * moved > 0.02)
+    if (lively || livelier) g.clearRect(0, 0, w, h)
+    livelier = lively
+    const breath = moved * bloom * (1 - settle())
+    if (breath > 0.02) {
       g.save()
       if (!s.light) g.globalCompositeOperation = "lighter"
-      for (let i = 0; i < Math.min(drawn.length, small() ? 7 : 14); i++) if (drawn[i] !== active) spark(drawn[i], sparks)
-      breathe(sparks)
+      breathe(breath)
+      if (s.playing) flare(now)
       g.restore()
     }
-    if (active) lively(active, moved, shown * shown * (3 - 2 * shown))
-    if (active) endMarks(active)
+    if (active) {
+      if (shown < whole && alive) runner(active, shown)
+      endMarks(active, shown)
+    }
     g.globalAlpha = 1
     if (bare) return
-    // With motion turned off, no more frames until something happens.
-    if (alive || turning || moving || fading || risen < 1 || shown < 1 || calm !== calmTo || bloom !== (fingers.size || moving || coast ? 0 : 1)) queue()
+    // Around one journey or place the picture is still, and with motion turned off it always is: then
+    // no more frames are drawn until something happens.
+    if ((alive && !(alone && !wide && !s.playing)) || moving || unsettled || fading || risen < 1 || shown < whole || calm !== calmTo || bloom !== bloomTo) queue()
   }
   // The visitor turned or zoomed the globe.
-  function resume() {
-    dirty = true
-    stale = true
+  function resume(X, Y) {
+    const now = performance.now()
+    if (!unsettled || now - handAt > REST) gripped = X == null ? null : [X, Y]
+    handAt = now
+    unsettled = 1
     if (s) queue()
   }
   // The page became visible again.
@@ -1343,12 +1921,12 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     // The chosen journey answers first where marks crowd together.
     for (const j of all ? [active, ...drawn] : [active]) {
       if (best && best.d < 14 && best.j === active) break
-      const q = j && shape(j)
-      if (!q) continue
-      for (const [u, v, end] of [
-        [q.X, q.Y, j.from],
-        [q.E, q.F, j.to],
-      ]) {
+      if (!j) continue
+      for (const end of j === active ? [j.from, j.to, ...j.legs.map((l) => l.to)] : [j.from, j.to]) {
+        project(end)
+        if (pz < 0.05) continue
+        const u = px,
+          v = py
         const d = Math.hypot(u - tx, v - ty)
         if (d < (best?.d ?? (!all ? 20 : j === active ? 14 : 10))) best = { d, u, v, end, j }
       }
@@ -1361,7 +1939,7 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     const box = globe.getBoundingClientRect(),
       hit = endAt(e.clientX - box.left, e.clientY - box.top, true)
     globe.style.cursor = hit ? "help" : ""
-    if (hit) openTip(spotted, hit.end, [hit.u, hit.v])
+    if (hit) openTip(spotted, hit.end, [hit.u, hit.v, hit.j])
     else if (tipFor === spotted) closeTip()
   })
   globe.addEventListener("pointerleave", () => tipFor === spotted && !held && closeTip())
@@ -1369,7 +1947,7 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
   globe.onpointerdown = (e) => {
     if (e.button !== 0) return
     // The globe stops under a finger at once, wherever it was going.
-    moving = coast = null
+    takeOver()
     if (!fingers.size) corner = globe.getBoundingClientRect()
     framed = false
     closeTip()
@@ -1398,7 +1976,7 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
       grab.trail.push([e.timeStamp, cam.lon, cam.lat])
       if (grab.trail.length > 8) grab.trail.shift()
     }
-    resume()
+    resume(mx - corner.left, my - corner.top)
   }
   // Only the last tenth of a second counts, as in the tree: a hand that stopped leaves no turn behind.
   function flick(trail, now) {
@@ -1428,20 +2006,32 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
         ty = e.clientY - corner.top
       const end = endAt(tx, ty, false)
       if (end) {
-        openTip(spotted, end.end, [end.u, end.v])
+        openTip(spotted, end.end, [end.u, end.v, end.j])
         held = true
         return resume()
       }
-      let best = null
-      for (const j of drawn) {
-        const q = shape(j)
-        if (!q) continue
-        for (let t = 0; t <= 1; t += 0.04) {
-          along(q, t)
-          const d = Math.hypot(tx - px, ty - py)
-          if (d < (best?.d ?? 16)) best = { d, j }
+      // Closer by, the lights themselves answer: a town comes nearer, a place says who was there.
+      if (!alone && s.gathering && levelAt(cam.zoom)) {
+        let light = null
+        for (const at of s.gathering.spots) {
+          if (!at.now) continue
+          project(at)
+          const d = Math.hypot(tx - px, ty - py) - Math.sqrt(at.now) * 2
+          if (pz > 0.05 && d < (light?.d ?? 14)) light = { d, at }
         }
+        if (light) return levelAt(cam.zoom) === 1 ? closeTo(light.at) : onPlace(light.at.place)
       }
+      let best = null
+      for (const j of site ? [] : subset)
+        for (const leg of j.legs) {
+          const q = shape(leg)
+          if (!q || !q.inside) continue
+          for (let t = 0; t <= 1; t += 0.04) {
+            along(q, t)
+            const d = Math.hypot(tx - px, ty - py)
+            if (d < (best?.d ?? 16)) best = { d, j }
+          }
+        }
       if (best) pick(best.j)
     }
     resume()
@@ -1449,13 +2039,21 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
   const unwheel = zoomPad(globe, {
     busy: () => fingers.size > 0 || !s,
     zoom(factor, X, Y) {
-      moving = coast = null
-      wheelAt = performance.now()
+      takeOver()
       if (tipFor) closeTip()
       closeOn(factor, X, Y)
-      resume()
+      resume(X, Y)
     },
   })
+  // A wheel or a trackpad works over the names too.
+  labels.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault()
+      globe.dispatchEvent(new WheelEvent("wheel", e))
+    },
+    { passive: false },
+  )
   document.addEventListener("visibilitychange", wake)
   const fits = (j) => s.scope === "all" || s.scope === j.kind
   let shownKey = null,
@@ -1487,59 +2085,75 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
       sizes.clear()
       samples.clear()
     }
-    const open = s.journeys.filter((j) => j.year <= s.year)
-    for (const b of scopeButtons) {
-      const key = b.dataset.scope
-      b.setAttribute("aria-pressed", String(s.scope === key))
-      setText(b.lastChild, String(open.filter((j) => key === "all" || key === j.kind).length))
-    }
+    const siteBefore = site
+    site = s.playing ? null : s.site || null
+    if (site) site.loc = site.spot.xy ? { ...site.spot, title: site.spot.name, approx: site.spot.exact !== "town" } : null
+    const open = s.journeys.filter((j) => madeIn(j) <= s.year)
+    if (!s.playing || !before?.playing || s.year % 3 === 0) scopeButtons.forEach((b, i) => {
+      const { key, name, each } = SCOPES[i],
+        of = (j) => key === "all" || key === j.kind,
+        n = open.filter(of).length
+      // A kind of journey that nobody here ever made is not offered.
+      b.hidden = key === "europe" && !s.journeys.some(of)
+      b.setAttribute("aria-pressed", String(!site && s.scope === key))
+      b.setAttribute("aria-label", name + ", " + n + (each ? ". " + each : ""))
+      setText(b.lastChild, String(n))
+    })
     journeys = s.journeys
-    subset = open.filter(fits)
+    subset = site ? [] : open.filter(fits)
+    count()
     if (tipFor) closeTip()
     // Only the selected person's journey is ever shown as chosen. While nobody has been picked,
     // the map shows them all.
-    waiting = !s.playing && !s.browsing && s.journey && s.later && !s.full ? s.journey : null
+    waiting = !site && !s.playing && !s.browsing && s.journey && s.later && !s.full ? s.journey : null
     const shownBefore = active
-    if (s.playing) active = subset.at(-1)
-    else if (s.browsing || waiting) active = null
+    if (!s.playing) voyage = null
+    if (s.playing) active = voyage?.j || null
+    else if (site || s.browsing || waiting) active = null
     else active = s.journey || null
-    if (active !== shownBefore && before) {
+    if ((active !== shownBefore || site?.record !== siteBefore?.record) && before) {
       ebbing = shownBefore || null
       risen = 0
     }
-    own = !!waiting || (!active && !s.playing && !s.browsing && s.touched)
+    own = !site && (!!waiting || (!active && !s.playing && !s.browsing && s.touched))
     if (active && !subset.includes(active)) subset = [...subset, active].sort((a, b) => a.year - b.year)
     // While the years play most of them bring no journey, and then nothing here changes.
-    const key = s.playing && [active ? active.id : s.year, subset.length, open.length, s.scope, s.filter, s.light, s.id, s.browsing, s.touched, !!s.details, w, h].join("|")
+    const key = s.playing && [s.scope, s.filter, s.light, s.id, !!s.details, w, h].join("|")
     if (key && key === shownKey) {
+      pass()
+      active = voyage?.j || null
+      if (active && active !== shownBefore) risen = 0
       return queue()
     }
     shownKey = key
     takeSides()
+    weave()
     // While the years play the new words are measured with the next ones, when the page has long
     // laid them out. Asking at once would make it do that in the middle of a frame.
     if (unmeasured) measure()
     updateInfo()
+    if (s.playing) pass(!before?.playing)
     if (s.playing && foot.y) unmeasured = true
     else measure()
     chosen = !!active && (active === s.journey || active.people.includes(s.id))
-    const wanted = chosen ? active.id : waiting?.id || null,
+    alone = !!site || chosen || own
+    const wanted = site ? "site " + site.record.id : chosen ? active.id : waiting?.id || null,
       now = performance.now()
     related = new Set(active ? s.journeys.filter((j) => j !== active && j.party.some((n) => active.party.includes(n))) : [])
     changed()
     if (wanted && wanted !== lastFocus && !s.playing) {
       wide = false
-      focus(active || waiting, before ? undefined : 0)
+      if (site) standOn(site, before ? undefined : 0)
+      else focus(active || waiting, before ? undefined : 0)
       begin(now)
     } else if (!wanted && before && (before.scope !== s.scope || (lastFocus && !s.playing))) s.scope === "land" ? overview() : reset()
-    else if (resized && framed && (active || waiting)) focus(active || waiting, 0)
+    else if (resized && framed && (site || active || waiting)) site ? standOn(site, 0) : focus(active || waiting, 0)
     lastFocus = wanted
     queue()
     if (areas.length && !stamped) early ||= setTimeout(() => (window.requestIdleCallback || setTimeout)(stampNames), 900)
   }
   // Where the words end and the clear part of the frame begins. Read here, never while drawing.
-  let footed = "",
-    tabs = 0
+  let footed = ""
   let foot = { y: 0, top: 0, right: 0, tools: 0, under: 0, scopes: 0 }
   let unmeasured = false
   function measure() {
@@ -1547,12 +2161,15 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     sample()
     // With a profile open on a phone the words are put away and the whole strip is clear.
     const words = info.box.offsetHeight > 0
-    // On a phone held sideways the key stands beside the tabs, not below them.
-    if (tabs !== scopes.offsetWidth) host.style.setProperty("--vx-tabs", (tabs = scopes.offsetWidth) + "px")
-    const beside = legend.offsetHeight > 0 && legend.offsetTop < scopes.offsetTop + scopes.offsetHeight - 4
-    foot = { y: words ? info.box.offsetTop : h - 6, top: (legend.offsetHeight && !beside ? legend.offsetTop + legend.offsetHeight : scopes.offsetTop + scopes.offsetHeight) + 6, right: info.box.offsetLeft + info.box.offsetWidth, scopes: beside ? legend.offsetLeft + legend.offsetWidth + 8 : scopes.offsetWidth + 40, tools: zoom.offsetLeft - 4, under: zoom.offsetTop + zoom.offsetHeight + 4 }
+    foot = { y: words ? info.box.offsetTop : h - 6, top: scopes.offsetTop + scopes.offsetHeight + 6, right: info.box.offsetLeft + info.box.offsetWidth, scopes: scopes.offsetLeft + scopes.offsetWidth + 12, tools: zoom.offsetLeft - 4, under: zoom.offsetTop + zoom.offsetHeight + 4 }
     const rise = h - foot.y + "px"
     if (rise !== footed) host.style.setProperty("--vx-foot", (footed = rise))
+  }
+  // A record rises from its own place, and sinks back to it.
+  function standing(box) {
+    if (!site?.loc) return null
+    project(site.loc)
+    return pz > 0.05 ? [box.left + px, box.top + py] : null
   }
   // What a passage follows from here, or to here. See src/passage.js.
   function passing(coming) {
@@ -1563,37 +2180,36 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
       risen = 1
       ebbing = null
       strength.clear()
-      calm = active && chosen && !wide && !s.playing ? 1 : 0
+      calm = alone && !wide && !s.playing ? 1 : 0
       bloom = 1
       cancelAnimationFrame(raf)
       frame(performance.now())
     }
     const box = host.getBoundingClientRect(),
       q = active && chosen && shape(active),
-      line = []
+      strand = []
     if (q) {
       // Close up, most of a long journey is out of sight, and there is nothing to follow.
       if (q.inside && q.length < 3 * Math.max(w, h))
-        for (let i = 0; i <= 40; i++) {
-          along(q, i / 40)
-          line.push([box.left + px, box.top + py])
+        for (const leg of active.legs) {
+          const part = shape(leg)
+          if (part) for (let i = 0; i <= 40; i += active.legs.length) along(part, i / 40), strand.push([box.left + px, box.top + py])
         }
     } else {
       // Without a journey to light, the strand ends as the short stroke beside the words.
-      line.push(...dashOf(info.eyebrow))
+      strand.push(...dashOf(info.eyebrow))
     }
     return {
-      id: active || own ? lead() : null,
-      line: line.length ? line : null,
-      broken: q && !documented(active) ? BROKEN : null,
-      name: info.name.offsetWidth ? info.name : null,
-      later: [labels, info.eyebrow, ends, party, fine, way, arrows.group],
-      mark: q ? [box.left + q.E, box.top + q.F] : null,
+      id: !site && (active || own) ? lead() : null,
+      line: strand.length ? strand : null,
+      broken: q && !active.legs.some(known) ? BROKEN : null,
+      name: !site && info.name.offsetWidth ? info.name : null,
+      later: [labels, info.eyebrow, line, says, ends, apart, fine, way, arrows.group],
+      mark: q ? [box.left + q.E, box.top + q.F] : standing(box),
       land() {
         bare = false
         const now = performance.now()
-        revealAt = now - REVEAL
-        runFrom = time.turns(0.2)
+        revealAt = now - 1e5
         dirty = true
         queue()
       },
@@ -1603,6 +2219,8 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     update,
     carry: passing,
     focus: pick,
+    // How fast the years may go: slowly while a voyage is on its way.
+    pace: () => (voyage && !handed ? 0.22 : 1),
     // For the keyboard: closer, further, and a turn by a part of the frame.
     scale,
     turn(dx, dy) {
@@ -1614,6 +2232,7 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     rest() {
       if (!host.hidden || !w) return
       w = h = 0
+      grounded = ""
       release(overlay, still)
       scene?.rest?.()
     },

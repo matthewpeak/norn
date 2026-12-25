@@ -15,7 +15,7 @@ const HOLD = 3400
 export function pointOut(host, view, { quote, source, tone, still, onEnd }) {
   still ||= reducedMotion.matches
   // The light goes under the names of the tree where it has them, and the words go on top.
-  const stage = host.querySelector(".pc-ribbon"),
+  const stage = host.querySelector(".br"),
     layers = [0, 1].map(() => {
       const n = el(host, "div", "tie" + (still ? " tie-still" : ""))
       n.style.setProperty("--tone", tone)
@@ -24,7 +24,7 @@ export function pointOut(host, view, { quote, source, tone, still, onEnd }) {
     [under, over] = layers,
     mood = (c) => layers.forEach((n) => n.classList.add(c))
   if (stage) {
-    stage.querySelector(".pc-pins").before(under)
+    stage.querySelector(".br-people").before(under)
     stage.classList.add("tie-hush")
   }
   const veil = el(under, "div", "tie-veil")
@@ -73,9 +73,9 @@ export function pointOut(host, view, { quote, source, tone, still, onEnd }) {
     if (!p) return
     measure()
     const at = host.getBoundingClientRect(),
-      tags = [...host.querySelectorAll(".pc-person")].map((n) => {
+      tags = [...host.querySelectorAll(".br-name")].map((n) => {
         const r = n.getBoundingClientRect()
-        return { l: r.left - at.left - 8, r: r.right - at.left + 8, t: r.top - at.top - 6, b: r.bottom - at.top + 6, cost: n.classList.contains("linked") ? 900 : 260 }
+        return { l: r.left - at.left - 8, r: r.right - at.left + 8, t: r.top - at.top - 6, b: r.bottom - at.top + 6, cost: n.parentNode.classList.contains("linked") ? 900 : 260 }
       }),
       m = p[12],
       // Without name tags the names are written in the cells along the strand.

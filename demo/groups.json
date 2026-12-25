@@ -1,5 +1,26 @@
 [
  {
+  "id": "sea",
+  "section": "Worth knowing",
+  "name": "The ones who went to sea",
+  "why": "Fishermen, whalers, sailors and one sea captain, within eight generations of the start of the tree",
+  "people": ["declan-olantern", "amaro-vagalume", "cormac-olantern", "colm-mcthistledown", "joaquim-vagalume", "finbar-olantern", "manuel-vagalume", "eilert-torskhode", "sivert-snowgoose", "rasmus-kaldfisk", "ketil-fjordglimt", "manus-odrizzle", "jacinto-andorinhal", "valentim-maresia", "onofre-sardinheira", "walter-marrowby", "vegard-lundefugl", "njal-fjordglimt", "conall-ocorncrake", "raimundo-maresia", "hugh-nancekettle", "abijah-pennywhistle"]
+ },
+ {
+  "id": "keepers",
+  "section": "Worth knowing",
+  "name": "Keepers of a light",
+  "why": "A lighthouse, a fire on the point, or a lamp in the window",
+  "people": ["tobias-quillfeather", "phineas-quillfeather", "silas-quillfeather", "jory-marrowby", "josiah-fiddlebrook", "etain-mchaystack", "gaspar-vagalume"]
+ },
+ {
+  "id": "ninety",
+  "section": "Long lives",
+  "name": "Said to have lived past 90",
+  "why": "By every date there is, most of them from a shared tree. Not all of these will turn out to be true",
+  "people": ["clementine-puddlecombe", "agnes-polfeather", "tristram-trewhistle", "grace-whippoorwill", "niall-skylarkin", "perpetua-hortensial", "fulgencio-brisamar", "joan-lanwhistle", "gregory-trelantern", "tarjei-regnbue", "brynhild-grankongle", "avis-menhaddock", "amund-sommerfjos", "freelove-yellowlegs", "patience-yeastman", "priscilla-candlewick", "nathan-gristlewood", "sampson-polpilchard", "lars-bjornebaer", "royal-skimmington", "ambrose-trefiddle"]
+ },
+ {
   "id": "harbor",
   "section": "Settling America",
   "name": "Lantern Harbor",
@@ -7,17 +28,17 @@
   "place": "Lantern Harbor"
  },
  {
+  "id": "wharf",
+  "section": "Settling America",
+  "name": "Kettle Wharf",
+  "why": "Born, married, buried or died in Kettle Wharf, Maine",
+  "place": "Kettle Wharf"
+ },
+ {
   "id": "prairie",
   "section": "Settling America",
   "name": "The prairie farms",
   "why": "Born or died in Fiddlehead Prairie or Moosebell",
   "people": ["leif-fjellhatt", "ingrid-snowgoose", "oskar-fjellhatt", "ragnhild-regnbue", "halvard-snowgoose", "hedda-kaldfisk", "torvald-fjellhatt", "astrid-lundefugl", "gunnar-regnbue", "sigrid-torskhode", "anders-kaldfisk", "unni-fjordglimt"]
- },
- {
-  "id": "keepers",
-  "section": "Settling America",
-  "name": "Four keepers and a bell",
-  "why": "The Quillfeathers from Petroc to Barnaby",
-  "people": ["petroc-quillfeather", "silas-quillfeather", "phineas-quillfeather", "tobias-quillfeather", "barnaby-quillfeather"]
  }
 ]

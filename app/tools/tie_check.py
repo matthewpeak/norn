@@ -1,12 +1,12 @@
 """Walks from a profile to the record that proves the tie and back, and compares the tree before and after.
-  python3 tools/tie_check.py [desk|phone] [Current|Fan] [reduced]"""
+  python3 tools/tie_check.py [desk|phone] [Braid|Fan] [reduced]"""
 import io,json,os,sys; from PIL import Image,ImageChops,ImageStat; sys.path.insert(0,os.path.dirname(__file__)); from kit import page,ROOT
-size=sys.argv[1] if len(sys.argv)>1 else "desk";layout=sys.argv[2] if len(sys.argv)>2 else "Current";calm="reduced" in sys.argv
+size=sys.argv[1] if len(sys.argv)>1 else "desk";layout=sys.argv[2] if len(sys.argv)>2 else "Braid";calm="reduced" in sys.argv
 E=json.load(open(ROOT+"/content/evidence.json"))["records"];D=json.load(open(ROOT+"/data.json"))
 SEE="""()=>{const q=s=>document.querySelector(s),a=q('aside'),b=q('.profile');
 return {screen:q('.ft-demo').dataset.screen,layout:q('.layouts [aria-pressed=true]').textContent,name:q('.profile h2')?.textContent,tab:q('[role=tab][aria-selected=true]')?.textContent,
-scroll:[a.scrollTop,b?.scrollTop],tall:a.classList.contains('tall'),spread:q('.spread').getAttribute('aria-pressed'),line:q('.lines [aria-pressed=true]')?.textContent||'',year:q('.year').textContent,group:q('.groupbar').hidden?'':q('.groupname').textContent,
-names:[...document.querySelectorAll('.pc-person')].map(n=>n.textContent+'@'+Math.round(parseFloat(n.style.left))+','+Math.round(parseFloat(n.style.top))).sort()}}"""
+scroll:[a.scrollTop,b?.scrollTop,q('.detail')?.scrollTop],tall:a.classList.contains('tall'),lives:q('.lives').getAttribute('aria-pressed'),line:q('.lines [aria-pressed=true]')?.textContent||'',year:q('.year').textContent,group:q('.groupbar').hidden?'':q('.groupname').textContent,
+names:[...document.querySelectorAll('.br-person:not([inert]) .br-name')].map(n=>n.textContent+'@'+(n.style.transform.match(/-?[\\d.]+/g)||[]).slice(0,2).map(v=>Math.round(v))).sort()}}"""
 def look(g):return Image.open(io.BytesIO(g.locator(".fanstage" if layout=="Fan" else ".mount").screenshot())).convert("L")
 def differ(a,b):return 999 if a.size!=b.size else ImageStat.Stat(ImageChops.difference(a,b)).mean[0]
 bad=0
@@ -18,8 +18,9 @@ with page(size,reduced=calm) as g:
             for n in(p["link"]["child"],p["link"]["parent"]):
                 if layout=="Fan":g.locator("[data-layout=Fan]").click()
                 g.evaluate(f"location.hash='person={n}'");g.wait_for_timeout(1800)
-                if n==p["link"]["parent"]:g.get_by_role("tab",name="Family").click();g.wait_for_timeout(200)
-                b=g.get_by_role("button",name="See the record").first;b.scroll_into_view_if_needed();g.wait_for_timeout(1500);was=g.evaluate(SEE);a=look(g)
+                # A parent's profile opens on the tie. A child's has it under the parent's name.
+                if n==p["link"]["child"]:g.get_by_role("tab",name="Family").click();g.wait_for_timeout(200)
+                b=g.locator('aside [data-tie="%d-%d"]'%(p["link"]["child"],p["link"]["parent"])).first;b.scroll_into_view_if_needed();g.wait_for_timeout(1500);was=g.evaluate(SEE);a=look(g)
                 b.click();g.wait_for_timeout(900)
                 assert g.locator(".rd-quote").inner_text().strip()==rec["transcript"].strip(),"transcript differs"
                 g.get_by_role("button",name="Show in scan",exact=True).first.click();g.wait_for_timeout(300 if calm else 1900)

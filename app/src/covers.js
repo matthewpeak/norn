@@ -1,6 +1,8 @@
 // Covers are made only from what is in the record: the scan or photograph itself, or, when there
 // is no picture, the record's own title, year and words set in type. Nothing is imitated.
 import { el } from "./shared.js"
+import { LINKS, holds } from "./links.js"
+import { lineOf, onCard } from "./lines.js"
 
 export const shapes = new Map()
 export const src = (file) => "img/" + encodeURIComponent(file)
@@ -19,6 +21,16 @@ const firstWords = (d, size) => {
   if (d.transcript) return { quote: true, text: clip(d.transcript.replace(/\s+/g, " ").trim(), size) }
   return { quote: false, text: clip(d.says.replace(/\s+/g, " ").trim(), size) }
 }
+// Whose record it is: { name, also: how many more it names }. One whose subject is not known to be in
+// the family says so instead. With a group in view only its members count, and nobody else is named.
+export function whose(d, members, nameOf) {
+  if (d.doubt) return { name: LINKS.possible.label, also: 0 }
+  const rank = (n) => LINKS[d.links.get(n).state].rank,
+    here = d.people.filter((n) => !members || members.has(n)),
+    sure = here.filter((n) => holds(d.links.get(n))),
+    first = here.includes(d.personId) ? d.personId : [...here].sort((a, b) => rank(a) - rank(b))[0]
+  return { name: first == null || first === d.personId ? d.name : nameOf(first), also: Math.max(0, sure.length - 1) }
+}
 export const kindLabel = (d) => (d.kind === "Other" ? "Record" : d.kind)
 // Long, thin scans are cut into equal parts and stacked, so the whole row can be read.
 export function strips(host, file, aspect, per = 0, most = 6, pick = src) {
@@ -34,9 +46,9 @@ export function strips(host, file, aspect, per = 0, most = 6, pick = src) {
   }
   return box
 }
-export function renderCover(host, d, { eager = false, onShape } = {}) {
+export function renderCover(host, d, { eager = false, onShape, who = whose(d), tell, sharp = false } = {}) {
   host.replaceChildren()
-  host.dataset.tone = d.branch ?? "n"
+  host.dataset.tone = d.doubt ? "n" : (d.branch ?? "n")
   const shape = (aspect, kind) => {
     host.className = host.className.replace(/\bcv-(type|print|mount|wait)\b/g, "").trim() + " cv-" + kind
     host.style.setProperty("--a", String(aspect))
@@ -54,7 +66,36 @@ export function renderCover(host, d, { eager = false, onShape } = {}) {
     const title = el(inside, "span", "cv-title", d.title)
     title.style.setProperty("--ts", d.title.length > 70 ? "7.4cqw" : d.title.length > 46 ? "8.6cqw" : d.title.length > 28 ? "10.2cqw" : "12cqw")
     el(inside, "span", "cv-words" + (words.quote ? " cv-quote" : ""), words.text)
-    if (d.name) el(inside, "span", "cv-who", d.name + (d.people.length > 1 ? " and " + (d.people.length - 1) + " more" : ""))
+    if (who.name) el(inside, "span", "cv-who", who.name + (who.also ? " and " + who.also + " more" : ""))
+    return
+  }
+  // A card leads with the line that matters, large enough to read, on the page it stands on.
+  const line = tell && lineOf(d)
+  if (line) {
+    shape(0.78, "line")
+    const { wide, part, band, seen } = onCard(line),
+      scan = el(host, "span", "cv-scan"),
+      im = el(scan, "img", ""),
+      set = (n, [l, t, r, b]) => Object.assign(n.style, { left: l * 100 + "%", top: t * 100 + "%", width: (r - l) * 100 + "%", height: (b - t) * 100 + "%" }),
+      w = part[2] - part[0],
+      h = part[3] - part[1]
+    scan.style.aspectRatio = String(wide)
+    set(im, [-part[0] / w, -part[1] / h, (1 - part[0]) / w, (1 - part[1]) / h])
+    set(el(scan, "span", "cv-band"), band)
+    im.alt = ""
+    im.decoding = "async"
+    im.draggable = false
+    if (!eager) im.loading = "lazy"
+    // A picture of another shape than the one measured would show the wrong place.
+    im.onload = () => Math.abs(((im.naturalWidth / im.naturalHeight) * line.size[1]) / line.size[0] - 1) > 0.02 && scan.classList.add("cv-off")
+    im.onerror = () => im.src !== new URL(src(d.images[line.page]), document.baseURI).href && (im.src = src(d.images[line.page]))
+    im.src = (sharp ? src : cover)(d.images[line.page])
+    scan.lift = { page: line.page, box: seen }
+    // Until the full scan has come, the small copy holds its place.
+    if (sharp) im.style.backgroundImage = 'url("' + cover(d.images[line.page]) + '")'
+    const label = el(host, "span", "cv-label"),
+      says = tell(d)
+    el(label, "span", "cv-title", says || clip(d.title, 90)).style.setProperty("--ts", (says || d.title).length > 62 ? "8.6cqw" : "10cqw")
     return
   }
   const file = d.images[0]
@@ -66,7 +107,7 @@ export function renderCover(host, d, { eager = false, onShape } = {}) {
       const label = el(inside, "span", "cv-label")
       el(label, "span", "cv-kind", [kindLabel(d), d.year].filter(Boolean).join("  ·  "))
       el(label, "span", "cv-title", clip(d.title, 74))
-      if (d.name) el(label, "span", "cv-who", d.name)
+      if (who.name) el(label, "span", "cv-who", who.name)
     } else {
       shape(aspect, "print")
       const im = el(host, "img", "cv-img")
@@ -93,7 +134,7 @@ export function renderCover(host, d, { eager = false, onShape } = {}) {
     if (!missing.has(file)) {
       missing.add(file)
       probe.src = src(file)
-    } else renderCover(host, { ...d, images: [] }, { onShape })
+    } else renderCover(host, { ...d, images: [] }, { onShape, who })
   }
   probe.src = cover(file)
 }

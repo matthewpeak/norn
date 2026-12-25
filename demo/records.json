@@ -1,4 +1,790 @@
 {
+ "register-1621-porthquill": {
+  "title": "The register of Porthquill, 1621 to 1661",
+  "kind": "Other",
+  "year": 1661,
+  "place": "Porthquill, Cornwall, England",
+  "people": ["jago-quillfeather", "emblyn", "colan-quillfeather", "jaquet-trewarble", "renfred-quillfeather"],
+  "says": "Jago Quillfeather began the book in 1621 and kept it for forty years. He entered his son Colan in 1627 and his grandson Renfred, the son of Colan and Jaquet Trewarble, in 1653. The last entry is about Jago himself, in Colan’s hand.",
+  "highlight": true,
+  "why": "It is the oldest paper in the tree, and the oldest person in the tree wrote it.",
+  "caution": "Jago gives his own year of birth as “about.” He was not told where.",
+  "event": {
+   "kind": "death",
+   "who": ["jago-quillfeather"]
+  },
+  "marks": [
+   {
+    "id": "self",
+    "name": "His one line about himself",
+    "outline": [[0.1199, 0.3345], [0.8453, 0.3345], [0.8453, 0.371], [0.1199, 0.371]],
+    "words": ["He that writes this was borne about the yeare 1598. Where, I was not told."],
+    "shows": "Jago did not know where he was born.",
+    "text": "It stands at the front of the book, before the first baptism. Nothing older about him has been found, and so the line ends here.",
+    "why": "Drawn for the demo, and measured as it was drawn."
+   },
+   {
+    "id": "p8192",
+    "name": "His own son",
+    "outline": [[0.2895, 0.7146], [0.8843, 0.7146], [0.8843, 0.7505], [0.4997, 0.7505], [0.4997, 0.7862], [0.291, 0.7862], [0.291, 0.7505], [0.2895, 0.7505]],
+    "words": ["Baptised Colan sonne of Jago Quillfeather, clarke, and Emblyn his wife. This one is mine."],
+    "shows": "Jago and Emblyn are Colan’s parents.",
+    "text": "Beside each baptism he drew a small feather. This one leans a little further than the others.",
+    "link": {
+     "child": "colan-quillfeather",
+     "parent": "jago-quillfeather",
+     "says": "Jago entered his own son in the register in 1627: “This one is mine.”",
+     "quote": "Baptised Colan sonne of Jago Quillfeather, clarke, and Emblyn his wife. This one is mine."
+    },
+    "why": "Drawn for the demo, and measured as it was drawn."
+   },
+   {
+    "id": "p4096",
+    "name": "His grandson",
+    "page": 1,
+    "outline": [[0.2908, 0.1351], [0.8426, 0.1351], [0.8426, 0.1707], [0.3436, 0.1707], [0.3436, 0.2058], [0.2897, 0.2058], [0.2897, 0.1707], [0.2908, 0.1707]],
+    "words": ["Baptised Renfred sonne of Colan Quillfeather and Jaquet his wife."],
+    "shows": "Colan is Renfred’s father.",
+    "text": "The old clerk’s hand, twenty-six years later.",
+    "link": {
+     "child": "renfred-quillfeather",
+     "parent": "colan-quillfeather",
+     "says": "Jago entered his grandson in 1653: “Renfred sonne of Colan Quillfeather and Jaquet his wife.”",
+     "quote": "Baptised Renfred sonne of Colan Quillfeather and Jaquet his wife."
+    },
+    "why": "Drawn for the demo, and measured as it was drawn."
+   },
+   {
+    "id": "count",
+    "name": "What the son counted",
+    "page": 1,
+    "outline": [[0.2584, 0.7133], [0.8409, 0.7133], [0.8409, 0.7567], [0.2584, 0.7567]],
+    "words": ["I doe not finde that he left any one out but him selfe."],
+    "shows": "Colan counted 1,914 people in the book.",
+    "text": "The ink changes here, and so does the hand. Colan was clerk after his father.",
+    "why": "Drawn for the demo, and measured as it was drawn."
+   }
+  ],
+  "signatures": [
+   {
+    "person": "colan-quillfeather",
+    "page": 1,
+    "box": [766, 1152, 475, 76],
+    "trade": "Parish clerk",
+    "place": "Porthquill",
+    "why": "He signs the entry about his father."
+   }
+  ],
+  "pictures": ["register-1621-1.jpg", "register-1621-2.jpg"],
+  "transcript": "Porthquill\nBaptismes, Weddinges and Burialls\nI, Jago Quillfeather, clarke of this parish, beganne this booke the 25th day of March 1621, the old one being lost, or as some say eaten.\nHe that writes this was borne about the yeare 1598. Where, I was not told.\n1621 June 3. Baptised Honor daughter of Udy Tregrumble, fisherman.\nAug. 19. Baptised Pascoe and Tristram, sonnes of Joan Pollywidden. She had looked for one.\n1623 Feb. 11. Buried a sailor, his name not known. He had a blew coat.\n1624 May 30. Married Hugh Trewaddle and Sidwell his neighbour, at last.\n1626 Dec. 1. Buried Olde Mellony, who knew the weather.\n1627 Aprill 8. Baptised Colan sonne of Jago Quillfeather, clarke, and Emblyn his wife. This one is mine.\n\n1653 Octob. 9. Baptised Renfred sonne of Colan Quillfeather and Jaquet his wife.\n1655 Jan. 20. Buried a childe of the Pollywiddens, seven dayes olde. I had not yet written its name.\n1658 Sept. 3. Married in the great winde. The names blew off and I have them from memory.\n1660 May 29. The King is come home, they say. Baptised a Charles, and an other Charles.\n1661 Aug. 4. Baptised a Charles.\n1661 Novemb. 9. Buried my father, Jago Quillfeather, clarke of this parish forty yeares. He wrote downe 1914 of us. I have been through the booke and counted. I doe not finde that he left any one out but him selfe.\nColan Quillfeather, clarke",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1680-ysack": {
+  "title": "Ysack Quillfeather is baptized, 1680",
+  "kind": "Baptism",
+  "year": 1680,
+  "place": "Porthquill, Cornwall, England",
+  "people": ["ysack-quillfeather", "renfred-quillfeather", "gwenllian-chywinkle"],
+  "says": "Ysack was baptized at Porthquill on 8 February 1680, the son of Renfred Quillfeather and Gwenllian Chywinkle.",
+  "transcript": "1680. Feb. 8. Ysack sonne of Renfred Quillfeather, tinner, and Gwenllian Chywinkle his wife.",
+  "why": "The register that Jago Quillfeather began was kept on by others, and it carries his own line.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1712-gawen": {
+  "title": "Gawen Quillfeather is baptized, 1712",
+  "kind": "Baptism",
+  "year": 1712,
+  "place": "Porthquill, Cornwall, England",
+  "people": ["gawen-quillfeather", "ysack-quillfeather", "agnes-carnmumble"],
+  "says": "Gawen was baptized at Porthquill on 15 June 1712, the son of Ysack Quillfeather and Agnes Carnmumble.",
+  "transcript": "1712. June 15. Gawen son of Ysack Quillfeather and Agnes Carnmumble his wife. Loud.",
+  "why": "The register that Jago Quillfeather began was kept on by others, and it carries his own line.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1744-santo": {
+  "title": "Santo Quillfeather is baptized, 1744",
+  "kind": "Baptism",
+  "year": 1744,
+  "place": "Porthquill, Cornwall, England",
+  "people": ["santo-quillfeather", "gawen-quillfeather", "tibby-fogwicken"],
+  "says": "Santo was baptized at Porthquill on 28 October 1744, the son of Gawen Quillfeather and Tibby Fogwicken.",
+  "transcript": "1744. Oct. 28. Santo son of Gawen Quillfeather and Tibby Fogwicken his wife.",
+  "why": "The register that Jago Quillfeather began was kept on by others, and it carries his own line.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1776-digory": {
+  "title": "Digory Quillfeather is baptized, 1776",
+  "kind": "Baptism",
+  "year": 1776,
+  "place": "Porthquill, Cornwall, England",
+  "people": ["digory-quillfeather", "santo-quillfeather", "wilmot-cobblewave"],
+  "says": "Digory was baptized at Porthquill on 7 July 1776, the son of Santo Quillfeather and Wilmot Cobblewave.",
+  "transcript": "1776. July 7. Digory son of Santo Quillfeather, tinner, and Wilmot Cobblewave his wife. It rained in.",
+  "why": "The register that Jago Quillfeather began was kept on by others, and it carries his own line.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1809-petroc": {
+  "title": "Petroc Quillfeather is baptized, 1809",
+  "kind": "Baptism",
+  "year": 1809,
+  "place": "Porthquill, Cornwall, England",
+  "people": ["petroc-quillfeather", "digory-quillfeather", "jenifer-tidepoole"],
+  "says": "Petroc was baptized at Porthquill on 22 January 1809, the son of Digory Quillfeather and Jenifer Tidepoole.",
+  "transcript": "1809. Jan. 22. Petroc son of Digory Quillfeather, tinner, and Jenifer Tidepoole his wife.",
+  "why": "It is the last of five entries that tie the miner who went to America to the clerk who began the book, with no gap between them.",
+  "citation": "Invented for the demo."
+ },
+ "journal-1822-kettle": {
+  "title": "The keeper’s journal, November 1822",
+  "kind": "Other",
+  "year": 1822,
+  "place": "Lantern Harbor, Tidewrack County, Maine",
+  "people": ["tryphena-kettleblack", "josiah-fiddlebrook", "mehitable-porridgeman"],
+  "says": "Josiah Fiddlebrook, keeper of the light, took eleven men off a brig that had struck the ledge. The next morning he found a child of about three weeks on the beach, in a copper kettle with its lid tied down. He and his wife, the midwife Mehitable Porridgeman, called her Tryphena Kettleblack.",
+  "highlight": true,
+  "event": {
+   "kind": "birth",
+   "who": ["tryphena-kettleblack"]
+  },
+  "marks": [
+   {
+    "id": "child",
+    "name": "The child",
+    "outline": [[0.5938, 0.4559], [0.9193, 0.4559], [0.9193, 0.4935], [0.6957, 0.4935], [0.6957, 0.5308], [0.3657, 0.5308], [0.3657, 0.4935], [0.5938, 0.4935]],
+    "words": ["In it a child, a girl, about three weeks old, warm and very angry."],
+    "shows": "A girl came ashore on 19 November 1822.",
+    "text": "The keeper wrote it on the line for remarks, between the wind and the weather of the next day.",
+    "why": "Drawn for the demo, and measured as it was drawn."
+   },
+   {
+    "id": "no",
+    "name": "What the men said",
+    "outline": [[0.661, 0.5869], [0.8253, 0.5869], [0.8253, 0.6181], [0.661, 0.6181]],
+    "words": ["Eleven times no."],
+    "shows": "All eleven denied that there had been a child.",
+    "text": "He asked them one at a time, so that none could hear what another had said.",
+    "why": "Drawn for the demo, and measured as it was drawn."
+   },
+   {
+    "id": "name",
+    "name": "Her name",
+    "outline": [[0.3652, 0.6765], [0.9119, 0.6765], [0.9119, 0.7145], [0.6493, 0.7145], [0.6493, 0.7521], [0.3655, 0.7521], [0.3655, 0.7145], [0.3652, 0.7145]],
+    "words": ["We have called her Tryphena for the mother of my wife, and Kettleblack for the rest."],
+    "shows": "Her surname begins with her.",
+    "text": "No other Kettleblack is known before 1822.",
+    "why": "Drawn for the demo, and measured as it was drawn."
+   }
+  ],
+  "signatures": [
+   {
+    "person": "josiah-fiddlebrook",
+    "box": [1076, 1138, 511, 49],
+    "trade": "Keeper of the light",
+    "place": "Lantern Harbor",
+    "why": "He signs the page."
+   }
+  ],
+  "pictures": ["journal-1822-kettle.jpg"],
+  "transcript": "JOURNAL OF THE LIGHT\nNovember 1822\n17 N. E. Snow, thick. Lamp lit at four. Rang until midnight and then my wife rang.\n18 N. E. gale Thick. A brig on the Kettle Ledge at two in the morning. Took off eleven men with the boat, all living. Her cargo was copper ware.\n19 N. E. Clearing. Walked the beach. Kettles everywhere. One had its lid tied down with a stocking. In it a child, a girl, about three weeks old, warm and very angry.\n20 N. Fair. The master says that he carried no child. I asked the men one at a time, each by himself. Eleven times no.\n21 N. W. Fair. Nobody has come for her. My wife says that nobody need.\n22 W. Fair. We have called her Tryphena for the mother of my wife, and Kettleblack for the rest.\nJosiah Fiddlebrook, keeper",
+  "citation": "Invented for the demo."
+ },
+ "protest-1822-halcyon": {
+  "title": "The master of the Halcyon before a notary",
+  "kind": "Other",
+  "year": 1822,
+  "place": "Lantern Harbor, Tidewrack County, Maine",
+  "people": ["tryphena-kettleblack"],
+  "says": "Two days after the wreck its master swore that the brig had carried eleven men and “no passenger, man, woman or child.”",
+  "matches": {
+   "tryphena-kettleblack": {
+    "is": "context",
+    "why": "It says that there was no child on board, and so it does not name her."
+   }
+  },
+  "highlight": true,
+  "event": {
+   "kind": "record",
+   "with": ["journal-1822-kettle"]
+  },
+  "why": "It is the other half of the question. A master who had carried a passenger without saying so could have lost the insurance, so he had a reason to deny it. He may also have been telling the truth.",
+  "marks": [
+   {
+    "id": "none",
+    "name": "What he swore",
+    "outline": [[0.5869, 0.4961], [0.8705, 0.4961], [0.8705, 0.5256], [0.5869, 0.5256]],
+    "words": ["no passenger, man,"],
+    "shows": "The master denied that there was a child.",
+    "text": "He was asked again and said it again. The notary put that in as well.",
+    "why": "Drawn for the demo, and measured as it was drawn."
+   }
+  ],
+  "pictures": ["protest-1822-halcyon.jpg"],
+  "transcript": "MARINE PROTEST\nBy this Public Instrument be it known, that on the 20th day of November 1822 before me, Elihu Crumb, Notary Public, came Bartholomew Trull, master of the brig Halcyon of Bristol, laden with copper kettles and bound for Boston; who did declare upon oath, that on the 18th day of this month, in a north-east gale with snow, the said vessel struck upon a ledge near Lantern Harbor and was lost; that her whole company, being eleven men, were saved; and that she carried no passenger, man, woman or child. And he did say so twice.\nThe company of the said vessel:\nBartholomew Trull, master\nJob Penhallick, mate\nWm. Oakum\nPeter Van der Kist\nIsaac Threadgold\nThe cook, called Duff\nJas. Mullion\nAnother Jas. Mullion\nAmos Tarbell\nSilent Tom\nA boy, Nathl. Crisp\nIn testimony whereof I have set my hand and seal.\nBartholomew Trull\nElihu Crumb, Notary",
+  "citation": "Invented for the demo."
+ },
+ "stone-1891-tryphena": {
+  "title": "The stone of Tryphena Kettleblack, rubbed on paper",
+  "kind": "Burial",
+  "year": 1891,
+  "place": "Lantern Harbor, Tidewrack County, Maine",
+  "people": ["tryphena-kettleblack", "hannibal-marrowby"],
+  "says": "The stone gives no birthday. It says when she came ashore, 19 November 1822, and when she “went out with the tide,” 3 March 1891. She was the wife of Hannibal Marrowby.",
+  "highlight": true,
+  "event": {
+   "kind": "death",
+   "who": ["tryphena-kettleblack"]
+  },
+  "line": {
+   "box": [0.2725, 0.7662, 0.7275, 0.8401],
+   "words": "She never asked whose she was.",
+   "says": "The town had the last word on whose she was."
+  },
+  "pictures": ["stone-1891-tryphena.jpg"],
+  "transcript": "TRYPHENA\nKETTLEBLACK\nwife of Hannibal Marrowby\nCAME ASHORE\nNov. 19, 1822\nWENT OUT\nwith the tide, Mar. 3, 1891\nShe never asked whose she was.\nShe was ours.",
+  "citation": "Invented for the demo."
+ },
+ "photo-tryphena": {
+  "title": "Tryphena Kettleblack, in profile",
+  "kind": "Photo",
+  "year": 1866,
+  "people": ["tryphena-kettleblack"],
+  "says": "Tryphena at about 43, on a tintype. She is said to have looked at the sea when the photographer told her to look at him.",
+  "pictures": ["photo-tryphena.jpg"],
+  "highlight": true,
+  "citation": "Invented for the demo."
+ },
+ "map-1866-pear": {
+  "title": "A map of the land in dispute, Kettle Wharf",
+  "kind": "Court",
+  "year": 1866,
+  "place": "Kettle Wharf, Maine",
+  "people": ["finbar-olantern", "dermot-odrizzle"],
+  "says": "A surveyor drew it for the court: the O’Lantern lot, the O’Drizzle lot, the wall, and in the middle of the wall the tree. “The roots are in O’Lantern. The pears fall in O’Drizzle.”",
+  "highlight": true,
+  "matches": {
+   "finbar-olantern": {
+    "is": "named",
+    "why": "It marks his house O’Lantern, and he was the plaintiff."
+   },
+   "dermot-odrizzle": {
+    "is": "named",
+    "why": "It marks his house O’Drizzle, and he was the defendant."
+   }
+  },
+  "line": {
+   "box": [0.1588, 0.428, 0.8379, 0.5655],
+   "words": "The pears fall in O’Drizzle.",
+   "says": "The tree stood in the wall, and leaned."
+  },
+  "event": {
+   "kind": "property",
+   "who": ["finbar-olantern", "dermot-odrizzle"]
+  },
+  "pictures": ["map-1866-pear.jpg"],
+  "transcript": "The Land in Dispute at Kettle Wharf\ndrawn for the Court by A. Cobb, surveyor, October 1866, on a windy day\nthe Harbor\nthe wall, older than either\nO’Lantern\nO’Drizzle\npotatoes\napples, not in dispute\nThe roots are in O’Lantern.\nThe pears fall in O’Drizzle.\nthe Tree\nfive rods, or nearly",
+  "citation": "Invented for the demo."
+ },
+ "court-1867-pear": {
+  "title": "O’Lantern against O’Drizzle, in the matter of a pear tree",
+  "kind": "Court",
+  "year": 1867,
+  "place": "Kettle Wharf, Maine",
+  "people": ["finbar-olantern", "dermot-odrizzle"],
+  "says": "Finbar O’Lantern said that the tree was his because it stood on him. Dermot O’Drizzle said that it was his because it fell on him. The justice went to see it and gave judgment for the tree.",
+  "highlight": true,
+  "event": {
+   "kind": "property",
+   "who": ["finbar-olantern", "dermot-odrizzle"],
+   "with": ["map-1866-pear"]
+  },
+  "marks": [
+   {
+    "id": "judgment",
+    "name": "The judgment",
+    "outline": [[0.1466, 0.516], [0.4346, 0.516], [0.4346, 0.5677], [0.1466, 0.5677]],
+    "words": ["Judgment for the tree."],
+    "shows": "Neither man won.",
+    "text": "No other judgment of this court is known to have been given to a tree.",
+    "why": "Drawn for the demo, and measured as it was drawn."
+   }
+  ],
+  "pictures": ["court-1867-pear.jpg"],
+  "transcript": "Court at Kettle Wharf, 9 April 1867\nFinbar O’Lantern against Dermot O’Drizzle, in the matter of a pear tree.\nThe plaintiff says that the tree is his because it stands on him. The defendant says that it is his because it falls on him.\nThe Court has been to see the tree. It finds that the trunk stands upon the line, to the inch, and that neither party was ever refused a pear that he had asked for.\nJudgment for the tree.\nCosts to be shared, and also the pears. The parties left by different doors.\nHosea Bragdon, Justice",
+  "citation": "Invented for the demo."
+ },
+ "marriage-1889-cormac": {
+  "title": "1889 marriage, Cormac O’Lantern and Bridget O’Drizzle",
+  "kind": "Marriage",
+  "year": 1889,
+  "place": "Kettle Wharf, Maine",
+  "people": ["cormac-olantern", "bridget-odrizzle", "finbar-olantern", "orla-skylarkin", "dermot-odrizzle", "maeve-mistwhistle"],
+  "says": "Cormac, 30, the son of Finbar O’Lantern and Orla Skylarkin, married Bridget, 23, the daughter of Dermot O’Drizzle and Maeve Mistwhistle, on 28 September 1889, “at the pear tree, between the houses.” Dermot sang.",
+  "highlight": true,
+  "event": {
+   "kind": "marriage",
+   "who": ["cormac-olantern", "bridget-odrizzle"]
+  },
+  "marks": [
+   {
+    "id": "p50",
+    "name": "The bride’s parents",
+    "outline": [[0.1896, 0.4407], [0.5695, 0.4407], [0.5695, 0.4558], [0.8003, 0.4558], [0.8003, 0.4807], [0.3109, 0.4807], [0.3109, 0.4559], [0.1896, 0.4559]],
+    "words": ["daughter of Dermot O’Drizzle and Maeve Mistwhistle,"],
+    "shows": "Dermot and Maeve are Bridget’s parents.",
+    "text": "The groom’s parents stand two lines above, and the two families had been to court over the place where they were all standing.",
+    "link": {
+     "child": "bridget-odrizzle",
+     "parent": "dermot-odrizzle",
+     "says": "The 1889 marriage names Dermot O’Drizzle and Maeve Mistwhistle as Bridget’s parents.",
+     "quote": "daughter of Dermot O’Drizzle and Maeve Mistwhistle,"
+    },
+    "why": "Drawn for the demo, and measured as it was drawn."
+   },
+   {
+    "id": "p48",
+    "name": "The groom’s parents",
+    "outline": [[0.2304, 0.324], [0.5695, 0.324], [0.5695, 0.3393], [0.7595, 0.3393], [0.7595, 0.3646], [0.3035, 0.3646], [0.3035, 0.3391], [0.2304, 0.3391]],
+    "words": ["son of Finbar O’Lantern and Orla Skylarkin,"],
+    "shows": "Finbar and Orla are Cormac’s parents.",
+    "text": "Finbar had died two years earlier. He is named all the same.",
+    "link": {
+     "child": "cormac-olantern",
+     "parent": "finbar-olantern",
+     "says": "The 1889 marriage names Finbar O’Lantern as Cormac’s father.",
+     "quote": "son of Finbar O’Lantern and Orla Skylarkin,"
+    },
+    "why": "Drawn for the demo, and measured as it was drawn."
+   },
+   {
+    "id": "where",
+    "name": "Where they married",
+    "outline": [[0.335, 0.6081], [0.6927, 0.6081], [0.6927, 0.656], [0.335, 0.656]],
+    "words": ["the pear tree, between the houses."],
+    "shows": "They married under the tree.",
+    "text": "The form expects a church.",
+    "why": "Drawn for the demo, and measured as it was drawn."
+   }
+  ],
+  "signatures": [
+   {
+    "person": "dermot-odrizzle",
+    "box": [236, 925, 512, 46],
+    "strokes": ["23,23 508,23"],
+    "pen": 46,
+    "trade": "Fisherman",
+    "place": "Inishfog",
+    "why": "He signs as a witness."
+   }
+  ],
+  "pictures": ["marriage-1889-cormac.jpg"],
+  "transcript": "Marriage\nWHOM GOD HATH JOINED\nThis certifies that Cormac O’Lantern aged 30, son of Finbar O’Lantern and Orla Skylarkin, and Bridget O’Drizzle aged 23, daughter of Dermot O’Drizzle and Maeve Mistwhistle, were by me united in Marriage on the 28th day of September in the year 1889 at the pear tree, between the houses.\nWitnesses\nDermot O’Drizzle, who sang\nOrla O’Lantern\nFr. M. Tansey\nPriest",
+  "citation": "Invented for the demo."
+ },
+ "recipe-1889-pears": {
+  "title": "Pears for a wedding, 40 quarts",
+  "kind": "Other",
+  "year": 1889,
+  "place": "Kettle Wharf, Maine",
+  "people": ["maeve-mistwhistle", "orla-skylarkin"],
+  "says": "Maeve wrote down how the pears were done for the wedding. They were to be taken “from both sides of the wall.” The “O.” who brought the jars, and stayed, was very likely Orla O’Lantern, from the other side.",
+  "highlight": true,
+  "matches": {
+   "maeve-mistwhistle": {
+    "is": "named",
+    "why": "She signs it, “Maeve.”"
+   },
+   "orla-skylarkin": {
+    "is": "probable",
+    "why": "Orla lived in the next house, and no other “O.” did."
+   }
+  },
+  "line": {
+   "box": [0.0707, 0.6661, 0.8453, 0.7281],
+   "words": "O. brought the jars, and stayed.",
+   "says": "After twenty-two years the neighbor came in."
+  },
+  "event": {
+   "kind": "record",
+   "who": ["maeve-mistwhistle", "orla-skylarkin"]
+  },
+  "pictures": ["recipe-1889-pears.jpg"],
+  "transcript": "Pears for a Wedding, 40 quarts\nTake the pears from both sides of the wall.\nPare them. Half their weight in sugar, a lemon if there is one, a piece of ginger the size of a thumb (Dermot’s).\nLet them stand the night so they can get used to each other.\nBoil until they go the color of the door. Do not leave them. Do not let the men stir.\nIt was four batches. O. brought the jars, and stayed.\nMaeve",
+  "citation": "Invented for the demo."
+ },
+ "photo-cormac": {
+  "title": "Cormac O’Lantern, in profile",
+  "kind": "Photo",
+  "year": 1889,
+  "people": ["cormac-olantern"],
+  "says": "Cormac in the week of the wedding, cut from black paper at the fair for ten cents.",
+  "pictures": ["photo-cormac.jpg"],
+  "highlight": true,
+  "citation": "Invented for the demo."
+ },
+ "photo-bridget": {
+  "title": "Bridget O’Drizzle, in profile",
+  "kind": "Photo",
+  "year": 1889,
+  "people": ["bridget-odrizzle"],
+  "says": "Bridget, cut on the same day by the same hand. The two were kept in one frame.",
+  "pictures": ["photo-bridget.jpg"],
+  "highlight": true,
+  "citation": "Invented for the demo."
+ },
+ "patent-1879-lamp": {
+  "title": "A drawing for the self-extinguishing lamp",
+  "kind": "Other",
+  "year": 1879,
+  "place": "Pinecone Falls, Maine",
+  "people": ["cyrus-candlemoss", "jabez-candlemoss"],
+  "says": "Cyrus Candlemoss drew his lamp upright, falling, and in parts. His father, Jabez Candlemoss, was a witness, and so was the minister, “without hat.” At the top stand the words “No Model.”",
+  "highlight": true,
+  "line": {
+   "box": [0.0823, 0.0489, 0.7323, 0.1378],
+   "words": "(No Model.)",
+   "says": "There had been a model. It had been tried."
+  },
+  "event": {
+   "kind": "story",
+   "who": ["cyrus-candlemoss"]
+  },
+  "signatures": [
+   {
+    "person": "cyrus-candlemoss",
+    "box": [658, 1559, 473, 77],
+    "strokes": ["138,38 469,38"],
+    "pen": 77,
+    "trade": "Cooper",
+    "place": "Pinecone Falls",
+    "why": "He signs as the inventor."
+   }
+  ],
+  "pictures": ["patent-1879-lamp.jpg"],
+  "transcript": "C. CANDLEMOSS.\nSelf-Extinguishing Lamp.\n(No Model.)\nApplication filed May 12, 1879.\nFig. 1.\nFig. 2.\nFig. 3.\nFig. 4.\nWitnesses.\nJabez Candlemoss\nRev. T. Plumb, without hat\nInventor.\nCyrus Candlemoss",
+  "citation": "Invented for the demo."
+ },
+ "news-1879-lamp": {
+  "title": "Let there be less light",
+  "kind": "Story",
+  "year": 1879,
+  "place": "Pinecone Falls, Maine",
+  "people": ["cyrus-candlemoss", "demelza-moonraker", "jabez-candlemoss"],
+  "says": "Some sixty people came to the Grange to see the lamp of Cyrus Candlemoss put itself out. It did not. The hall was saved by Demelza Moonraker, who had read the handbill and brought a bucket. Jabez Candlemoss & Son advertised buckets on the same page.",
+  "highlight": true,
+  "marks": [
+   {
+    "id": "went",
+    "name": "What the lamp did",
+    "outline": [[0.228, 0.5801], [0.3353, 0.5801], [0.3353, 0.6269], [0.3256, 0.6269], [0.3256, 0.6514], [0.0433, 0.6514], [0.0433, 0.6046], [0.228, 0.6046]],
+    "words": ["The lamp did not go out as it should, but went, for some moments, a good deal further in."],
+    "shows": "The lamp burned its own model.",
+    "text": "The newspaper’s man seems to have enjoyed the sentence.",
+    "why": "Drawn for the demo, and measured as it was drawn."
+   },
+   {
+    "id": "bucket",
+    "name": "The bucket",
+    "outline": [[0.0433, 0.701], [0.3353, 0.701], [0.3353, 0.7255], [0.3353, 0.7255], [0.3353, 0.75], [0.0433, 0.75], [0.0433, 0.7255], [0.0433, 0.7255]],
+    "words": ["The hall was saved by Miss Demelza Moonraker, who had brought a bucket."],
+    "shows": "Demelza put it out.",
+    "text": "She married the inventor in October.",
+    "why": "Drawn for the demo, and measured as it was drawn."
+   }
+  ],
+  "event": {
+   "kind": "story",
+   "who": ["cyrus-candlemoss", "demelza-moonraker"]
+  },
+  "pictures": ["news-1879-lamp.jpg"],
+  "transcript": "The Pinecone Falls Intelligencer\nSATURDAY, MAY 10, 1879.\nLET THERE BE LESS LIGHT\nMr. Candlemoss’s Lamp Shown at the Grange\nSome sixty persons met on Saturday evening last to see the Self-Extinguishing Lamp of Mr. Cyrus Candlemoss, cooper, of this town.\nThe inventor explained that a lamp upset by a cow, a child or a politician must, by his arrangement of a weight and a cap, put itself out before it can do any harm.\nHe then upset it.\nThe weight fell as it should. The cap came down as it should. The lamp did not go out as it should, but went, for some moments, a good deal further in.\nThe model, the tablecloth and the hat of the Rev. Mr. Plumb are a total loss. The hall was saved by Miss Demelza Moonraker, who had brought a bucket. Asked how she came to bring a bucket to a lecture, she said that she had read the handbill.\nMr. Candlemoss thanked the company and said that he now saw what was wrong with it.\nRIVER NEWS\nThe ice went out at four on Tuesday, taking with it one sled, the property of a gentleman who had been told.\nA Correction\nWe wrote last week that Mr. Asa Doorlatch had caught a trout of nine pounds. It was Mrs. Doorlatch, and it was eleven.\nLOST\nBetween the mill and the meeting house, the thread of an argument. The finder may keep it.\nTown Meeting\nIt was voted to mend the bridge. It was voted not to pay for it. The bridge has been informed.\nIt was further voted that hogs shall not run at large in the burying ground, and that Mr. Teakettle’s hog be told so by Mr. Teakettle.\nSchool\nThe spring term closed with recitations. The prize for spelling was divided between two scholars, neither of whom could spell “divided.”\nBUCKETS! BUCKETS!\nJabez Candlemoss & Son, Coopers\nA bucket for every purpose, and one for the purpose that you did not expect. Oak, bound in iron. Now much in request.\nHATS\nTansyfield’s, by the Bridge\nBeaver, felt and straw. Special terms for the clergy during the month of May.\nA Clock\nFor sale, a tall clock, honest but slow. It has belonged to three families and was on time for none of them. Apply to the widow Cloudberry.\nMarried\nIn this town on the 1st, Mr. Levi Steeplejack to Miss Olive Underbough. The groom was late. The bride was later.\nWEATHER\nThere has been some.",
+  "citation": "Invented for the demo."
+ },
+ "letter-1879-patent": {
+  "title": "The Patent Office writes about a box of ashes",
+  "kind": "Letter",
+  "year": 1879,
+  "place": "Pinecone Falls, Maine",
+  "people": ["cyrus-candlemoss"],
+  "says": "The Office found the drawing in order. The box marked “Model” held ashes, part of a hinge and a portion of a hat, and so the drawing would be printed with the words “No Model.”",
+  "highlight": true,
+  "marks": [
+   {
+    "id": "box",
+    "name": "What was in the box",
+    "outline": [[0.2253, 0.436], [0.8717, 0.436], [0.8717, 0.4722], [0.6822, 0.4722], [0.6822, 0.5089], [0.0863, 0.5089], [0.0863, 0.4722], [0.2253, 0.4722]],
+    "words": ["contains ashes, part of a hinge, and what the Examiner believes to be a portion of a hat."],
+    "shows": "He had sent them what was left.",
+    "text": "The rule asked for a model where one could be made. He had made one.",
+    "why": "Drawn for the demo, and measured as it was drawn."
+   }
+  ],
+  "event": {
+   "kind": "record",
+   "who": ["cyrus-candlemoss"],
+   "with": ["patent-1879-lamp"]
+  },
+  "pictures": ["letter-1879-patent.jpg"],
+  "transcript": "United States Patent Office\nWASHINGTON, D. C.\nJune 4, 1879\nMr. Cyrus Candlemoss, Pinecone Falls, Maine\nSir,\nYour drawing of a Self-Extinguishing Lamp is received and is in order.\nThe box which accompanies it, and which is marked “Model,” contains ashes, part of a hinge, and what the Examiner believes to be a portion of a hat.\nThe Office does not doubt that the invention has been tried. As however the box shows only what the lamp did, and not how, the drawing will be printed with the words “No Model.”\nThe Examiner asks me to add that he would himself keep a bucket by it.\nYour obedient servant,\nL. Pettibone",
+  "citation": "Invented for the demo."
+ },
+ "photo-cyrus": {
+  "title": "Cyrus Candlemoss, in profile",
+  "kind": "Photo",
+  "year": 1879,
+  "people": ["cyrus-candlemoss"],
+  "says": "Cyrus on a tintype, a month after the evening at the Grange. The eyebrows were growing back.",
+  "pictures": ["photo-cyrus.jpg"],
+  "highlight": true,
+  "citation": "Invented for the demo."
+ },
+ "photo-jago": {
+  "title": "Jago Quillfeather, engraved",
+  "kind": "Photo",
+  "year": 1824,
+  "people": ["jago-quillfeather"],
+  "says": "An engraving made for a county history in 1824, after a small drawing in the margin of the register. He drew it himself, it is thought, and the ear is thought to be wrong.",
+  "pictures": ["photo-jago.jpg"],
+  "highlight": true,
+  "caution": "Made 163 years after he died.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1844-linnea": {
+  "title": "Linnea Fiddlebrook is baptized, 1844",
+  "kind": "Baptism",
+  "year": 1844,
+  "place": "Lantern Harbor, Tidewrack County, Maine",
+  "people": ["linnea-fiddlebrook", "ebenezer-fiddlebrook", "thankful-inkpenny"],
+  "says": "Linnea was baptized at Lantern Harbor on 17 May 1844, the daughter of Ebenezer Fiddlebrook and Thankful Inkpenny.",
+  "transcript": "Linnea, daughter of Ebenezer Fiddlebrook and Thankful Inkpenny his wife, was baptized 17 May 1844.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1866-joaquim": {
+  "title": "Joaquim Vagalume is baptized, 1866",
+  "kind": "Baptism",
+  "year": 1866,
+  "place": "Vila do Nevoeiro, Azores, Portugal",
+  "people": ["joaquim-vagalume", "manuel-vagalume", "isaura-andorinhal"],
+  "says": "Joaquim was baptized at Vila do Nevoeiro on 23 September 1866, the son of Manuel Vagalume and Isaura Andorinhal.",
+  "transcript": "Aos 23 dias do mez de Setembro de 1866, n’esta igreja, baptizei Joaquim, filho legitimo de Manuel Vagalume e de Isaura Andorinhal.",
+  "caution": "The entry is in Portuguese.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1835-torvald": {
+  "title": "Torvald Fjellhatt is baptized, 1835",
+  "kind": "Baptism",
+  "year": 1835,
+  "place": "Havskum, Nordland, Norway",
+  "people": ["torvald-fjellhatt", "einar-fjellhatt", "gudrun-takeheimen"],
+  "says": "Torvald was baptized at Havskum on 23 June 1835, the son of Einar Fjellhatt and Gudrun Tåkeheimen.",
+  "transcript": "Døbt den 23de Juni 1835: Torvald. Forældre: Einar Fjellhatt og Gudrun Tåkeheimen.",
+  "caution": "The entry is in Norwegian.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1875-tamsin": {
+  "title": "Tamsin Marrowby is baptized, 1875",
+  "kind": "Baptism",
+  "year": 1875,
+  "place": "Lantern Harbor, Tidewrack County, Maine",
+  "people": ["tamsin-marrowby", "jory-marrowby", "kerensa-winterbuckle"],
+  "says": "Tamsin was baptized at Lantern Harbor on 2 June 1875, the daughter of Jory Marrowby and Kerensa Winterbuckle.",
+  "transcript": "Tamsin, daughter of Jory Marrowby and Kerensa Winterbuckle his wife, was baptized 2 Jun 1875.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1871-ezra": {
+  "title": "Ezra Thimblewick is baptized, 1871",
+  "kind": "Baptism",
+  "year": 1871,
+  "place": "Pinecone Falls, Maine",
+  "people": ["ezra-thimblewick", "jonah-thimblewick", "prudence-dumplingham"],
+  "says": "Ezra was baptized at Pinecone Falls on 22 August 1871, the son of Jonah Thimblewick and Prudence Dumplingham.",
+  "transcript": "Ezra, son of Jonah Thimblewick and Prudence Dumplingham his wife, was baptized 22 Aug 1871.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1880-ottilie": {
+  "title": "Ottilie Candlemoss is baptized, 1880",
+  "kind": "Baptism",
+  "year": 1880,
+  "place": "Pinecone Falls, Maine",
+  "people": ["ottilie-candlemoss", "cyrus-candlemoss", "demelza-moonraker"],
+  "says": "Ottilie was baptized at Pinecone Falls on 21 April 1880, the daughter of Cyrus Candlemoss and Demelza Moonraker.",
+  "transcript": "Ottilie, daughter of Cyrus Candlemoss and Demelza Moonraker his wife, was baptized 21 Apr 1880.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1870-ragnhild": {
+  "title": "Ragnhild Regnbue is baptized, 1870",
+  "kind": "Baptism",
+  "year": 1870,
+  "place": "Fiddlehead Prairie, Wisconsin",
+  "people": ["ragnhild-regnbue", "gunnar-regnbue", "sigrid-torskhode"],
+  "says": "Ragnhild was baptized at Fiddlehead Prairie on 23 October 1870, the daughter of Gunnar Regnbue and Sigrid Torskhode.",
+  "transcript": "Aos 23 dias do mez de Outubro de 1870, n’esta igreja, baptizei Ragnhild, filha legitima de Gunnar Regnbue e de Sigrid Torskhode.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1873-halvard": {
+  "title": "Halvard Snowgoose is baptized, 1873",
+  "kind": "Baptism",
+  "year": 1873,
+  "place": "Trollsokk, Nordland, Norway",
+  "people": ["halvard-snowgoose", "knut-snowgoose", "marit-nordlysdatter"],
+  "says": "Halvard was baptized at Trollsokk on 16 June 1873, the son of Knut Snowgoose and Marit Nordlysdatter.",
+  "transcript": "Døbt den 16de Juni 1873: Halvard. Forældre: Knut Snowgoose og Marit Nordlysdatter.",
+  "caution": "The entry is in Norwegian.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1879-hedda": {
+  "title": "Hedda Kaldfisk is baptized, 1879",
+  "kind": "Baptism",
+  "year": 1879,
+  "place": "Moosebell, Minnesota",
+  "people": ["hedda-kaldfisk", "anders-kaldfisk", "unni-fjordglimt"],
+  "says": "Hedda was baptized at Moosebell on 8 January 1879, the daughter of Anders Kaldfisk and Unni Fjordglimt.",
+  "transcript": "Aos 8 dias do mez de Janeiro de 1879, n’esta igreja, baptizei Hedda, filha legitima de Anders Kaldfisk e de Unni Fjordglimt.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1862-colm": {
+  "title": "Colm McThistledown is baptized, 1862",
+  "kind": "Baptism",
+  "year": 1862,
+  "place": "Ballydrizzle, County Galway, Ireland",
+  "people": ["colm-mcthistledown", "padraig-mcthistledown", "aoife-bogcotton"],
+  "says": "Colm was baptized at Ballydrizzle on 8 February 1862, the son of Padraig McThistledown and Aoife Bogcotton.",
+  "transcript": "8 Feb 1862. Bapt. Colm of Padraig McThistledown & Aoife Bogcotton. Nothing asked.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1878-basil": {
+  "title": "Basil Puddlecombe is baptized, 1878",
+  "kind": "Baptism",
+  "year": 1878,
+  "place": "Squid Cove, California",
+  "people": ["basil-puddlecombe", "edmund-puddlecombe", "philippa-hedgelarking"],
+  "says": "Basil was baptized at Squid Cove on 27 February 1878, the son of Edmund Puddlecombe and Philippa Hedgelarking.",
+  "transcript": "Aos 27 dias do mez de Fevereiro de 1878, n’esta igreja, baptizei Basil, filho legitimo de Edmund Puddlecombe e de Philippa Hedgelarking.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1884-morwenna": {
+  "title": "Morwenna Nettlewhistle is baptized, 1884",
+  "kind": "Baptism",
+  "year": 1884,
+  "place": "Squid Cove, California",
+  "people": ["morwenna-nettlewhistle", "percival-nettlewhistle", "beryl-owlbarrow"],
+  "says": "Morwenna was baptized at Squid Cove on 3 November 1884, the daughter of Percival Nettlewhistle and Beryl Owlbarrow.",
+  "transcript": "Aos 3 dias do mez de Novembro de 1884, n’esta igreja, baptizei Morwenna, filha legitima de Percival Nettlewhistle e de Beryl Owlbarrow.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1845-jory": {
+  "title": "Jory Marrowby is baptized, 1845",
+  "kind": "Baptism",
+  "year": 1845,
+  "place": "Lantern Harbor, Tidewrack County, Maine",
+  "people": ["jory-marrowby", "hannibal-marrowby", "tryphena-kettleblack"],
+  "says": "Jory was baptized at Lantern Harbor on 4 July 1845, the son of Hannibal Marrowby and Tryphena Kettleblack.",
+  "transcript": "Jory, son of Hannibal Marrowby and Tryphena Kettleblack his wife, was baptized 4 Jul 1845.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1840-jonah": {
+  "title": "Jonah Thimblewick is baptized, 1840",
+  "kind": "Baptism",
+  "year": 1840,
+  "place": "Pinecone Falls, Maine",
+  "people": ["jonah-thimblewick", "bartimaeus-thimblewick", "mehitable-cloudberry"],
+  "says": "Jonah was baptized at Pinecone Falls on 15 March 1840, the son of Bartimaeus Thimblewick and Mehitable Cloudberry.",
+  "transcript": "Jonah, son of Bartimaeus Thimblewick and Mehitable Cloudberry his wife, was baptized 15 Mar 1840.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1847-prudence": {
+  "title": "Prudence Dumplingham is baptized, 1847",
+  "kind": "Baptism",
+  "year": 1847,
+  "place": "Pinecone Falls, Maine",
+  "people": ["prudence-dumplingham", "elihu-dumplingham", "verity-thimblewick"],
+  "says": "Prudence was baptized at Pinecone Falls on 21 September 1847, the daughter of Elihu Dumplingham and Verity Thimblewick.",
+  "transcript": "Prudence, daughter of Elihu Dumplingham and Verity Thimblewick his wife, was baptized 21 Sep 1847.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1841-astrid": {
+  "title": "Astrid Lundefugl is baptized, 1841",
+  "kind": "Baptism",
+  "year": 1841,
+  "place": "Havskum, Nordland, Norway",
+  "people": ["astrid-lundefugl", "nils-lundefugl", "berit-skjellsanden"],
+  "says": "Astrid was baptized at Havskum on 24 January 1841, the daughter of Nils Lundefugl and Berit Skjellsanden.",
+  "transcript": "Døbt den 24de Januar 1841: Astrid. Forældre: Nils Lundefugl og Berit Skjellsanden.",
+  "caution": "The entry is in Norwegian.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1842-gunnar": {
+  "title": "Gunnar Regnbue is baptized, 1842",
+  "kind": "Baptism",
+  "year": 1842,
+  "place": "Trollsokk, Nordland, Norway",
+  "people": ["gunnar-regnbue", "amund-regnbue", "synnove-maneskinn"],
+  "says": "Gunnar was baptized at Trollsokk on 18 February 1842, the son of Amund Regnbue and Synnøve Måneskinn.",
+  "transcript": "Døbt den 18de Februar 1842: Gunnar. Forældre: Amund Regnbue og Synnøve Måneskinn.",
+  "caution": "The entry is in Norwegian.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1848-sigrid": {
+  "title": "Sigrid Torskhode is baptized, 1848",
+  "kind": "Baptism",
+  "year": 1848,
+  "place": "Trollsokk, Nordland, Norway",
+  "people": ["sigrid-torskhode", "eilert-torskhode", "sunniva-nattergal"],
+  "says": "Sigrid was baptized at Trollsokk on 15 November 1848, the daughter of Eilert Torskhode and Sunniva Nattergal.",
+  "transcript": "Døbt den 15de November 1848: Sigrid. Forældre: Eilert Torskhode og Sunniva Nattergal.",
+  "caution": "The entry is in Norwegian.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1826-finbar": {
+  "title": "Finbar O’Lantern is baptized, 1826",
+  "kind": "Baptism",
+  "year": 1826,
+  "place": "Ballydrizzle, County Galway, Ireland",
+  "people": ["finbar-olantern", "eoghan-olantern", "grainne-fernwhistle"],
+  "says": "Finbar was baptized at Ballydrizzle on 17 October 1826, the son of Eoghan O’Lantern and Grainne Fernwhistle.",
+  "transcript": "17 Oct 1826. Bapt. Finbar of Eoghan O’Lantern & Grainne Fernwhistle. 2s. 6d.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1831-orla": {
+  "title": "Orla Skylarkin is baptized, 1831",
+  "kind": "Baptism",
+  "year": 1831,
+  "place": "Ballydrizzle, County Galway, Ireland",
+  "people": ["orla-skylarkin", "tadhg-skylarkin", "fionnuala-mccurlew"],
+  "says": "Orla was baptized at Ballydrizzle on 25 February 1831, the daughter of Tadhg Skylarkin and Fionnuala McCurlew.",
+  "transcript": "25 Feb 1831. Bapt. Orla of Tadhg Skylarkin & Fionnuala McCurlew. Nothing asked.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1843-isaura": {
+  "title": "Isaura Andorinhal is baptized, 1843",
+  "kind": "Baptism",
+  "year": 1843,
+  "place": "Vila do Nevoeiro, Azores, Portugal",
+  "people": ["isaura-andorinhal", "jacinto-andorinhal", "luzia-farolim"],
+  "says": "Isaura was baptized at Vila do Nevoeiro on 13 June 1843, the daughter of Jacinto Andorinhal and Luzia Farolim.",
+  "transcript": "Aos 13 dias do mez de Junho de 1843, n’esta igreja, baptizei Isaura, filha legitima de Jacinto Andorinhal e de Luzia Farolim.",
+  "caution": "The entry is in Portuguese.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1851-philippa": {
+  "title": "Philippa Hedgelarking is baptized, 1851",
+  "kind": "Baptism",
+  "year": 1851,
+  "place": "Lantern Harbor, Tidewrack County, Maine",
+  "people": ["philippa-hedgelarking", "hender-hedgelarking", "thomasine-nancekettle"],
+  "says": "Philippa was baptized at Lantern Harbor on 11 February 1851, the daughter of Hender Hedgelarking and Thomasine Nancekettle.",
+  "transcript": "Philippa, daughter of Hender Hedgelarking and Thomasine Nancekettle his wife, was baptized 11 Feb 1851.",
+  "citation": "Invented for the demo."
+ },
+ "baptism-1850-percival": {
+  "title": "Percival Nettlewhistle is baptized, 1850",
+  "kind": "Baptism",
+  "year": 1850,
+  "place": "Pinecone Falls, Maine",
+  "people": ["percival-nettlewhistle", "philemon-nettlewhistle", "hopestill-pennywhistle"],
+  "says": "Percival was baptized at Pinecone Falls on 12 June 1850, the son of Philemon Nettlewhistle and Hopestill Pennywhistle.",
+  "transcript": "Percival, son of Philemon Nettlewhistle and Hopestill Pennywhistle his wife, was baptized 12 Jun 1850.",
+  "citation": "Invented for the demo."
+ },
  "census-1940-quillfeather": {
   "title": "1940 census, household of Tobias Quillfeather",
   "kind": "Census",
@@ -7,9 +793,15 @@
   "people": ["tobias-quillfeather", "hester-thimblewick", "barnaby-quillfeather"],
   "says": "Tobias, 37, and Hester, 33, with Ludmilla, 10, Barnaby, 9, and Augustin, 5. All were born in Maine. Tobias worked in an orchard.",
   "pictures": ["census-1940-quillfeather.jpg"],
+  "line": {
+   "box": [0.066, 0.464, 0.6673, 0.5302],
+   "words": "Barnaby, Son, 9",
+   "parent": "tobias-quillfeather",
+   "why": "Drawn for the demo."
+  },
   "transcript": "Quillfeather, Tobias, Head, M, 37, Maine, Orchard hand. Hester, Wife, F, 33, Maine, Teacher. Ludmilla, Daughter, 10. Barnaby, Son, 9, At school. Augustin, Son, 5.",
   "why": "It shows the family in Oregon four years after the light was made automatic.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "census-1940-fjellhatt": {
   "title": "1940 census, household of Leif Fjellhatt",
@@ -20,7 +812,7 @@
   "says": "Leif, 40, a farmer, with his wife, Ingrid, 34, and their daughter, Solveig, 5.",
   "pictures": ["census-1940-fjellhatt.jpg"],
   "transcript": "Fjellhatt, Leif, Head, M, 40, Wisconsin, Farmer. Ingrid, Wife, F, 34, Minnesota. Solveig, Daughter, F, 5, Minnesota.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "birth-1929-fergus": {
   "title": "1929 birth certificate, Fergus O’Lantern",
@@ -36,7 +828,7 @@
    {
     "id": "father",
     "name": "His father",
-    "outline": [[0.1581, 0.3783], [0.3806, 0.3783], [0.3806, 0.4264], [0.1581, 0.4264]],
+    "outline": [[0.1581, 0.3792], [0.3806, 0.3792], [0.3806, 0.4264], [0.1581, 0.4264]],
     "words": ["Father: Declan O’Lantern"],
     "shows": "Declan is Fergus’s father.",
     "text": "The certificate was filled in by the midwife within the week, with both parents in the house.",
@@ -51,7 +843,7 @@
    {
     "id": "mother",
     "name": "His mother",
-    "outline": [[0.2839, 0.5151], [0.571, 0.5151], [0.571, 0.5623], [0.2839, 0.5623]],
+    "outline": [[0.2847, 0.516], [0.5718, 0.516], [0.5718, 0.5623], [0.2847, 0.5623]],
     "words": ["Mother’s maiden name: Nuala McThistledown"],
     "shows": "Nuala is Fergus’s mother.",
     "text": "The form asks for her name before marriage, which is what links the McThistledown line to the tree.",
@@ -64,7 +856,7 @@
     "why": "Drawn for the demo."
    }
   ],
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "birth-1933-estrela": {
   "title": "1933 birth certificate, Estrela Vagalume",
@@ -75,7 +867,7 @@
   "says": "Estrela was born at Squid Cove on 11 November 1933 to Amaro Vagalume, a fisherman born in the Azores, and Clementine Puddlecombe.",
   "pictures": ["birth-1933-estrela.jpg"],
   "transcript": "Name of child: Estrela Vagalume. Born 11 November 1933 at Squid Cove. Father: Amaro Vagalume, born in the Azores, Fisherman. Mother’s maiden name: Clementine Puddlecombe, born in Squid Cove.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "marriage-1928-tobias-hester": {
   "title": "1928 marriage, Tobias Quillfeather and Hester Thimblewick",
@@ -92,7 +884,7 @@
    {
     "id": "groom",
     "name": "The groom’s father",
-    "outline": [[0.1887, 0.3482], [0.4532, 0.3482], [0.4532, 0.4114], [0.1887, 0.4114]],
+    "outline": [[0.1887, 0.3491], [0.4532, 0.3491], [0.4532, 0.4096], [0.1887, 0.4096]],
     "words": ["His father: Phineas Quillfeather"],
     "shows": "Phineas is Tobias’s father.",
     "text": "The clerk asked each of them for both parents and wrote down what they said.",
@@ -107,7 +899,7 @@
    {
     "id": "bride",
     "name": "The bride’s father",
-    "outline": [[0.1927, 0.5465], [0.4363, 0.5465], [0.4363, 0.6018], [0.1927, 0.6018]],
+    "outline": [[0.1935, 0.5465], [0.4371, 0.5465], [0.4371, 0.6018], [0.1935, 0.6018]],
     "words": ["Her father: Ezra Thimblewick"],
     "shows": "Ezra is Hester’s father.",
     "text": "The same clerk, three lines down. No other record names Hester’s father.",
@@ -120,7 +912,7 @@
     "why": "Drawn for the demo."
    }
   ],
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "census-1900-fjellhatt": {
   "title": "1900 census, household of Oskar Fjellhatt",
@@ -132,7 +924,7 @@
   "pictures": ["census-1900-fjellhatt.jpg"],
   "highlight": true,
   "transcript": "Fjellhatt, Oskar, Head, M, 36, Norway, Farmer. Ragnhild, Wife, F, 30, Wisconsin. Leif, Son, M, 11/12, Wisconsin. Astrid, Mother, F, 58, Norway. Torvald, Father, M, 65, Norway, Farmer.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "census-1910-olantern": {
   "title": "1910 census, household of Cormac O’Lantern",
@@ -143,7 +935,7 @@
   "says": "Cormac, 51, a fisherman, with Bridget, 44, Orla, 19, and Declan, 15. The parents were born in Maine and the children in Oregon.",
   "pictures": ["census-1910-olantern.jpg"],
   "transcript": "O’Lantern, Cormac, Head, M, 51, Maine, Fisherman. Bridget, Wife, F, 44, Maine. Orla, Daughter, F, 19, Oregon, Cannery. Declan, Son, M, 15, Oregon, At school.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "passengers-1912-vagalume": {
   "title": "1912 passenger list, the Gaivota",
@@ -160,7 +952,7 @@
    {
     "id": "family",
     "name": "Three lines, one family",
-    "outline": [[0.1083, 0.3444], [0.2615, 0.3444], [0.2615, 0.5133], [0.1083, 0.5133]],
+    "outline": [[0.1083, 0.3456], [0.2615, 0.3456], [0.2615, 0.5133], [0.1083, 0.5133]],
     "words": ["Amaro, 14, M, Son"],
     "shows": "Amaro crossed with his parents.",
     "text": "The clerk wrote the surname once and a dash for each of the others. “Son” is in the column for work, because a boy of 14 had none to give.",
@@ -173,7 +965,7 @@
     "why": "Drawn for the demo."
    }
   ],
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "census-1880-quillfeather": {
   "title": "1880 census, household of Silas Quillfeather",
@@ -186,8 +978,14 @@
   "highlight": true,
   "why": "It shows Phineas and the father of his future wife under one roof.",
   "caution": "Loveday died later the same year.",
+  "line": {
+   "box": [0.066, 0.4023, 0.8387, 0.457],
+   "words": "Phineas, Son, M, 11, Maine, At school",
+   "parent": "silas-quillfeather",
+   "why": "Drawn for the demo."
+  },
   "transcript": "Quillfeather, Silas, Head, M, 42, England, Keeper of light. Linnea, Wife, F, 36, Maine. Phineas, Son, M, 11, Maine, At school. Loveday, Mother, F, 67, England. Marrowby, Jory, Boarder, M, 35, Maine, Assistant.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "church-1869-havskum": {
   "title": "1869 church book, the Fjellhatts leave Havskum",
@@ -198,9 +996,15 @@
   "says": "The minister noted that Torvald, 34, Astrid, 28, and Oskar, 5, left for America on 3 May 1869. “They take the blue trunk and leave the cow.”",
   "pictures": ["church-1869-havskum.jpg"],
   "highlight": true,
+  "line": {
+   "box": [0.0864, 0.264, 0.6755, 0.44],
+   "words": "son Oskar, 5",
+   "parent": "torvald-fjellhatt",
+   "why": "Drawn for the demo."
+  },
   "transcript": "3 May. Torvald Fjellhatt, 34, farmer, wife Astrid Lundefugl, 28, son Oskar, 5. To America. They take the blue trunk and leave the cow.",
   "caution": "Translated from Norwegian.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "baptism-1858-cormac": {
   "title": "1858 baptism, Cormac O’Lantern",
@@ -211,7 +1015,7 @@
   "says": "Cormac was born on 9 November 1858 and baptized five days later at Kettle Wharf, the son of Finbar O’Lantern and Orla Skylarkin. Dermot O’Drizzle, a sponsor, became the father of Cormac’s wife.",
   "pictures": ["baptism-1858-cormac.jpg"],
   "transcript": "Nov. 14. Baptized Cormac, son of Finbar O’Lantern, fisherman, and Orla Skylarkin, his wife. Born the 9th instant. Sponsors: Dermot O’Drizzle, who sang, and Una Mistwhistle.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "passengers-1851-kestrel": {
   "title": "1851 passenger list, the Kestrel",
@@ -228,7 +1032,7 @@
    {
     "id": "family",
     "name": "The family of three",
-    "outline": [[0.1077, 0.3433], [0.2731, 0.3433], [0.2731, 0.51], [0.1077, 0.51]],
+    "outline": [[0.1077, 0.3444], [0.2731, 0.3444], [0.2731, 0.51], [0.1077, 0.51]],
     "words": ["Quillfeather, Petroc, 42, M, Miner", "Loveday, 38, F, Wife", "Silas, 13, M, Son"],
     "shows": "Petroc and Loveday are Silas’s parents.",
     "text": "They stand together on lines 12 to 14, and Silas is called a son. He later said he was 21 when he was hired in 1859, which this list confirms.",
@@ -241,7 +1045,7 @@
     "why": "Drawn for the demo."
    }
   ],
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "letter-1853-loveday": {
   "title": "1853 letter, Loveday Quillfeather to her sister",
@@ -253,7 +1057,7 @@
   "pictures": ["letter-1853-loveday-1.jpg", "letter-1853-loveday-2.jpg"],
   "highlight": true,
   "transcript": "Dear sister, We are all three well. The house is wood and leans, but it leans away from the sea. Petroc has work at the quarry and says it is a mine with the roof taken off. Silas is up at the light every evening. The keeper lets him trim the wick. He has told the man he is older than he is, and I have not said otherwise. You ask do I miss home. I miss saffron. I do not miss the bell at the mine. There was a night on the Kestrel when the lamps went out, and we sat in the dark and told over the names of everyone we had left, so as not to lose any. I have wondered since if someone should write them down. Your loving Loveday",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "will-1874-petroc": {
   "title": "1874 will of Petroc Quillfeather",
@@ -264,8 +1068,27 @@
   "says": "Petroc left the house to Loveday and the brass bell to his son Silas, “on condition that he rings it.” Silas’s father-in-law, Ebenezer Fiddlebrook, was the witness.",
   "pictures": ["will-1874-petroc.jpg"],
   "highlight": true,
+  "event": {
+   "kind": "property",
+   "who": ["petroc-quillfeather"]
+  },
+  "line": {
+   "box": [0.0774, 0.2548, 0.654, 0.4365],
+   "words": "to my son Silas the brass bell that came with us on the Kestrel, on condition that he rings it",
+   "parent": "petroc-quillfeather",
+   "why": "Drawn for the demo."
+  },
+  "signatures": [
+   {
+    "person": "petroc-quillfeather",
+    "box": [103, 611, 337, 73],
+    "trade": "Miner",
+    "place": "Porthquill",
+    "why": "Drawn for the demo."
+   }
+  ],
   "transcript": "I, Petroc Quillfeather, of Lantern Harbor, being of sound mind and unsound knees, give to my wife Loveday the house and all that is in it, and to my son Silas the brass bell that came with us on the Kestrel, on condition that he rings it. Signed 9 January 1874. Witness: Ebenezer Fiddlebrook",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "death-1909-silas": {
   "title": "1909 death record, Silas Quillfeather",
@@ -275,9 +1098,15 @@
   "people": ["silas-quillfeather", "petroc-quillfeather"],
   "says": "Silas died at Lantern Harbor on 30 October 1909, aged 71. The record says he was born in Maine, which the passenger list of 1851 contradicts.",
   "pictures": ["death-1909-silas.jpg"],
+  "line": {
+   "box": [0.1685, 0.4663, 0.2597, 0.5209],
+   "words": "Born in Maine",
+   "says": "His death record says that he was born in Maine.",
+   "why": "Drawn for the demo."
+  },
   "caution": "A neighbor gave the details, not the family. The birthplace is almost certainly a mistake.",
   "transcript": "Name: Silas Quillfeather. Died 30 October 1909. Age 71. Born in Maine. Keeper of light. Father: Petroc Quillfeather. Told by a neighbor.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "news-1888-fog": {
   "title": "Fifty-one hours of ringing",
@@ -286,10 +1115,16 @@
   "place": "Lantern Harbor, Tidewrack County, Maine",
   "people": ["phineas-quillfeather", "silas-quillfeather"],
   "says": "When the clockwork of the fog bell failed in March 1888, Phineas, 19, rang it by hand for two nights. Four schooners found the harbor by the sound.",
+  "matches": {
+   "silas-quillfeather": {
+    "is": "named",
+    "why": "It calls Phineas the keeper’s son, and Silas was the keeper."
+   }
+  },
   "pictures": ["news-1888-fog.jpg"],
   "highlight": true,
   "transcript": "The fog that came down on Tuesday did not lift until Thursday noon. In all that time the bell at Lantern Harbor did not stop. It was rung by hand by Phineas, the keeper’s son, aged nineteen, the clockwork having failed in the first hour. This paper’s man counted fifty-one hours. Four schooners came in by the sound.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "news-1907-cheese": {
   "title": "A cheese that weighed as much as its maker",
@@ -301,7 +1136,7 @@
   "pictures": ["news-1907-cheese.jpg"],
   "highlight": true,
   "transcript": "First prize for cheese at the county fair went to Mrs. Oskar Fjellhatt, for one of one hundred and thirty-one pounds. Mrs. Fjellhatt gave her own weight as the same, and stepped on the scale to settle a wager.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "photo-phineas": {
   "title": "Phineas Quillfeather, in profile",
@@ -311,7 +1146,7 @@
   "says": "Phineas at about 22, in the keeper’s cap, two years after the fog.",
   "pictures": ["photo-phineas.jpg"],
   "highlight": true,
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "photo-astrid": {
   "title": "Astrid Lundefugl, in profile",
@@ -321,7 +1156,7 @@
   "says": "Astrid the year before the family left Norway.",
   "pictures": ["photo-astrid.jpg"],
   "highlight": true,
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "photo-joaquim": {
   "title": "Joaquim Vagalume, in profile",
@@ -331,7 +1166,7 @@
   "says": "Joaquim the summer he landed. The hat was new.",
   "pictures": ["photo-joaquim.jpg"],
   "highlight": true,
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "photo-nuala": {
   "title": "Nuala McThistledown, in profile",
@@ -340,7 +1175,7 @@
   "says": "Nuala as a young woman. Nobody wrote the year on the back.",
   "pictures": ["photo-nuala.jpg"],
   "highlight": true,
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "photo-tobias": {
   "title": "Tobias Quillfeather, in profile",
@@ -350,17 +1185,17 @@
   "says": "Tobias the week he married.",
   "pictures": ["photo-tobias.jpg"],
   "highlight": true,
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "story-lantern": {
   "title": "How the O’Lanterns came by a lantern",
   "kind": "Story",
   "year": 1939,
   "people": ["finbar-olantern", "cormac-olantern", "declan-olantern"],
-  "says": "Declan wrote down in 1939 what his father had told him: that Finbar crossed in 1848 holding a lantern for the ship’s cook, who was afraid of the dark, and was let off his fare.",
+  "says": "Declan wrote down in 1939 what his father, Cormac, had told him: that Finbar crossed in 1848 holding a lantern for the ship’s cook, who was afraid of the dark, and was let off his fare.",
   "transcript": "My father had it from his father, who was there and was no liar except in company. The cook of that ship would not go below without a light, and the light would not stay lit without a man to mind it. That man was Finbar.",
   "caution": "Written 91 years after the event. No passenger list for 1848 names Finbar.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "story-goat": {
   "title": "Colm and the goat",
@@ -369,7 +1204,7 @@
   "people": ["colm-mcthistledown", "nuala-mcthistledown"],
   "says": "Nuala told her son that her father, Colm, left Ballydrizzle about 1880 with a goat, and that the goat was the better sailor.",
   "caution": "A family account. The year is a guess, and so may be the goat.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "story-octopus": {
   "title": "The octopus in the bath",
@@ -379,7 +1214,7 @@
   "people": ["declan-olantern", "nuala-mcthistledown"],
   "says": "In 1936 Declan brought home an octopus for supper. Nuala put it in the bath to keep it fresh, the children named it, and there was bread for supper.",
   "transcript": "It was called Admiral by the time I had the pan hot. We walked it back down to the dock after dark, so that nobody would see.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "letter-1950-hester": {
   "title": "Hester writes about Tamsin",
@@ -389,7 +1224,7 @@
   "people": ["hester-thimblewick", "tamsin-marrowby"],
   "says": "Hester wrote to a cousin that Tamsin had died in the front room at Crabapple Crossing, asking whether the light was lit.",
   "transcript": "She asked was the light lit, and Tobias said that it was, and went and lit the porch.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "story-1936-automatic": {
   "title": "The last keeper",
@@ -398,8 +1233,14 @@
   "place": "Lantern Harbor, Tidewrack County, Maine",
   "people": ["tobias-quillfeather", "phineas-quillfeather"],
   "says": "The lamp at Lantern Harbor was made automatic in 1936. Tobias packed the brass bell first and the plates second.",
+  "matches": {
+   "phineas-quillfeather": {
+    "is": "context",
+    "why": "Phineas had kept the same lamp until 1931."
+   }
+  },
   "transcript": "A man came with a switch. He was very civil about it.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  },
  "census-1841-marrowby": {
   "title": "1841 census, a Hannibal Marrowby in Nether Fogwick",
@@ -408,8 +1249,14 @@
   "place": "Nether Fogwick, Cornwall, England",
   "people": ["hannibal-marrowby"],
   "says": "A miner named Hannibal Marrowby, 23, was still in Cornwall in 1841, two years after the shared tree has him in America.",
-  "caution": "It may be another man of the same name.",
+  "doubt": "It may be another man of the same name.",
+  "matches": {
+   "hannibal-marrowby": {
+    "is": "possible",
+    "why": "The name, the work and the parish fit. So would another miner of that name."
+   }
+  },
   "transcript": "Marrowby, Hannibal, 23, Miner.",
-  "citation": "Invented for the demo. A real one says where the original is kept."
+  "citation": "Invented for the demo."
  }
 }

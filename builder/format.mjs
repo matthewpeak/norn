@@ -33,6 +33,22 @@ export const SERVICE_SURE = {
   probable: "A source that very likely means this person.",
   account: "Only the family, an obituary or a county history says so.",
 }
+export const MATCH = {
+  named: "The record names this person, and it is known to be them. This is what stands when the record's words give their name.",
+  probable: "Very likely them.",
+  possible: "Someone of that name. Nothing is built on it: no family link, no event, no journey.",
+  context: "The record is about their world and does not name them.",
+}
+export const HAPPENED = {
+  birth: "Also a baptism.",
+  death: "Also a burial.",
+  marriage: "",
+  move: "A crossing, or a move within the country.",
+  service: "Time in uniform.",
+  property: "Land, a house, a will.",
+  record: "Someone was written down, as in a census.",
+  story: "Anything else worth telling.",
+}
 export const KINDS = ["Census", "Birth", "Baptism", "Marriage", "Death", "Burial", "Will", "Probate", "Deed", "Land", "Court", "Pension", "Service", "Draft card", "Naturalization", "Letter", "Story", "Photo", "Other"]
 
 const DATE = "A date as people write it: 12 Mar 1842, Mar 1842, 1842, about 1842, before 1842, after 1842, 1842 or 1843."
@@ -41,6 +57,8 @@ const person = "person",
   text = "text",
   list = (of) => ({ list: of }),
   one = (of) => ({ one: of })
+const PAGE = ["number", "Which picture of the record, counting from 0. Left out: 0."],
+  BOX = "[left, top, right, bottom] as fractions of the picture from 0 to 1"
 const EVENT = {
   date: ["date", DATE],
   place: ["place", PLACE],
@@ -50,6 +68,29 @@ const EVENT = {
   guess: [text, "One sentence: what was worked out from them, and how."],
   by: [text, "With sure: account, whose account it is: “a family letter”."],
   why: [text, "Your support, with the record ids. Not shown in the app."],
+}
+const SERVED = {
+  war: [text, "“Civil War”. Write the same war the same way for everyone.", true],
+  when: [text, "“Aug 1862 to Jun 1865”, with a year in it.", true],
+  side: [text, "“Union”"],
+  as: [text, "Rank and unit: “Private, Company B, 12th Infantry”."],
+  says: [text, "A sentence or two on what is known.", true],
+  sure: [one(SERVICE_SURE), "", true],
+  why: [text, "What it rests on, to end the sentence “Service probable, from …”: “a printed roll of 1862”.", true],
+  record: ["record", "The record that shows it."],
+}
+const CUT = {
+  record: ["record", "", true],
+  page: PAGE,
+  box: [list("number"), BOX + ": the piece to cut out.", true],
+  tight: [list("number"), "A closer cut, for a narrow screen."],
+  reads: [text, "The words that can be read on it, for someone who cannot see it."],
+  why: [text, "Why this piece. Not shown."],
+}
+const SAY = {
+  is: one(SAYS),
+  see: [list(list(text)), "Records behind it: [[record id, “1880 census”], …]"],
+  by: [text, "A few words shown instead of a record: “A family letter”."],
 }
 export const FORMAT = {
   "settings.json": {
@@ -74,6 +115,10 @@ export const FORMAT = {
       globe: [{ lon: ["number", ""], lat: ["number", ""] }, "The middle of the globe when the map opens."],
       eras: [list({ id: [text, ""], name: [text, "“Adults during the Civil War”", true], year: ["number", "Counts people who had come of age by this year…", true], until: ["number", "…and were alive in this one. Left out: the same year."], age: ["number", "Left out: 18."] }), "Times your people lived through. Each becomes a group."],
       rootIs: [one(["son", "daughter"]), "What the root is to their parents. It gives the right word when a relative looks at the tree. Left out: “child”."],
+      ask: ["yes", "Whether a first visit is asked who is looking, so that the tree can say “grandfather” to a grandchild. Left out: true."],
+      offer: [text, "The id of the group that the tree offers to someone new: one of yours in groups.json, or one that the builder makes, such as crossed, veterans or stories. Left out: the app picks one."],
+      sections: [list({ name: [text, "A heading that groups stand under, such as “What they lived through”.", true], note: [text, "One sentence under every list of people in those groups.", true] }), "Notes on groups."],
+      signatures: [{ title: [text, ""], says: [text, ""] }, "The two lines under the signatures on the first page of Story, where records.json has any."],
       livingYears: ["number", "Someone with no death recorded and born fewer years ago than this is treated as living. Left out: 110."],
     },
   },
@@ -89,24 +134,34 @@ export const FORMAT = {
       dead: ["yes", "True when a death is certain but no date is known."],
       sure: [one(SURE), "How sure it is that this is the parent of the next person down. Left out: tree."],
       wrong: ["yes", "With sure: conflict. The link itself does not hold up, not only a date or a name."],
+      tie: [
+        {
+          says: [text, "“The 1846 marriage names Tom Marsh as Ada's father.”", true],
+          record: ["record", "The record that shows it. It must list both of them."],
+          why: [text, "How you know. Not shown."],
+        },
+        "The sentence that ties this person to their child, the next person down. Left out: the mark of a record that proves the link speaks for it, or else the plain words for “sure”.",
+      ],
       parentsWhy: [text, "One or two sentences: why these are believed to be this person's parents."],
-      born: [EVENT, ""],
+      born: [
+        {
+          ...EVENT,
+          event: [text, "What the date is of, when it is not the birth itself: “Baptized”."],
+          when: [text, "With event: its date as it should be read, “14 Nov 1858”. date then holds the best date for the birth."],
+        },
+        "",
+      ],
       died: [EVENT, ""],
       married: [{ date: ["date", DATE], place: ["place", PLACE] }, "To the other parent of their child in this tree. Put it on either of them."],
       buried: ["place", "A place name. The cemetery may come first."],
-      work: [text, "One word for how they made a living: farmer, miner, teacher. Three or more people with the same one make a group."],
+      work: [text, "One word for how they made a living: farmer, miner, teacher. Three or more people with the same one make a group, or one in a hundred when the tree is large."],
       service: [
-        list({
-          war: [text, "“Civil War”. Write the same war the same way for everyone.", true],
-          when: [text, "“Aug 1862 to Jun 1865”, with a year in it.", true],
-          side: [text, "“Union”"],
-          as: [text, "Rank and unit: “Private, Company B, 12th Infantry”."],
-          says: [text, "A sentence or two on what is known.", true],
-          sure: [one(SERVICE_SURE), "", true],
-          why: [text, "What it rests on, to end the sentence “Service probable, from …”: “a printed roll of 1862”.", true],
-          record: ["record", "The record that shows it."],
-        }),
+        list(SERVED),
         "Time in uniform, one entry for each war. The builder makes a group Veterans with one inside it for each war. Registering for a draft is not service.",
+      ],
+      relativesServed: [
+        list({ name: [text, "“Ernest Marsh”", true], tie: [text, "“Ada's brother”", true], ...SERVED }),
+        "Brothers, sons and others who served and are not in the tree themselves. They are listed with their war, and never counted.",
       ],
       story: [text, "A short paragraph that opens the profile."],
       note: [text, "What is uncertain or was ruled out."],
@@ -122,6 +177,7 @@ export const FORMAT = {
           settled: [text, "Where they settled."],
           doubt: [text, "What speaks against it."],
           by: [text, "Whose account it is."],
+          record: ["record", "The record that tells of it."],
           why: [text, "Your support. Not shown."],
         },
         "For someone who was born abroad and settled in the home country.",
@@ -143,6 +199,44 @@ export const FORMAT = {
       caution: [text, "What is uncertain about it."],
       citation: [text, "Where it is kept, exactly enough for someone else to find it."],
       pictures: [list("picture"), "File names in pictures/, in page order."],
+      matches: [
+        { keyed: "person", of: { is: [one(MATCH), "", true], why: [text, "One sentence, shown beside the name. Needed for probable and possible."] } },
+        "How the record and each person belong together, keyed by the person's id, where the record's own words do not settle it. “people” says only that the two have to do with each other.",
+      ],
+      doubt: [text, "One sentence, when nobody in the tree is known to be the one it speaks of. It then stands apart, and nothing rests on it."],
+      line: [
+        {
+          page: PAGE,
+          box: [list("number"), BOX + ": the line of the page that matters most.", true],
+          words: [text, "The same words, copied exactly from the transcript."],
+          says: [text, "What the line says for the family, in one short sentence. Not needed with “parent”."],
+          parent: [person, "When the line proves a family link: the parent. The sentence of their “tie” is then shown."],
+          why: [text, "How you read it. Not shown."],
+        },
+        "The line that the record's card shows, large enough to read. Left out: the first of its marks.",
+      ],
+      signatures: [
+        list({
+          person: [person, "Whose hand it is. They must be among “people”.", true],
+          page: PAGE,
+          box: [list("number"), "[left, top, width, height] in pixels of the picture.", true],
+          strokes: [list(text), "The way the pen went, each stroke as pixels from the corner of the box: “12,80 40,22 61,85”. Left out: the name appears from left to right."],
+          pen: ["number", "How wide a stroke uncovers the ink, in pixels. Left out: 10."],
+          trade: [text, "“Miner”"],
+          place: [text, "“Porthquill”"],
+          why: [text, "How you know it is their own hand. Not shown."],
+        }),
+        "Names written by the people themselves. The nearest one on each line writes itself again on the first page of Story.",
+      ],
+      event: [
+        {
+          kind: [one(HAPPENED), "What happened. Left out: it follows from the record's kind."],
+          who: [list(person), "Whose birth, death or marriage it is, or who moved or served, when the record names more people than that."],
+          with: [list("record"), "Other records of the same event. Those of the same year stand with it on the timeline, and the others are named beside it."],
+          apart: ["yes", "True when it looks like the same event as another record but is not."],
+        },
+        "What the record tells of, for the timeline.",
+      ],
       highlight: ["yes", "True for the best ones. They come first in Records."],
       marks: [
         list({
@@ -174,15 +268,48 @@ export const FORMAT = {
           when: [text, "“1851 to 1860”. The first year in it dates the chapter."],
           focus: [person, "Whom it is about. Gives the chapter its color."],
           record: ["record", "The record shown beside it."],
+          page: PAGE,
           caption: [text, "Under that record. {later} becomes “4 years later”, counted from the chapter's year to the record's."],
           evidence: ["yes", "True on the last chapter, to show how many links are proven."],
+          cover: [
+            {
+              wide: ["number", "How many of the twelve columns of the contents it takes, 3 to 12. Left out: 4."],
+              opening: [text, "The sentence of the chapter to show there. Left out: the first."],
+              cut: [CUT, "A piece of a document or a photograph."],
+              pair: [CUT, "A second piece beside it."],
+              words: [text, "Or a few words of a record or the chapter, set large."],
+              by: [text, "Whose words they are: “Loveday, 1853”."],
+              record: ["record", "The record they are from."],
+            },
+            "How the chapter looks in the contents. Left out: the line of its record that matters most, where records.json gives one.",
+          ],
+          details: [
+            list({
+              after: [text, "The sentence of the chapter it stands after, copied exactly, without the brackets around names.", true],
+              cut: [CUT, "A piece of a document."],
+              small: ["yes", "True for a cut that should not fill the column."],
+              words: [text, "Or words from a record, copied exactly and set large…"],
+              record: ["record", "…and the record they are from."],
+              note: [text, "A caption."],
+              text: [text, "Or a sentence of its own…"],
+              is: [SAY.is, "…and what stands behind it."],
+              see: SAY.see,
+              by: SAY.by,
+              why: [text, "Your support. Not shown."],
+            }),
+            "Things to see beside the words: something the documents hold and the chapter does not say.",
+          ],
+          names: [
+            { back: [list({ name: [text, "", true], at: ["number", "How far across the picture, from 0 to 1.", true] }), ""], front: [list({ name: [text, "", true], at: ["number", "", true] }), ""] },
+            "For a group photograph: who is in the back row, written over it, and in the front row, under it. The picture is then shown whole.",
+          ],
           paragraphs: [
             list(
               list({
                 say: [text, "One sentence. Name people as [id|the words to show].", true],
-                is: [one(SAYS), "", true],
-                see: [list(list(text)), "Records behind it: [[record id, “1880 census”], …]"],
-                by: [text, "A few words shown instead of a record: “A family letter”."],
+                is: [SAY.is, "", true],
+                see: SAY.see,
+                by: SAY.by,
                 why: [text, "Your support. Not shown."],
               }),
             ),
@@ -199,7 +326,25 @@ export const FORMAT = {
     list: true,
     fields: {
       year: ["number", "", true],
-      text: [text, "A short headline in the present tense. Someone named here in full, who was alive then, has the event.", true],
+      text: [text, "A short headline in the present tense.", true],
+      who: [list(person), "Everyone it happened to, the main person first. Left out: whoever is named in the headline in full and was alive then."],
+      kind: [one(HAPPENED), "Left out: birth, marriage or death when the headline says “is born”, “marries” or “dies”, and otherwise story."],
+      records: [list("record"), "The records that tell of it. Those of the same year become one event with it, and the others are named beside it."],
+      apart: ["yes", "True when a record of the same kind, year and people is about something else."],
+    },
+  },
+  "accounts.json": {
+    about: "A list of events that the sources tell in different ways. Both versions are shown side by side, in the profile, on the timeline and in the story.",
+    list: true,
+    fields: {
+      people: [list(person), "Whose event it is.", true],
+      topic: [one(HAPPENED), "", true],
+      event: [text, "The headline in events.json, copied exactly, when it has one."],
+      summary: [text, "What the sources agree on: “Reached Portland in June 1851”.", true],
+      differs: [text, "What they do not: “Sources differ on the day.”", true],
+      accounts: [list({ says: [text, "", true], by: [text, "Whose account it is: “The ship's list”.", true], record: ["record", ""] }), "Two or more.", true],
+      oneSide: [text, "A sentence in a “story”, “note” or “facts” that gives only one of them, copied exactly. It is left out there."],
+      why: [text, "Your support. Not shown."],
     },
   },
   "groups.json": {
@@ -216,6 +361,7 @@ export const FORMAT = {
       diedIn: [text, "…or died in one…"],
       bornFrom: ["number", "…in or after this year…"],
       bornBefore: ["number", "…or before this one."],
+      apart: ["yes", "True for a group that stands beside the veterans without being counted as one: those who registered and stayed at home."],
     },
   },
 }
@@ -228,7 +374,7 @@ FORMAT["viewpoint.json"] = {
     keep: [list(person), "Whoever comes down from all of these reads the first version."],
   },
 }
-export const OPTIONAL = ["viewpoint.json", "records.json", "story.json", "events.json", "groups.json"]
+export const OPTIONAL = ["viewpoint.json", "records.json", "places.json", "story.json", "events.json", "accounts.json", "groups.json"]
 
 const kindName = (k) =>
   typeof k === "string"
@@ -237,14 +383,16 @@ const kindName = (k) =>
       ? "a list, " + (typeof k.list === "string" || k.list.list ? kindName(k.list) : "each with")
       : k.one
         ? "one of"
-        : "with"
+        : k.keyed
+          ? "keyed by a person's id, each with"
+          : "with"
 function rows(fields, depth = 0) {
   let out = ""
   for (const [name, [kind, means, must]] of Object.entries(fields)) {
     const choices = kind.one && (Array.isArray(kind.one) ? kind.one : Object.keys(kind.one))
     out += "  ".repeat(depth) + "- `" + name + "`" + (must ? " **needed**" : "") + " (" + (choices ? (kind.one === KINDS ? "one of the kinds below" : choices.join(", ")) : kindName(kind)) + ")" + (means ? ". " + means.replace(/^“/, "Such as “") : "") + "\n"
     let inner = kind
-    while (inner.list) inner = inner.list
+    while (inner.list || inner.keyed) inner = inner.list || inner.of
     if (typeof inner === "object" && !inner.one) out += rows(inner, depth + 1)
   }
   return out
@@ -254,16 +402,16 @@ export function writeFormat() {
 
 Written from \`builder/format.mjs\` by \`npm run format\`. Change that file, not this one.
 
-A family is a folder of JSON files and pictures. \`demo/\` is a complete one: read it beside this page. \`people.json\` and \`records.json\` may also be folders of the same name without \`.json\`, holding any number of files that are put together. A file \`tree.ged\` (GEDCOM) may stand in for \`people.json\`, or beside it: then \`people.json\` adds to the people in the GEDCOM file, keyed by the GEDCOM id without its @ signs (\`I12\`).
+A family is a folder of JSON files and pictures. \`demo/\` is a complete one: read it beside this page. Only \`settings.json\` and people are needed: the rest can wait, and the tree looks right without it. \`people.json\` and \`records.json\` may also be folders of the same name without \`.json\`, holding any number of files that are put together. A file \`tree.ged\` (GEDCOM) may stand in for \`people.json\`, or beside it: then \`people.json\` adds to the people in the GEDCOM file, keyed by the GEDCOM id without its @ signs (\`I12\`).
 
-\`npm run check\` reads the folder and says in plain words what is missing or does not fit. Any field may be left out unless it is marked **needed**. An \`about\` field may stand anywhere, for your own notes.
+\`npm run check\` reads the folder and says in plain words what is missing or does not fit. It also says what is only worth a look. Any field may be left out unless it is marked **needed**. An \`about\` field may stand anywhere, for your own notes.
 `
   for (const [file, f] of Object.entries(FORMAT)) {
     out += `\n## ${file}${OPTIONAL.includes(file) ? " (optional)" : ""}\n\n${f.about}\n`
     if (f.fields) out += "\n" + rows(f.fields)
   }
-  const table = (title, o) => `\n### ${title}\n\n` + Object.entries(o).map(([k, v]) => `- \`${k}\`: ${v}`).join("\n") + "\n"
-  out += "\n## Words with a fixed meaning\n" + table("How sure a family link is (people, `sure`)", SURE) + table("How sure a birth or death place is (`born` and `died`, `sure`)", EVENT_SURE) + table("What stands behind a sentence (story, `is`)", SAYS) + table("What is known of a crossing (`state`)", CROSSING)
+  const table = (title, o) => `\n### ${title}\n\n` + Object.entries(o).map(([k, v]) => `- \`${k}\`${v && ": " + v}`).join("\n") + "\n"
+  out += "\n## Words with a fixed meaning\n" + table("How sure a family link is (people, `sure`)", SURE) + table("How sure a birth or death place is (`born` and `died`, `sure`)", EVENT_SURE) + table("What stands behind a sentence (story, `is`)", SAYS) + table("What is known of a crossing (`state`)", CROSSING) + table("How sure it is that a record is about someone (`matches`, `is`)", MATCH) + table("What happened (events, `kind`)", HAPPENED)
   out += "\n### Kinds of record\n\n" + KINDS.join(", ") + ".\n"
   out += `
 ## What the builder works out
@@ -275,7 +423,10 @@ You never write these; they are made again on each build.
 - Routes on the map: from a person's birth, marriage, the birth of their child in the tree, and death, in order of year.
 - Who was at each place, and when.
 - Groups, except your own in groups.json.
-- Small copies of the pictures.
+- What the timeline shows: your events, and one for each dated record. A birth, a death or a marriage told by several records is one event.
+- How each record and person belong together, from the record's own words: a first name beside a surname, or a first name alone where the clerk wrote a dash.
+- The pieces of documents on the cards and in the contents, from the marks and lines on them.
+- Small copies of the pictures, and how large each picture is.
 - For anyone living: everything but a first name and surname is left out.
 `
   return out

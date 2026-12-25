@@ -3,6 +3,12 @@
   src: url(fonts/instrument-serif.woff2) format("woff2");
   font-display: swap;
 }
+/* For long reading: transcripts. */
+@font-face {
+  font-family: TreeBook;
+  src: url(fonts/tree-book.woff) format("woff");
+  font-display: swap;
+}
 #family-tree {
   position: relative;
   isolation: isolate;
@@ -49,7 +55,7 @@
 #family-tree [hidden] {
   display: none !important;
 }
-#family-tree :where(.ft-demo button:not(.pc-person)) {
+#family-tree :where(.ft-demo button:not(.br-name)) {
   font: inherit;
   letter-spacing: inherit;
   line-height: inherit;
@@ -69,7 +75,7 @@
     background 0.18s;
   border-radius: calc(var(--radius) - 3px);
 }
-#family-tree :where(.ft-demo button:not(.pc-person)):hover {
+#family-tree :where(.ft-demo button:not(.br-name)):hover {
   background: var(--pale);
 }
 #family-tree .ft-demo button:disabled {
@@ -92,6 +98,8 @@
   flex-shrink: 0;
 }
 #family-tree .live {
+  top: 0;
+  left: 0;
   width: 1px;
   height: 1px;
   position: absolute;
@@ -142,14 +150,13 @@
 #family-tree .lookup,
 #family-tree .ft-demo .adjust,
 #family-tree .views,
-#family-tree .time,
-#family-tree .ft-demo .spread,
+#family-tree .ft-demo .lives,
 #family-tree .ft-demo .trace,
 #family-tree .actions {
   background: var(--panel);
   border-radius: var(--radius);
 }
-#family-tree .day :is(.lookup, .layouts, .adjust, .views, .time, .actions, .spread, .trace) {
+#family-tree .day :is(.lookup, .layouts, .adjust, .views, .actions, .lives, .trace) {
   box-shadow: 0 1px 8px #00000009;
 }
 #family-tree .layouts {
@@ -376,14 +383,14 @@
   width: 1.32em;
   height: 1.32em;
 }
-#family-tree .ft-demo .spread,
+#family-tree .ft-demo .lives,
 #family-tree .ft-demo .trace {
   height: var(--b);
   padding: 0 1em;
   font-size: 0.98em;
   font-weight: 480;
 }
-#family-tree .ft-demo .spread[aria-pressed="true"] {
+#family-tree .ft-demo .lives[aria-pressed="true"] {
   box-shadow: inset 0 0 0 1px var(--muted);
 }
 #family-tree .ft-demo .trace {
@@ -391,7 +398,6 @@
   color: var(--bg);
 }
 #family-tree .ft-demo .trace:hover,
-#family-tree .ft-demo .time .play:hover,
 #family-tree .profile .show:hover {
   background: color-mix(in srgb, var(--strong), var(--bg) 14%);
 }
@@ -415,8 +421,7 @@
   font-weight: 470;
   padding: 0 clamp(9px, 1.21cqw, 23px);
 }
-#family-tree .ft-demo .views button[aria-pressed="true"],
-#family-tree .ft-demo .time .play {
+#family-tree .ft-demo .views button[aria-pressed="true"] {
   background: var(--strong);
   color: var(--bg);
 }
@@ -426,11 +431,14 @@
   gap: 1.15cqw;
   min-width: 0;
   width: 51%;
+  border-radius: var(--radius);
+  transition: background-color 0.2s;
 }
 #family-tree .ft-demo .time .play {
   height: 100%;
   aspect-ratio: 1;
   flex: none;
+  color: var(--muted);
 }
 #family-tree .time .play svg {
   width: 1.32em;
@@ -451,8 +459,74 @@
   margin: 0;
   padding: 0;
 }
+/* At rest the player lies on the page itself, and the lives in it are a low silhouette. Under a hand,
+   and while the years play, it stands up. */
+#family-tree .track canvas {
+  opacity: 0.5;
+  transform: scaleY(0.5);
+  transform-origin: bottom;
+  transition:
+    opacity 0.2s,
+    transform 0.26s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#family-tree :is([data-player="use"] .time, .time.keyed) {
+  background: var(--panel);
+}
+#family-tree .ft-demo :is([data-player="use"] .time, .time.keyed) .play,
+#family-tree .ft-demo[data-player="use"] .time .play {
+  background: var(--strong);
+  color: var(--bg);
+}
+#family-tree :is([data-player="use"] .time, .time.keyed) .track canvas {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  #family-tree .time:hover {
+    background: var(--panel);
+  }
+  #family-tree .ft-demo .time:hover .play {
+    background: var(--strong);
+    color: var(--bg);
+  }
+  #family-tree .ft-demo .time .play:hover {
+    background: color-mix(in srgb, var(--strong), var(--bg) 14%);
+  }
+  #family-tree .time:hover .track canvas {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Where the year hides nothing, the date of what is on screen comes first, and only the way back is left. */
+#family-tree :is([data-player="back"], [data-player="none"]) .time,
+#family-tree .return,
+#family-tree .tile {
+  display: none;
+}
+#family-tree [data-player="back"] .return {
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  height: calc(var(--h) + 9px);
+  white-space: nowrap;
+}
+#family-tree .return time {
+  font-size: clamp(17px, 1.73cqw, 27px);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+#family-tree .ft-demo .return button {
+  min-height: 40px;
+  color: var(--muted);
+}
+#family-tree .ft-demo .return button:hover {
+  background: none;
+  color: var(--strong);
+}
 #family-tree .track input {
   opacity: 0;
+  contain: strict;
   cursor: ew-resize;
 }
 #family-tree .track:focus-within {
@@ -475,7 +549,20 @@
   font-weight: 550;
   letter-spacing: -0.041em;
   font-variant-numeric: tabular-nums;
-  height: 100%;
+}
+/* The year changes up to sixteen times a second while the years play. It has a place of its own size,
+   so that it lays out nothing but itself, and the lives beside it never move for it. */
+#family-tree .ft-demo .time {
+  --year: calc(4.4 * clamp(17px, 1.73cqw, 27px));
+  position: relative;
+  padding-right: calc(var(--year) + 5px + 1.15cqw);
+}
+#family-tree .ft-demo .time .year {
+  position: absolute;
+  inset: 0 5px 0 auto;
+  width: var(--year);
+  padding: 0;
+  contain: size layout style;
 }
 #family-tree aside {
   position: relative;
@@ -662,7 +749,7 @@
   #family-tree .ft-demo .actions button {
     width: 40px;
   }
-  #family-tree .ft-demo .spread,
+  #family-tree .ft-demo .lives,
   #family-tree .ft-demo .trace {
     padding-inline: 0.8em;
   }
@@ -736,7 +823,7 @@
     padding: 0;
     flex: 1;
   }
-  #family-tree .ft-demo .spread,
+  #family-tree .ft-demo .lives,
   #family-tree .ft-demo .trace {
     padding-inline: 0.74em;
   }
@@ -762,7 +849,7 @@
   #family-tree .ft-top {
     gap: 5px;
   }
-  #family-tree .ft-demo .spread svg {
+  #family-tree .ft-demo .lives svg {
     display: none;
   }
   #family-tree .moment span {
@@ -783,12 +870,12 @@
     margin-bottom: 0;
     box-shadow: 0 -20px 60px #0006;
   }
-  #family-tree .ft-demo:has(aside:not([hidden])) .ft-space {
+  #family-tree .ft-demo.sheet .ft-space {
     opacity: 0.4;
   }
 }
 @container (max-width:358px) {
-  #family-tree .ft-demo .spread,
+  #family-tree .ft-demo .lives,
   #family-tree .ft-demo .trace {
     padding-inline: 0.61em;
   }
@@ -821,16 +908,26 @@
   }
 }
 
-#family-tree .ft-demo.vx-dated .year {
-  display: flex;
+/* Over the year stands what it does: the year of the cursor, or the last year that is shown. */
+#family-tree .ft-demo :is(.year, .tile) {
   flex-direction: column;
   gap: 0.08em;
   justify-content: center;
   align-items: center;
 }
-#family-tree .ft-demo.vx-dated .year:before {
-  content: "Through";
+/* On Timeline the picture itself says the year, so at rest this one steps back. */
+#family-tree .ft-demo[data-screen="Timeline"][data-player="rest"] :is(.year, .tile) {
+  color: var(--muted);
+}
+#family-tree :is(.year, .tile):not([data-says=""]):before {
+  content: attr(data-says);
   font: 400 clamp(12px, 0.83cqw, 14px) / 1 var(--face);
   letter-spacing: 0;
+  color: var(--muted);
+}
+#family-tree .ft-demo .year[data-says=""] {
+  font-size: clamp(14px, 1.23cqw, 19px);
+  font-weight: 450;
+  letter-spacing: -0.012em;
   color: var(--muted);
 }

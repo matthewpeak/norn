@@ -46,9 +46,10 @@ def judge(t, side, what, title, word):
 
 # The stock sentences only: judgments written by hand say themselves what the records give.
 # No end may say that no record names a place when one of the person's records, or the words about their crossing, does.
-NAMED = {}
+# A record that only may be about somebody, or belongs to their world, names no place for them.
+NAMED, HELD = {}, json.loads(subprocess.check_output(["node", os.path.join(ROOT, "tools/journeys.mjs"), "records"]))
 for r in J["records"]:
-    for n in r["people"]: NAMED.setdefault(n, []).append(" ".join(str(r.get(k) or "") for k in ("place", "title", "says", "transcript")))
+    for n in HELD[r["id"]]: NAMED.setdefault(n, []).append(" ".join(str(r.get(k) or "") for k in ("place", "title", "says", "transcript")))
 short = lambda s: next((x for x in re.split(r",\s*", s) if not re.match(r"(of|near|probably|possibly|about)$", x, re.I)), s)
 silent = 0
 for t in trips:

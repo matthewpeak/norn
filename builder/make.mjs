@@ -1,6 +1,8 @@
 // Turns a checked family into what the app reads: data.json and the files in app/content.
+// What each of those files means is in the head of the module in app/src that reads it.
 import { join } from "node:path"
 import { livingIn, sizeOf, yearOf } from "./load.mjs"
+import { matchesOf } from "./match.mjs"
 
 const STATUS = { confirmed: "Confirmed", probable: "Probable", tree: "Shared tree only", conflict: "Conflict" }
 const GROUP = { confirmed: ["proven", "Proven by records"], probable: ["probable", "Probable"], tree: ["tree", "Shared tree only"], conflict: ["conflict", "Dates or names conflict"] }
@@ -17,8 +19,17 @@ export const countryOf = (place) => (place || "").split(", ").pop()
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== "" && v !== null && !(Array.isArray(v) && !v.length)))
 const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
 
+// [petroc|Petroc] as it is read: Petroc.
+export const plain = (s) => s.replace(/\[[^\]|]*\|([^\]]*)\]/g, "$1")
+const slim = (v) => +v.toFixed(4)
+const around = (outline) => {
+  const xs = outline.map((c) => c[0]),
+    ys = outline.map((c) => c[1])
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].map(slim)
+}
+
 export function makeData(family) {
-  const { settings, people, records, places, chapters, events, groups, viewpoint, at, numbers } = family,
+  const { settings, people, records, places, chapters, events, accounts, groups, viewpoint, at, numbers } = family,
     living = livingIn(family),
     home = homeOf(settings),
     numberOf = (id) => numbers.get(id)?.[0],
@@ -39,6 +50,13 @@ export function makeData(family) {
     return null
   }
   // ---------- records
+  const sizes = new Map(),
+    sizeOn = (id, page = 0) => {
+      const file = records[id]?.pictures?.[page]
+      if (!file) return null
+      if (!sizes.has(file)) sizes.set(file, sizeOf(join(family.folder, "pictures", file)) || [1, 1])
+      return sizes.get(file)
+    }
   const recordIds = Object.keys(records).filter((id) => records[id].people.some((k) => numbers.has(k)))
   const outRecords = recordIds.map((id) => {
     const r = records[id],
@@ -151,7 +169,7 @@ export function makeData(family) {
     outGroups = []
   function group(section, id, name, why, ids, extra) {
     ids = once(ids)
-    if (!ids.length) return
+    if (!ids.length && !extra?.kin?.length) return
     const born = ids.map((n) => yearOf(get(n).born?.date)).filter(Boolean),
       from = Math.min(...born),
       to = Math.max(...born)
@@ -160,25 +178,21 @@ export function makeData(family) {
   const has = (s, part) => !!s && s.toLowerCase().includes(part.toLowerCase()),
     birth = (n) => yearOf(get(n).born?.date),
     death = (n) => yearOf(get(n).died?.date)
-  for (const g of groups)
-    group(
-      g.section,
-      g.id,
-      g.name,
-      g.why,
-      g.people
-        ? g.people.map(numberOf).filter((n) => n && known(n))
-        : all.filter((n) => {
-            const p = get(n)
-            return (
-              (!g.place || [p.born?.place, p.died?.place, p.buried, wedding(n)?.place].some((s) => has(s, g.place))) &&
-              (!g.bornIn || has(p.born?.place, g.bornIn)) &&
-              (!g.diedIn || has(p.died?.place, g.diedIn)) &&
-              (!g.bornFrom || birth(n) >= g.bornFrom) &&
-              (!g.bornBefore || (birth(n) && birth(n) < g.bornBefore))
-            )
-          }),
-    )
+  const reach = (g) =>
+    g.people
+      ? g.people.map(numberOf).filter((n) => n && known(n))
+      : all.filter((n) => {
+          const p = get(n)
+          return (
+            (!g.place || [p.born?.place, p.died?.place, p.buried, wedding(n)?.place].some((s) => has(s, g.place))) &&
+            (!g.bornIn || has(p.born?.place, g.bornIn)) &&
+            (!g.diedIn || has(p.died?.place, g.diedIn)) &&
+            (!g.bornFrom || birth(n) >= g.bornFrom) &&
+            (!g.bornBefore || (birth(n) && birth(n) < g.bornBefore))
+          )
+        })
+  const asides = groups.filter((g) => g.apart)
+  for (const g of groups) if (!g.apart) group(g.section, g.id, g.name, g.why, reach(g))
   const FROM = "Where they came from",
     held = (n) => !get(n).wrong,
     abroad = new Map()
@@ -199,22 +213,28 @@ export function makeData(family) {
   for (const n of all) {
     if (numberOf(at.get(n)) !== n) continue
     for (const { war, ...s } of get(n).service || []) wars.set(war, [...(wars.get(war) || []), { n, war: "war-" + slug(war), ...s, as: s.as || "Served" }])
+    for (const { war, ...s } of get(n).relativesServed || []) wars.set(war, [...(wars.get(war) || []), { n, ...s, as: s.as || "Served" }])
   }
   if (wars.size) {
     const LIVED = "What they lived through",
       years = (list) => list.flatMap((s) => (s.when.match(/\d{4}/g) || []).map(Number)),
       span = (list) => { const y = years(list); return y.length ? (Math.min(...y) === Math.max(...y) ? "" + y[0] : Math.min(...y) + " to " + Math.max(...y)) : "" },
       sorted = [...wars].sort((a, b) => Math.min(...years(a[1])) - Math.min(...years(b[1]))),
-      whole = sorted.flatMap(([, list]) => list),
+      whole = sorted.flatMap(([, list]) => list.filter((s) => !s.name)),
       ids = (list) => list.map((s) => s.n)
-    group(LIVED, "veterans", "Veterans", "Each of them served, going by a record or by what someone told", ids(whole), { short: "All veterans", when: "By war, " + span(whole), served: whole })
-    for (const [war, list] of sorted) group(LIVED, "war-" + slug(war), war + " veterans", "", ids(list), { parent: "veterans", short: war, when: span(list), served: list })
+    const kinIn = (war, list) => list.filter((s) => s.name).map(({ n, ...s }) => ({ ...s, of: n, side: s.side || war, war: "war-" + slug(war) }))
+    group(LIVED, "veterans", "Veterans", "Each of them served, going by a record or by what someone told", ids(whole), { short: "All veterans", when: "By war, " + span(whole.length ? whole : sorted.flatMap(([, list]) => list)), served: whole, kin: whole.length ? undefined : sorted.flatMap(([war, list]) => kinIn(war, list)) })
+    for (const [war, list] of sorted) {
+      const own = list.filter((s) => !s.name)
+      group(LIVED, "war-" + slug(war), war + " veterans", "", ids(own), { parent: "veterans", short: war, when: span(list), served: own, kin: kinIn(war, list) })
+    }
+    for (const g of asides) group(LIVED, g.id, g.name, g.why, reach(g), { parent: "veterans", apart: true })
   }
   const work = new Map()
   for (const n of all) if (get(n).work) work.set(get(n).work.toLowerCase(), [...(work.get(get(n).work.toLowerCase()) || []), n])
   for (const [w, ids] of [...work].sort((a, b) => b[1].length - a[1].length)) {
     const name = w[0].toUpperCase() + w.slice(1)
-    if (once(ids).length > 2) group("How they made a living", "work-" + slug(w), /[^s]s$/.test(w) ? name : /(?:man)$/.test(w) ? name.slice(0, -3) + "men" : /[^aeiou]y$/.test(w) ? name.slice(0, -1) + "ies" : name + "s", "Known to have worked as a " + w, ids)
+    if (once(ids).length >= Math.max(3, once(all).length / 100)) group("How they made a living", "work-" + slug(w), /[^s]s$/.test(w) ? name : /(?:man)$/.test(w) ? name.slice(0, -3) + "men" : /[^aeiou]y$/.test(w) ? name.slice(0, -1) + "ies" : /[^f]fe$/.test(w) ? name.slice(0, -2) + "ves" : name + "s", "Known to have worked as a " + w, ids)
   }
   const solid = (n) => ["confirmed", "probable"].includes(get(n).sure)
   group("Long lives", "long", "Lived past 85", "Going by their dates of birth and death", all.filter((n) => solid(n) && birth(n) && death(n) - birth(n) > 85))
@@ -222,17 +242,117 @@ export function makeData(family) {
   const told = new Set(outRecords.filter((r) => r.kind === "Story").flatMap((r) => r.people))
   group("Worth meeting", "stories", "People with a story", "A letter, a newspaper or someone's memory tells it", all.filter((n) => told.has(n) || outPeople[n].story))
   for (const [k, [id, name]] of Object.entries(GROUP)) group("How sure we are", id, name, name, all.filter((n) => (get(n).sure || "tree") === k))
+  // ---------- how a record belongs to each of its people
+  const matches = { records: {} }
+  for (const id of recordIds) {
+    const entry = {}
+    for (const [k, m] of matchesOf(family, id)) if (m.from === "family" || m.from === "first") for (const n of numbers.get(k)) entry[n] = [m.is, m.why]
+    if (records[id].doubt) entry.doubt = records[id].doubt
+    if (Object.keys(entry).length) matches.records[id] = entry
+  }
+  // ---------- the line that matters most
+  const lines = { records: {} }
+  for (const id of recordIds) {
+    const r = records[id],
+      first = r.marks?.find((m) => m.outline?.length > 2),
+      l = r.line || (first && { page: first.page, box: around(first.outline), words: first.words?.[0], says: first.link?.says || first.shows, link: first.link })
+    if (!l || !sizeOn(id, l.page)) continue
+    lines.records[id] = clean({ size: sizeOn(id, l.page), page: l.page || undefined, box: l.box, words: l.words, says: l.says, of: l.link ? linkOf(l.link).parent : l.parent && (numbers.get(l.parent) || []).find((n) => r.people.includes(at.get(n >> 1))), why: l.why || "" })
+  }
   // ---------- the story
-  const plain = (s) => s.replace(/\[[^\]|]*\|([^\]]*)\]/g, "$1"),
-    numbered = (s) => s.replace(/\[([^\]|]*)\|([^\]]*)\]/g, (_, id, words) => (numbers.has(id) ? "[" + numberOf(id) + "|" + words + "]" : words))
+  const numbered = (s) => s.replace(/\[([^\]|]*)\|([^\]]*)\]/g, (_, id, words) => (numbers.has(id) ? "[" + numberOf(id) + "|" + words + "]" : words)),
+    used = new Set(recordIds),
+    cutOf = (c) => c && used.has(c.record) && sizeOn(c.record, c.page) && clean({ rec: c.record, page: c.page || undefined, size: sizeOn(c.record, c.page), box: c.box, tight: c.tight, reads: c.reads || "", why: c.why || "Chosen by the family." })
+  // Without a cover of its own, a chapter shows the line of its record, with the writing around it.
+  function usual(c) {
+    const l = c.record && lines.records[c.record]
+    if (!l) return undefined
+    const [x0, y0, x1, y1] = l.box,
+      [w, h] = l.size,
+      wide = Math.min(1, Math.max((x1 - x0) * 1.12, 0.5)),
+      tall = Math.min(1, Math.max((y1 - y0) * 1.5, (wide * w) / h / 1.9)),
+      left = Math.min(1 - wide, Math.max(0, (x0 + x1 - wide) / 2)),
+      top = Math.min(1 - tall, Math.max(0, (y0 + y1 - tall) / 2))
+    return { wide: 4, cut: { rec: c.record, page: l.page || 0, size: l.size, box: [left, top, left + wide, top + tall].map(slim), reads: l.words || "", why: "The line that the record's card shows." } }
+  }
   const story = { chapters: {} }
   const outChapters = chapters.map((c) => {
+    const v = c.cover
     story.chapters[c.title] = clean({
-      picture: c.record && c.caption ? { rec: c.record, own: c.record, caption: c.caption, why: "" } : undefined,
+      picture: c.record && (c.caption || c.page) ? { rec: c.record, own: c.record, caption: c.caption || "", why: "", ...(c.page ? { page: c.page } : {}) } : undefined,
       claims: Object.fromEntries(c.paragraphs.flat().map((s) => [plain(s.say), { ...clean({ is: s.is, by: s.by, see: s.see }), why: s.why || "" }])),
+      cover: v ? clean({ wide: v.wide || 4, opening: v.opening, cut: cutOf(v.cut), pair: cutOf(v.pair), words: v.words, by: v.by, rec: v.record, why: v.words ? "" : undefined }) : usual(c),
+      details: c.details
+        ?.filter((d) => ![d.record, d.cut?.record].some((id) => id && !used.has(id)))
+        .map((d) => ({ ...clean({ after: d.after, text: d.text, is: d.is, by: d.by, see: d.see, cut: cutOf(d.cut), note: d.note, words: d.words, rec: d.record, small: d.small || undefined }), why: d.why || "" })),
+      names: c.names && { why: "", back: (c.names.back || []).map((x) => [x.name, x.at]), front: (c.names.front || []).map((x) => [x.name, x.at]) },
     })
     return clean({ title: c.title, when: c.when || "", focus: numberOf(c.focus) || 0, text: c.paragraphs.map((p) => p.map((s) => numbered(s.say)).join(" ")), rec: c.record, bars: c.evidence ? 1 : undefined })
   })
+  // ---------- signatures
+  const hands = { title: settings.signatures?.title || "Signed by their own hands", says: settings.signatures?.says || "Each name was written by the person themselves. Choose one to see the paper it is on.", hands: [] }
+  for (const id of recordIds)
+    for (const s of records[id].signatures || []) {
+      const n = numberOf(s.person),
+        [, , w, h] = s.box
+      if (!n || !known(n)) continue
+      // Without strokes one broad sweep uncovers the name from left to right.
+      const strokes = s.strokes?.length ? s.strokes.map((p) => ({ p, w: s.pen || 10 })) : [{ p: "0," + Math.round(h / 2) + " " + w + "," + Math.round(h / 2), w: h * 1.1 }]
+      hands.hands.push({ n, rec: id, page: s.page || 0, size: sizeOn(id, s.page), box: s.box, trade: s.trade || "", place: s.place || "", why: s.why || "", strokes })
+    }
+  // ---------- what happened
+  const judged = { kinds: {}, who: {}, same: [], apart: [], tells: {} },
+    keyOf = (e) => e.year + " " + e.text,
+    numbersOf = (ids) => (ids || []).map(numberOf).filter((n) => n && known(n))
+  // The records of an event: those of its own year are one with it, and the others also tell of it.
+  function gather(key, year, also, why) {
+    const here = also.filter((id) => used.has(id) && records[id].year === year),
+      later = also.filter((id) => used.has(id) && records[id].year !== year)
+    if (here.length) {
+      const met = judged.same.find((g) => here.some((id) => g.of.includes(id)))
+      if (met) met.of = [...new Set([...met.of, key, ...here])]
+      else judged.same.push({ of: [key, ...here], why: why || "" })
+    }
+    if (later.length) judged.tells[key] = later
+  }
+  function judge(key, year, e, also) {
+    if (e.kind) (judged.kinds[e.kind] ||= []).push(key)
+    if (numbersOf(e.who).length) judged.who[key] = numbersOf(e.who)
+    if (e.apart) judged.apart.push({ of: [key], why: e.why || "" })
+    gather(key, year, also || [], e.why)
+  }
+  for (const e of events) judge(keyOf(e), e.year, e, e.records)
+  // A baptism or a burial stands for the birth or the death of the first person it names, when the years agree.
+  const plainly = ({ kind, year, people: [first] }) => {
+    const what = { Birth: ["birth", "born"], Baptism: ["birth", "born"], Burial: ["death", "died"] }[kind]
+    return what && yearOf(people[first]?.[what[1]]?.date) === year ? { kind: what[0], who: [first] } : null
+  }
+  for (const id of recordIds) {
+    const e = { ...plainly(records[id]), ...records[id].event }
+    if (records[id].year && Object.keys(e).length) judge(id, records[id].year, e, e.with)
+  }
+  const differing = {
+    events: accounts
+      .filter((x) => numbersOf(x.people).length)
+      .map((x) => ({
+        ...clean({ people: numbersOf(x.people), topic: x.topic, event: x.event && events.filter((e) => e.text === x.event).map(keyOf)[0], oneSide: x.oneSide, summary: x.summary, differs: x.differs }),
+        accounts: x.accounts.map((a) => clean({ says: a.says, by: a.by, record: used.has(a.record) ? a.record : undefined })),
+        why: x.why || "",
+      })),
+  }
+  // ---------- what ties a parent to a child
+  const proofs = { people: {} }
+  for (const [n, id] of at) if (n > 1 && people[id].tie && known(n) && known(n >> 1)) proofs.people[n] = { ...clean({ record: people[id].tie.record, says: people[id].tie.says }), why: people[id].tie.why || "" }
+  // ---------- where the records are about
+  const whereabouts = { towns: {}, counties: {}, records: {} }
+  for (const id of recordIds) {
+    const parts = (records[id].place || "").split(", ")
+    for (let i = 0; i < parts.length; i++) {
+      const name = parts.slice(i).join(", "),
+        s = spotOf(places, name)
+      if (s) whereabouts[s.area ? "counties" : "towns"][name] = [s.lat, s.lon]
+    }
+  }
   // ---------- how sure
   const uncertain = { people: {}, checked: {}, events: [] }
   for (const n of all) {
@@ -241,9 +361,9 @@ export function makeData(family) {
       const e = p[k]
       if (!e?.place || !e.sure || e.sure === "open") continue
       if (e.sure === "record") (uncertain.checked[n] ||= {})[name] = { of: e.place, by: e.why || "" }
-      else (uncertain.people[n] ||= {})[name] = clean({ of: e.place, state: e.sure, label: e.label, documented: e.known, inferred: e.guess, by: e.by, why: e.why })
+      else (uncertain.people[n] ||= {})[name] = clean({ of: e.place, state: e.sure, label: e.label, documented: e.known, inferred: e.guess, by: e.by, event: e.event, when: e.when, year: e.when, why: e.why })
     }
-    if (p.crossing) (uncertain.people[n] ||= {}).crossing = clean({ state: p.crossing.state, text: p.crossing.text, by: p.crossing.by, why: p.crossing.why })
+    if (p.crossing) (uncertain.people[n] ||= {}).crossing = clean({ state: p.crossing.state, text: p.crossing.text, by: p.crossing.by, record: used.has(p.crossing.record) ? p.crossing.record : undefined, when: p.crossing.when, why: p.crossing.why })
   }
   // ---------- evidence regions
   const evidence = { records: {} }
@@ -251,7 +371,7 @@ export function makeData(family) {
     const r = records[id]
     if (!r.marks?.length) continue
     evidence.records[id] = {
-      size: sizeOf(join(family.folder, "pictures", r.pictures[0])) || [1, 1],
+      size: sizeOn(id),
       passages: r.marks.map((m) => ({ ...clean({ ...m, link: m.link && linkOf(m.link) }), page: m.page || 0, words: m.words || [] })),
     }
   }
@@ -266,23 +386,32 @@ export function makeData(family) {
     documented: everyone.filter(solid).length,
     count: everyone.length,
     origins,
-    groups: outGroups,
+    groups: [...new Set(outGroups.map((g) => g.section))].flatMap((name) => outGroups.filter((g) => g.section === name)), // the groups under one heading stand together
     records: outRecords.map((r) => ({ image: "", top: false, year: null, ...r })),
     routes,
     events: events.map((e) => [e.year, e.text]).sort((a, b) => a[0] - b[0]),
     chapters: outChapters,
   }
-  const { root, rootIs, eras, livingYears, about, ...own } = settings
+  for (const id of recordIds) for (let i = 0; i < (records[id].pictures?.length || 0); i++) sizeOn(id, i)
+  story.sizes = Object.fromEntries([...sizes].filter(([, [w]]) => w > 1))
+  const { root, rootIs, eras, livingYears, about, sections = [], signatures, ...own } = settings
   const content = {
     settings: { ...own, name: own.name || people[root].surname || "Family" },
     story,
     uncertain,
     evidence,
+    accounts: differing,
+    events: judged,
+    hands,
+    lines,
+    matches,
+    places: whereabouts,
+    proofs,
     viewpoint: {
       first: rootIs ? { is: rootIs } : {},
       sentences: viewpoint.map((v) => clean({ says: plain(v.says), as: v.as.replace(/\{([^}]+)\}/g, (all, id) => (numbers.has(id) ? "{" + numberOf(id) + "}" : all)), keep: v.keep?.map(numberOf).filter(Boolean) })),
     },
-    scopes: { [FROM]: { note: "People marked wrong in the tree do not appear here." } },
+    scopes: { [FROM]: { note: "People marked wrong in the tree do not appear here." }, ...Object.fromEntries(sections.map((x) => [x.name, { note: x.note, why: "" }])) },
   }
   return { data, content, pictures: [...new Set(outRecords.flatMap((r) => r.images || []))] }
 }

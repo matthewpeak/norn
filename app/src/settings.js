@@ -5,10 +5,16 @@ import chosen from "../content/settings.json"
 // The four grandparent lines. A line may set a name (else the grandparent's surname) and a color.
 export const lineNames = [0, 1, 2, 3].map((i) => chosen.lines?.[i]?.name || "")
 
-// The country the later generations live in. box is [west, south, east, north] in degrees.
+// Whether a first visit is asked who is looking. Without the question it is the person the tree starts
+// from, and anyone else says so in the view settings.
+export const asksWho = chosen.ask !== false
+
+// The country the later generations live in, and the words for journeys inside it and elsewhere.
+// box is [west, south, east, north] in degrees.
 // view is where the map stands for journeys inside it: its middle, and how much of the globe it spans.
 export const home = {
   inside: "In America",
+  outside: "In Europe",
   before: "Before America",
   box: [-180, -60, -30, 85],
   view: { lon: -81, lat: 37, span: 0.42 },
@@ -17,6 +23,9 @@ export const home = {
 export const atHome = ([lon, lat]) => lon >= home.box[0] && lat >= home.box[1] && lon < home.box[2] && lat <= home.box[3]
 // Where the globe first stands: over the ocean between the old homes and the new.
 export const globeStart = { lon: -38, lat: 14, ...chosen.globe }
+
+// The group offered to somebody who has not met the groups yet. Without one, the app picks.
+export const offeredGroup = chosen.offer || ""
 
 // ---------- color
 // Each line has one color and a few tones of it. The four that come with the design were mixed by

@@ -1,25 +1,18 @@
 """Walks Timeline's event collection through the real interface. Run tools/build.sh first, then
-  python3 tools/test-timeline.py [everyone|groups|lines|cursor|phone ...]     (no name runs them all)
+  python3 tools/test-timeline.py [data|everyone|groups|lines|cursor|phone ...]     (no name runs them all)
 At every stop it checks that the event that opens is the one Next or Previous advertised, that the big year, the
 cursor drawn on the graph, the ruler, the year control at the bottom and their spoken values all agree, and that
-walking back is the exact mirror of walking forward. What it expects comes from data.json, not from the app."""
-import json, os, re, sys, time
+walking back (with motion off, so that everything stands where it belongs at once) is the exact mirror of walking forward. The events it expects come from the model, built outside the
+page, and that model is held against data.json: every dated record is told in one event of its year, and once."""
+import json, os, re, subprocess, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(__file__))
 from kit import page, ROOT
 
 J = json.load(open(os.path.join(ROOT, "data.json")))
-PEOPLE = {int(n) for n in J["people"]}
-RECORDS = []
-for i, r in enumerate(J["records"]):
-    ids = [n for n in r.get("people") or [] if n in PEOPLE]
-    if r.get("year") and ids:
-        RECORDS.append((r["year"], 0 if r.get("kind") == "Story" else 1, i, r.get("title") or r.get("kind") or "Record", ids))
-RECORDS.sort(key=lambda r: r[:3])
-# Some headlines are reworded where the claim is uncertain.
-SAID = {(e["year"], e["text"]): e["headline"] for e in json.load(open(os.path.join(ROOT, "content/uncertain.json")))["events"]}
-FAMILY = [(e[0], SAID.get((e[0], e[1]), e[1])) for e in sorted(J["events"], key=lambda e: e[0])]
-line = lambda n: (n >> (n.bit_length() - 3)) - 4 if n > 3 else None
+MODEL = json.loads(subprocess.run(["node", os.path.join(ROOT, "tools/timeline_events.mjs")], capture_output=True, text=True, check=True).stdout)
+EVENTS = [e for e in MODEL["events"] if MODEL["minYear"] <= e["year"] <= MODEL["maxYear"]]
 
+SEEN = os.path.join(tempfile.gettempdir(), "timeline-" + os.path.basename(ROOT) + ".json")
 fails = []
 def check(ok, *what):
     if not ok:
@@ -40,10 +33,6 @@ LOOK = """()=>{
     yearSays:a('.ft-demo .year','aria-label'),live:t('.live'),drawn:n?((sum/n+.5)/k-pad)/(o.clientWidth-2*pad)*(r.max-r.min)+ +r.min:null,
     perYear:(o.clientWidth-2*pad)/(r.max-r.min),graph:o.clientHeight,min:+r.min,max:+r.max}}"""
 
-def bare(title):
-    "a name without the middle initial that Timeline adds to tell namesakes apart"
-    return re.sub(r"\b(\w+) [A-Z]\. (?=[A-Z])", r"\1 ", title)
-
 def look(g):
     "reads every place that states the cursor and checks that they agree"
     v = g.evaluate(LOOK)
@@ -62,9 +51,9 @@ def look(g):
     else: check(v["ahead"].startswith(("Last event", "No events")), "preview at the end", v["ahead"])
     # The headline leaves out the year beside it. The button that opens the record keeps the full title.
     if v["open"]: check(not v["name"].startswith(str(y)), "the year is said twice", v["name"])
-    v["event"] = (y, bare(v["full"]))
+    v["event"] = (y, v["full"])
     v["at"] = (y, v["name"]) if v["open"] else (y, None)
-    m = re.search(r"event\s(\d+)\sof\s(\d+)$", v["sub"])
+    m = re.match(r"(\d+) of (\d+)$", v["sub"])
     v["place"] = (int(m[1]), int(m[2])) if m else (1, 1)
     return v
 
@@ -86,7 +75,7 @@ def step(g, move, n, before):
     check(now["live"] == now["rulerSays"], "announced", now["live"], "for", now["rulerSays"])
     return now
 
-def walk(g, name, expected_records, move=button, back=None, whole=False):
+def walk(g, name, expected, move=button, back=None):
     "from the first year to the last event and back again"
     t = time.time(); back = back or move
     ruler_to(g, "Home")
@@ -103,22 +92,13 @@ def walk(g, name, expected_records, move=button, back=None, whole=False):
         now = step(g, back, -1, now); mirror.append(now["at"])
     back(g, -1); check(look(g)["at"] == seen[0], name, "moved before the first event")
     check(mirror == seen[::-1], name, "backward is not the mirror of forward")
-    # Against the data: every record in scope, in order, and family events between them.
-    low, high = now["min"], now["max"]
-    want = [(r[0], bare(r[3])) for r in expected_records if low <= r[0] <= high]
-    family = [(y, bare(t)) for y, t in FAMILY if low <= y <= high]
-    left = list(want); events = []
-    for at in titles:
-        if at in family and at not in events and (not left or at != left[0] or at[0] < left[0][0]): events.append(at)
-        elif left and at == left[0]: left.pop(0)
-        else: check(False, name, "is out of order or out of scope:", at, "expected", left[:1])
-    check(not left, name, "never reached", left[:3])
-    check(events == [e for e in family if e in events], name, "family events out of order")
-    if whole: check(events == family, name, "missed family events", [e for e in family if e not in events][:3])
+    # Against the model: every event in scope, in order, and no other.
+    want = [(e["year"], e["said"]) for e in expected]
+    check(titles == want, name, "differs from the model:", next(((a, b) for a, b in zip(titles + [None], want + [None]) if a != b), None), len(titles), "for", len(want))
     # Events that share a year are counted 1 to n.
     years = [y for y, _ in seen]
     for i, (y, _) in enumerate(seen): check(marks[i] == (i - years.index(y) + 1, years.count(y)), name, "place in year", seen[i], marks[i])
-    print(f"  {name}: {len(seen)} events forward and back, {len(events)} family events, {len(want)} records, up to {max(map(years.count, years))} in a year, graph heights {sorted(heights)}, {time.time()-t:.0f}s")
+    print(f"  {name}: {len(seen)} events forward and back, up to {max(map(years.count, years))} in a year, graph heights {sorted(heights)}, {time.time()-t:.0f}s")
     return seen
 
 def drag(g, target, frm, to, stops=6):
@@ -134,6 +114,10 @@ def drag(g, target, frm, to, stops=6):
     if graph: check(abs(min(v["max"], max(v["min"], aim)) - v["year"]) <= .51, "dragged to", round(aim), "but the cursor is at", v["year"])
     else: check(abs(to - (v["year"] - v["min"]) / (v["max"] - v["min"])) < .02, "dragged the year control to", to, "but it is at", v["year"])
     return out
+
+def player(g):
+    "on a phone the player is folded into a tile, one tap away"
+    if g.locator(".tile").is_visible() and g.locator(".tile").get_attribute("aria-expanded") == "false": g.locator(".tile").click(); g.wait_for_timeout(300)
 
 def landed(v, seen):
     "a year reached by hand opens one of its events, if it has any, and advertises the true neighbors"
@@ -156,25 +140,35 @@ def there_and_back(g, v, move):
     elif v["back_to"]: check(p["at"] == v["back_to"], "came back to", p["at"], "not", v["back_to"])
 
 def everyone(size="desk", **k):
-    with page(size, hash="#timeline", **k) as g:
+    with page(size, hash="#timeline", reduced=True, **k) as g:
         g.wait_for_timeout(1200); look(g)
-        seen = walk(g, "Everyone, by button", RECORDS, whole=True)
-        json.dump(seen, open("/tmp/timeline-everyone.json", "w"))
+        seen = walk(g, "Everyone, by button", EVENTS)
+        json.dump(seen, open(SEEN, "w"))
 
 def set_group(g, name):
     g.locator(".groupname" if g.locator(".groupbar").is_visible() else ".scope").click(); g.wait_for_timeout(200)
     # A war stands one level down, under Veterans.
     x = next((x for x in J["groups"] if x["name"] == name), {}); up = x.get("parent")
     if up: g.locator("aside").get_by_role("button").filter(has_text=next(y["name"] for y in J["groups"] if y["id"] == up)).first.click(); g.wait_for_timeout(300)
-    g.locator("aside").get_by_role("button").filter(has_text=x.get("short") or name if up else name).first.click(); g.wait_for_timeout(300)
+    g.locator("aside").get_by_role("button").filter(has_text=x.get("short") or name if up else name).first.click(); g.wait_for_timeout(1000)  # the frame moves to the group's years
 
-def in_group(grp): return [r for r in RECORDS if set(r[4]) & set(grp["people"])]
+def in_group(grp): return [e for e in EVENTS if set(e["about"]) & set(grp["people"])]
+def data():
+    "every dated record is told in exactly one event, of its own year"
+    told = {}
+    for e in MODEL["events"]:
+        for r in e["records"]: told.setdefault(r, []).append(e)
+    for r in J["records"]:
+        if not r.get("year") or not any(str(n) in J["people"] for n in r.get("people") or []): continue
+        its = told.get(r["id"], [])
+        check(len(its) == 1 and its[0]["year"] == r["year"], "told", len(its), "times:", r["id"])
+    print(f"  {len(told)} dated records in {len(MODEL['events'])} events, {sum(len(e['records']) > 1 for e in MODEL['events'])} of them told by several")
 def groups():
     # One busy, one middling and two small groups, chosen from the data.
     ranked = sorted((x for x in J["groups"] if len(in_group(x)) > 4), key=lambda x: len(in_group(x)))
     half = [x for x in ranked if len(in_group(x)) < 110]
     pick = [half[-1], half[len(half) // 2], half[len(half) // 4], half[0]]
-    with page("desk", hash="#timeline") as g:
+    with page("desk", hash="#timeline", reduced=True) as g:
         g.wait_for_timeout(1200)
         for i, x in enumerate(pick):
             set_group(g, x["name"])
@@ -182,9 +176,9 @@ def groups():
             walk(g, x["name"], in_group(x), *((button,), (arrow,), (page_key,), (arrow, button))[i])
 
 def lines():
-    counts = [[r for r in RECORDS if any(line(n) == b for n in r[4])] for b in range(4)]
+    counts = [[e for e in EVENTS if b in e["branches"]] for b in range(4)]
     small = sorted(range(4), key=lambda b: len(counts[b]))
-    with page("desk", hash="#timeline") as g:
+    with page("desk", hash="#timeline", reduced=True) as g:
         g.wait_for_timeout(1200); key = g.locator(".vx-keys button")
         b = small[0]; key.nth(b).click()
         check(key.nth(b).get_attribute("aria-pressed") == "true", "line is not pressed")
@@ -204,20 +198,21 @@ def lines():
         if both: walk(g, grp["name"] + " in one line", both, button)
 
 def cursor(size="desk", **k):
-    path = "/tmp/timeline-everyone.json"
+    path = SEEN
     if not os.path.exists(path): everyone()
     seen = [tuple(e) for e in json.load(open(path))]
-    with page(size, hash="#timeline", **k) as g:
+    with page(size, hash="#timeline", reduced=True, **k) as g:
         g.wait_for_timeout(1200)
         opened = look(g); there_and_back(g, opened, button)
         for target, label in ((".vx-active", "the cursor"), (".track input", "the bottom year control")):
             for frm, to in ((.3, .62), (.8, .45), (.5, .999), (.4, .001)):
+                if "track" in target: player(g)
                 stops = drag(g, target, frm, to)
                 for v in stops: landed(v, seen)
                 there_and_back(g, stops[-1], button if to > .4 else arrow)
             print(f"  dragged {label}, ending at {stops[-1]['year']}")
         # The bottom control by keyboard, year by year, through empty and busy years.
-        low = g.locator(".track input"); low.focus()
+        player(g); low = g.locator(".track input"); low.focus()
         for key, n in (("ArrowRight", 12), ("ArrowLeft", 5), ("End", 1), ("Home", 1)):
             for _ in range(n): g.keyboard.press(key); landed(look(g), seen)
         low.evaluate("e=>e.blur()")
@@ -231,24 +226,25 @@ def cursor(size="desk", **k):
         now = step(g, arrow, 1, look(g))
         for other in ("Tree", "Records", "Story"):
             g.locator(".views button").filter(has_text=other).click(); g.wait_for_timeout(700)
-            check(int(g.locator(".ft-demo .year").inner_text().split()[-1]) == y, other, "lost the year")
+            left = g.locator(".tile b") if g.locator(".tile").is_visible() else g.locator(".return button" if other == "Story" else ".ft-demo .year")
+            check(int(left.inner_text().split()[-1]) == y, other, "lost the year")
             g.locator(".views button").filter(has_text="Timeline").click(); g.wait_for_timeout(300)
             check(look(g)["at"] == now["at"], "after", other, "came back to", look(g)["at"], "not", now["at"])
         g.locator(".vx-thead .vx-name").click(); g.wait_for_timeout(500); g.keyboard.press("Escape"); g.wait_for_timeout(400)
         check(look(g)["at"] == now["at"], "after the open event came back to", look(g)["at"])
         # Showing every year lifts the cutoff and leaves the cursor and its event where they are, and so does putting it back.
         for _ in range(2):
-            g.locator(".ft-demo .year").click(); g.wait_for_timeout(200); check(look(g)["at"] == now["at"], "after the year button", look(g)["at"])
+            player(g); g.locator(".ft-demo .year").click(); g.wait_for_timeout(200); check(look(g)["at"] == now["at"], "after the year button", look(g)["at"])
         # An empty year keeps its place too.
-        g.locator(".vx-ruler").fill(str(a + 1)); g.locator(".ft-demo .year").click(); g.wait_for_timeout(200); landed(look(g), seen); check(look(g)["year"] == a + 1, "every year moved the cursor to", look(g)["year"])
+        g.locator(".vx-ruler").fill(str(a + 1)); player(g); g.locator(".ft-demo .year").click(); g.wait_for_timeout(200); landed(look(g), seen); check(look(g)["year"] == a + 1, "every year moved the cursor to", look(g)["year"])
         # Pausing playback stays on the event it stopped at.
-        g.locator(".play").click(); g.wait_for_timeout(1500); g.locator(".play").click(); landed(look(g), seen); there_and_back(g, look(g), button)
+        player(g); g.locator(".play").click(); g.wait_for_timeout(1500); g.locator(".play").click(); landed(look(g), seen); there_and_back(g, look(g), button)
         print("  views, the reader, the year button and playback keep the cursor in step")
 
 def phone(): cursor("phone", theme="light")
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or ["everyone", "groups", "lines", "cursor", "phone"]:
+    for name in sys.argv[1:] or ["data", "everyone", "groups", "lines", "cursor", "phone"]:
         print(name); globals()[name]()
     print("FAILED " + str(len(fails)) if fails else "All passed")
     sys.exit(bool(fails))

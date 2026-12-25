@@ -1,0 +1,116 @@
+/* The names over the whole family seen from far away: src/braid/far.js. Set as in the braid. */
+.far {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  background: #06070a;
+  color: #f6f8fc;
+  --quiet: #a4acba;
+  --ground: #06070a;
+}
+.far.far-day {
+  background: #f9f8f5;
+  color: #14161b;
+  --quiet: #565a66;
+  --ground: #f9f8f5;
+}
+.far-silk,
+.far-people {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.far-person { transition: opacity 0.2s ease-out; }
+.far-person:is(.new, .gone) { opacity: 0; }
+.far-point {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, currentColor 0 1.7px, transparent 2.5px);
+}
+.far-person.chosen .far-point { background: radial-gradient(circle, currentColor 0 2.5px, transparent 3.3px); }
+#family-tree .far-people .far-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 500 14px / 1.2 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+  /* The ground of the page around the letters, where a thread runs behind them. */
+  text-shadow: 0 0 3px var(--ground), 0 0 6px var(--ground), 0 0 10px var(--ground);
+}
+#family-tree .far-people .far-right { text-align: left; }
+#family-tree .far-people .far-left { text-align: right; }
+.far-name span { display: block; }
+.far-name small {
+  display: block;
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: 0;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+#family-tree .far-people .far-name:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 3px; }
+
+/* On the way from one picture to the other the names of the braid lie over both. */
+.flying > .br {
+  z-index: 4;
+  background: none;
+  pointer-events: none;
+}
+.flying > .far { pointer-events: none; }
+#family-tree .flying .br-people .br-name,
+#family-tree .flying .br-path .br-name,
+.flying .br-point { transition: none; pointer-events: none; }
+.br > :is(.br-heads, .br-strip) { transition: opacity 0.22s ease-out; }
+.flying > .br > :is(.br-heads, .br-strip) { opacity: 0; }
+
+/* How many generations: a few, or all of them. */
+#family-tree .reach { display: flex; align-items: center; margin-inline: auto; }
+#family-tree .reach span { color: var(--muted); font-size: clamp(14px, 1cqw, 16px); margin-right: 0.3em; }
+#family-tree .ft-demo .reach button {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 0.8em;
+  justify-content: center;
+  font-size: clamp(14px, 1cqw, 16px);
+  font-weight: 520;
+}
+#family-tree .ft-demo .reach button[aria-pressed="false"]:not(:hover) { color: var(--muted); }
+#family-tree .ft-demo .reach button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+#family-tree :is([data-form="phone"], [data-form="short"]) .reach span { display: none; }
+#family-tree .ft-demo:is([data-form="phone"], [data-form="short"]) .reach button { min-width: 40px; padding: 0 0.4em; }
+@media (prefers-reduced-motion: reduce) {
+  .far-person { transition: none; }
+}
+/* Beside an open profile there is room for the two numbers and not for the word before them. */
+#family-tree .sheet:not([data-form="phone"], [data-form="short"]) .reach span {
+  display: none;
+}

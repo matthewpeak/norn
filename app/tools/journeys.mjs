@@ -1,6 +1,11 @@
 // Every traveler of every journey as the Map tells it, as JSON, for tools/journeys_check.py.
+//   node tools/journeys.mjs records     for each record, the people it is known to name
 import { loadFamily } from "./model.mjs"
 const { model } = loadFamily()
+if (process.argv[2] === "records") {
+  console.log(JSON.stringify(Object.fromEntries(model.records.map((r) => [r.id, r.people.filter((n) => model.holds(r.links.get(n)))]))))
+  process.exit()
+}
 const out = []
 for (const j of model.journeys)
   for (const n of j.people) {

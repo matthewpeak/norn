@@ -1,34 +1,447 @@
 [
  {
+  "year": 1598,
+  "text": "Jago Quillfeather is born, nobody told him where",
+  "kind": "birth",
+  "who": ["jago-quillfeather"],
+  "records": ["register-1621-porthquill"]
+ },
+ {
+  "year": 1621,
+  "text": "Jago Quillfeather begins the register of Porthquill",
+  "kind": "record",
+  "who": ["jago-quillfeather"],
+  "records": ["register-1621-porthquill"]
+ },
+ {
+  "year": 1637,
+  "text": "Obadiah Thimblewick is said to cross from Suffolk at nine, holding a goose",
+  "kind": "move",
+  "who": ["obadiah-thimblewick"]
+ },
+ {
+  "year": 1661,
+  "text": "Colan Quillfeather buries his father and counts everyone he wrote down",
+  "kind": "death",
+  "who": ["jago-quillfeather", "colan-quillfeather"],
+  "records": ["register-1621-porthquill"]
+ },
+ {
+  "year": 1666,
+  "text": "Torbjørn Fjellhatt pays the king his tax in cheese",
+  "kind": "record",
+  "who": ["torbjorn-fjellhatt"]
+ },
+ {
+  "year": 1684,
+  "text": "Gaspar Vagalume is born under the hill at Vila do Nevoeiro",
+  "kind": "birth",
+  "who": ["gaspar-vagalume"]
+ },
+ {
+  "year": 1695,
+  "text": "Elen Tiriltunge comes down from the summer farm with a tame crow",
+  "kind": "story",
+  "who": ["elen-tiriltunge"]
+ },
+ {
+  "year": 1705,
+  "text": "Jenkin Carnwobbly is fined fourpence for laughing in church",
+  "kind": "record",
+  "who": ["jenkin-carnwobbly"]
+ },
+ {
+  "year": 1709,
+  "text": "Gaspar Vagalume is hired to keep a fire on the point for the boats",
+  "kind": "record",
+  "who": ["gaspar-vagalume"]
+ },
+ {
+  "year": 1711,
+  "text": "Zimri Mittenwright owes the town a day’s work on the road",
+  "kind": "record",
+  "who": ["zimri-mittenwright"]
+ },
+ {
+  "year": 1717,
+  "text": "Nathan Gristlewood walks in at the end of his own memorial supper",
+  "kind": "story",
+  "who": ["nathan-gristlewood"]
+ },
+ {
+  "year": 1730,
+  "text": "Cathal O’Lantern is born at Ballydrizzle, about this year",
+  "kind": "birth",
+  "who": ["cathal-olantern"]
+ },
+ {
+  "year": 1741,
+  "text": "Vitória Luarinho makes lace so fine that the customs man cannot find it",
+  "kind": "story",
+  "who": ["vitoria-luarinho"]
+ },
+ {
+  "year": 1755,
+  "text": "The sea goes out at the wrong hour, and Ambrose Nanswhimbrel, 15, is the only one to say so",
+  "kind": "story",
+  "who": ["ambrose-nanswhimbrel"]
+ },
+ {
+  "year": 1759,
+  "text": "Gaspar Vagalume dies, and that night the boats light a fire for him",
+  "kind": "death",
+  "who": ["gaspar-vagalume"]
+ },
+ {
+  "year": 1766,
+  "text": "Cathal O’Lantern is fined for showing a lantern on the strand",
+  "kind": "record",
+  "who": ["cathal-olantern"]
+ },
+ {
+  "year": 1775,
+  "text": "Nathan Thimblewick leaves the mill wheel turning and goes to the war",
+  "kind": "service",
+  "who": ["nathan-thimblewick"]
+ },
+ {
+  "year": 1779,
+  "text": "Moses Porridgeman walks home from the Penobscot, where the fleet was",
+  "kind": "service",
+  "who": ["moses-porridgeman"]
+ },
+ {
+  "year": 1781,
+  "text": "Ephraim Starbuckle carves a spoon at Yorktown while he waits",
+  "kind": "service",
+  "who": ["ephraim-starbuckle"]
+ },
+ {
+  "year": 1786,
+  "text": "Royal Rattlebridge will not name his ferry, and the map says so",
+  "kind": "property",
+  "who": ["royal-rattlebridge"]
+ },
+ {
+  "year": 1790,
+  "text": "Gonçalo Lamparina predicts that the mountain will open this year",
+  "kind": "story",
+  "who": ["goncalo-lamparina"]
+ },
+ {
+  "year": 1798,
+  "text": "Ruhamah Featherstitch’s bees move into the pulpit and stay for the sermon",
+  "kind": "story",
+  "who": ["ruhamah-featherstitch"]
+ },
+ {
+  "year": 1799,
+  "text": "The brother for whom Etain McHaystack kept a light in the window comes home",
+  "kind": "story",
+  "who": ["etain-mchaystack"]
+ },
+ {
+  "year": 1801,
+  "text": "The census taker puts Ole Trollstien down as deaf. He is thinking",
+  "kind": "record",
+  "who": ["ole-trollstien"]
+ },
+ {
+  "year": 1808,
+  "text": "The mountain opens on São Jorge, and Gonçalo Lamparina is right at last",
+  "kind": "story",
+  "who": ["goncalo-lamparina"]
+ },
+ {
   "year": 1809,
   "text": "Petroc Quillfeather is born above the mine at Porthquill"
  },
  {
+  "year": 1811,
+  "text": "Josiah Fiddlebrook lights the lamp at Lantern Harbor for the first time",
+  "kind": "record",
+  "who": ["josiah-fiddlebrook"]
+ },
+ {
+  "year": 1814,
+  "text": "The British land at Lantern Harbor, and Mehitable Porridgeman asks them to wipe their feet",
+  "kind": "story",
+  "who": ["josiah-fiddlebrook", "mehitable-porridgeman"]
+ },
+ {
+  "year": 1814,
+  "text": "Jens Torskhode plays all night for the new constitution",
+  "kind": "story",
+  "who": ["jens-torskhode"]
+ },
+ {
+  "year": 1816,
+  "text": "Zebulon Thimblewick cuts his hay in mittens in the year without a summer",
+  "kind": "story",
+  "who": ["zebulon-thimblewick"]
+ },
+ {
+  "year": 1822,
+  "text": "A child comes ashore at Lantern Harbor in a kettle",
+  "kind": "birth",
+  "who": ["tryphena-kettleblack", "josiah-fiddlebrook", "mehitable-porridgeman"],
+  "records": ["journal-1822-kettle"]
+ },
+ {
+  "year": 1824,
+  "text": "Remember Whippoorwill sells a clock that runs slow, and another to keep it company",
+  "kind": "property",
+  "who": ["remember-whippoorwill"]
+ },
+ {
+  "year": 1834,
+  "text": "Petroc Quillfeather marries Loveday Saltmarrow at Porthquill",
+  "kind": "marriage",
+  "who": ["petroc-quillfeather", "loveday-saltmarrow"]
+ },
+ {
+  "year": 1841,
+  "text": "Peig O’Heatherbell brings home a heron for her nine children to raise",
+  "kind": "story",
+  "who": ["peig-oheatherbell"]
+ },
+ {
+  "year": 1843,
+  "text": "Tryphena Kettleblack marries a miner at Lantern Harbor",
+  "kind": "marriage",
+  "who": ["hannibal-marrowby", "tryphena-kettleblack"]
+ },
+ {
+  "year": 1847,
+  "text": "Eoghan O’Lantern dies at Ballydrizzle in the winter of the hunger",
+  "kind": "death",
+  "who": ["eoghan-olantern"]
+ },
+ {
+  "year": 1848,
+  "text": "Finbar O’Lantern crosses to America, holding a lantern for the ship’s cook",
+  "kind": "move",
+  "who": ["finbar-olantern"],
+  "records": ["story-lantern"]
+ },
+ {
   "year": 1851,
-  "text": "Petroc and Loveday Quillfeather reach Maine on the Kestrel"
+  "text": "Petroc and Loveday Quillfeather reach Maine on the Kestrel",
+  "kind": "move",
+  "who": ["petroc-quillfeather", "loveday-saltmarrow", "silas-quillfeather"],
+  "records": ["passengers-1851-kestrel", "letter-1853-loveday"]
+ },
+ {
+  "year": 1853,
+  "text": "Finbar O’Lantern marries Orla Skylarkin at Kettle Wharf",
+  "kind": "marriage",
+  "who": ["finbar-olantern", "orla-skylarkin"]
+ },
+ {
+  "year": 1858,
+  "text": "Cormac O’Lantern is baptized, and the neighbor from across the wall sings",
+  "kind": "birth",
+  "who": ["cormac-olantern", "finbar-olantern", "orla-skylarkin", "dermot-odrizzle"],
+  "records": ["baptism-1858-cormac"]
+ },
+ {
+  "year": 1862,
+  "text": "Jonah Thimblewick enlists at Pinecone Falls",
+  "kind": "service",
+  "who": ["jonah-thimblewick"]
+ },
+ {
+  "year": 1864,
+  "text": "Dermot O’Drizzle sings on the deck of a Union ship at Mobile Bay",
+  "kind": "service",
+  "who": ["dermot-odrizzle"]
+ },
+ {
+  "year": 1867,
+  "text": "A court at Kettle Wharf finds for the pear tree",
+  "kind": "property",
+  "who": ["finbar-olantern", "dermot-odrizzle"],
+  "records": ["court-1867-pear", "map-1866-pear"]
  },
  {
   "year": 1869,
-  "text": "Torvald Fjellhatt leaves Norway with a blue trunk"
+  "text": "Torvald Fjellhatt leaves Norway with a blue trunk",
+  "kind": "move",
+  "who": ["torvald-fjellhatt", "astrid-lundefugl", "oskar-fjellhatt"],
+  "records": ["church-1869-havskum"]
+ },
+ {
+  "year": 1871,
+  "text": "Eithne Puddock is the first child born at Gullwing Bay",
+  "kind": "birth",
+  "who": ["eithne-puddock"]
+ },
+ {
+  "year": 1874,
+  "text": "Petroc Quillfeather dies, and the bell goes to Silas on condition that he rings it",
+  "kind": "death",
+  "who": ["petroc-quillfeather"],
+  "records": ["will-1874-petroc"]
+ },
+ {
+  "year": 1879,
+  "text": "Cyrus Candlemoss shows a lamp that puts itself out, and it does not",
+  "kind": "story",
+  "who": ["cyrus-candlemoss", "demelza-moonraker"],
+  "records": ["news-1879-lamp", "patent-1879-lamp"]
+ },
+ {
+  "year": 1880,
+  "text": "Colm McThistledown crosses with a goat, about this year",
+  "kind": "move",
+  "who": ["colm-mcthistledown"],
+  "records": ["story-goat"]
+ },
+ {
+  "year": 1884,
+  "text": "Fulgêncio Brisamar, who rowed to his last whale at sixty, dies at 93",
+  "kind": "death",
+  "who": ["fulgencio-brisamar"]
  },
  {
   "year": 1888,
-  "text": "Phineas Quillfeather rings the fog bell for 51 hours"
+  "text": "Phineas Quillfeather rings the fog bell for 51 hours",
+  "who": ["phineas-quillfeather", "silas-quillfeather"],
+  "records": ["news-1888-fog"]
+ },
+ {
+  "year": 1889,
+  "text": "Cormac O’Lantern marries Bridget O’Drizzle under the pear tree",
+  "kind": "marriage",
+  "who": ["cormac-olantern", "bridget-odrizzle", "dermot-odrizzle", "maeve-mistwhistle"],
+  "records": ["marriage-1889-cormac", "recipe-1889-pears"]
+ },
+ {
+  "year": 1890,
+  "text": "Cormac and Bridget O’Lantern take the train to Oregon with the last of the pears",
+  "kind": "move",
+  "who": ["cormac-olantern", "bridget-odrizzle"]
+ },
+ {
+  "year": 1893,
+  "text": "Halvard Snowgoose, or a man very like him, is written on a list for America",
+  "kind": "move",
+  "who": ["halvard-snowgoose"]
+ },
+ {
+  "year": 1893,
+  "text": "Joaquim Vagalume marries Beatriz Maresia at Vila do Nevoeiro",
+  "kind": "marriage",
+  "who": ["joaquim-vagalume", "beatriz-maresia"]
+ },
+ {
+  "year": 1898,
+  "text": "Amaro Vagalume is born at Vila do Nevoeiro on the feast of the Three Kings",
+  "kind": "birth",
+  "who": ["amaro-vagalume"]
+ },
+ {
+  "year": 1902,
+  "text": "Tobias Quillfeather is born at the light, during his father’s watch",
+  "kind": "birth",
+  "who": ["tobias-quillfeather"]
+ },
+ {
+  "year": 1906,
+  "text": "The earthquake stops every clock in Squid Cove, and Morwenna Nettlewhistle sets them all by guess",
+  "kind": "story",
+  "who": ["morwenna-nettlewhistle"]
  },
  {
   "year": 1907,
-  "text": "Ragnhild Fjellhatt wins a prize with a cheese of her own weight"
+  "text": "Ragnhild Fjellhatt wins a prize with a cheese of her own weight",
+  "who": ["ragnhild-regnbue"],
+  "records": ["news-1907-cheese"]
+ },
+ {
+  "year": 1910,
+  "text": "Nuala McThistledown, 8, sits up for the comet and reports that it is late",
+  "kind": "story",
+  "who": ["nuala-mcthistledown"]
  },
  {
   "year": 1912,
-  "text": "Joaquim Vagalume lands in San Francisco and buys a hat"
+  "text": "Joaquim Vagalume lands in San Francisco and buys a hat",
+  "kind": "move",
+  "who": ["joaquim-vagalume", "beatriz-maresia", "amaro-vagalume"],
+  "records": ["passengers-1912-vagalume", "photo-joaquim"]
+ },
+ {
+  "year": 1918,
+  "text": "Leif Fjellhatt learns to bake bread for four hundred, and the war ends",
+  "kind": "service",
+  "who": ["leif-fjellhatt"]
+ },
+ {
+  "year": 1924,
+  "text": "Declan O’Lantern marries Nuala McThistledown at Gullwing Bay",
+  "kind": "marriage",
+  "who": ["declan-olantern", "nuala-mcthistledown"]
+ },
+ {
+  "year": 1928,
+  "text": "Tobias Quillfeather marries Hester Thimblewick at Lantern Harbor",
+  "kind": "marriage",
+  "who": ["tobias-quillfeather", "hester-thimblewick"],
+  "records": ["marriage-1928-tobias-hester"]
+ },
+ {
+  "year": 1930,
+  "text": "Leif Fjellhatt marries Ingrid Snowgoose at Moosebell",
+  "kind": "marriage",
+  "who": ["leif-fjellhatt", "ingrid-snowgoose"]
+ },
+ {
+  "year": 1931,
+  "text": "Amaro Vagalume marries Clementine Puddlecombe, and two old families meet without knowing it",
+  "kind": "marriage",
+  "who": ["amaro-vagalume", "clementine-puddlecombe"]
  },
  {
   "year": 1936,
-  "text": "Tobias Quillfeather, the last keeper, leaves Lantern Harbor"
+  "text": "Tobias Quillfeather, the last keeper, leaves Lantern Harbor",
+  "kind": "move",
+  "who": ["tobias-quillfeather", "hester-thimblewick", "barnaby-quillfeather"],
+  "records": ["story-1936-automatic", "census-1940-quillfeather"]
+ },
+ {
+  "year": 1936,
+  "text": "Declan O’Lantern brings home an octopus for supper, and there is bread for supper",
+  "kind": "story",
+  "who": ["declan-olantern", "nuala-mcthistledown"],
+  "records": ["story-octopus"]
+ },
+ {
+  "year": 1945,
+  "text": "Ragnhild Regnbue dies, and the recipe for the cheese is found to say “enough”",
+  "kind": "death",
+  "who": ["ragnhild-regnbue"]
+ },
+ {
+  "year": 1951,
+  "text": "Fergus O’Lantern goes to the Korean War and peels potatoes",
+  "kind": "service",
+  "who": ["fergus-olantern"]
  },
  {
   "year": 1957,
   "text": "Barnaby Quillfeather marries Solveig Fjellhatt"
+ },
+ {
+  "year": 1959,
+  "text": "Fergus O’Lantern marries Estrela Vagalume at Squid Cove",
+  "kind": "marriage",
+  "who": ["fergus-olantern", "estrela-vagalume"]
+ },
+ {
+  "year": 1969,
+  "text": "Amaro Vagalume watches men walk on the moon and asks what they are fishing for",
+  "kind": "story",
+  "who": ["amaro-vagalume"]
  }
 ]

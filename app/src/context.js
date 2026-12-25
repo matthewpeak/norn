@@ -16,7 +16,8 @@
 // copy whenever it changes, and recall() brings back as much of it as the family data still holds.
 //
 // THE TRAIL is a list of stops. A stop is a plain copy of everything needed to stand there again:
-//   { screen, layout, context, trace, separated, details, tab,     the page and the context
+//   { screen, layout, context, trace, details, tab,                the page and the context
+//     alone, lives, cutoff,                                        how the Braid stood: see state in app.js
 //     journeyId, fullId, scope, browsing, recordId,                what Map and Records had chosen
 //     record: { id, list, label, tie } or null,                    the open reader; tie: see src/evidence.js
 //     spot,                                                        the view's own position and zoom
@@ -92,7 +93,7 @@ export function createContext({ id, year, placesOf, onFilter }) {
       set({ id: n, touched: true, event: keep ? c.event : null })
     },
     pickEvent(e) {
-      set({ id: e?.personId || c.id, touched: true, event: e ? { id: e.id, year: e.year, people: e.people } : null })
+      set({ id: e?.personId || c.id, touched: true, event: e ? { id: e.id, year: e.year, people: e.about || e.people } : null })
     },
     dropEvent() {
       set({ event: null })
@@ -150,7 +151,8 @@ export function createContext({ id, year, placesOf, onFilter }) {
 // "later" means the cutoff hides it: their own part of it, which can be dated later than another's. Nobody else's journey is ever given instead.
 export function journeyOf(journeys, { ids, year, journeyId }) {
   const mine = journeys.filter((j) => j.people.some((n) => ids.includes(n))),
-    when = (j) => j.as(ids[0]).year
+    // An account of the crossing itself dates it better than the life events around it.
+    when = (j) => j.as(ids[0]).route.year || j.as(ids[0]).year
   const journey =
     mine.find((j) => j.id === journeyId) || mine.sort((a, b) => (when(a) > year) - (when(b) > year) || b.ocean - a.ocean)[0] || null
   return { journey, later: !!journey && when(journey) > year }

@@ -49,7 +49,12 @@ Write each record down as you find it, in `records.json`:
 - `says`: the same in plain words. `why`: what it proves, or how you know it is not the namesake.
 - `citation`: exact enough for a stranger to find it: archive, collection, year, page, image number.
 - `pictures`: the scan, when they have the right to use it.
+- `people` and `matches`: list everyone it has to do with. Where its words give their name, nothing more is needed. Where they do not, say in `matches` which it is: `named` (“the keeper's son” is Tom, and you know it), `probable`, `possible`, or `context`, when it tells of their world and not of them. `check` lists those that are still open. A record that may be about a stranger gets `doubt`, and then nothing rests on it.
 - `marks`: for a record that proves a link, the place on the scan that says it. Open the picture, measure the corners as fractions, build, and look: the outline should hold the words and nothing else.
+- `line`: the one line of the page worth reading, for its card in Records and in the story. Without it the first mark serves, so give it to the records that have no mark. An ordinary census page without one is a grey rectangle to a visitor.
+- `signatures`: where somebody wrote their own name. A clerk's copy is not one.
+
+When the record is in, write the link down on the parent as `tie`: one sentence that says which record names it, and that record. It is what the tree shows when somebody asks how this is known.
 
 Done, for each person, when their link has a record or the note says where you looked. Stop where records stop, and report how far each of the four lines is proven.
 
@@ -64,7 +69,7 @@ Each person's `sure` is about one thing: that they are the parent of the next pe
 | `tree` | It rests on a shared tree or an unsourced note. |
 | `conflict` | Dates or names disagree. Add `wrong` when the link itself cannot be right, such as a mother of 11. |
 
-Dates and places have a `sure` of their own, under `born` and `died`. The same strictness holds for the story: each sentence says what it `is`, and points to its record.
+Dates and places have a `sure` of their own, under `born` and `died`. When only a baptism is known, put it there as `event` and `when`, and keep `date` for the likely birth. The same strictness holds for the story: each sentence says what it `is`, and points to its record.
 
 When you are between two, take the weaker. Raise it when a record turns up.
 
@@ -80,8 +85,10 @@ Done when `npm run check` names no living person in any text, and you have looke
 
 - `places.json`: look each place up and give its position. For a county or a country mark it `area`, so the pin does not claim more than is known. Use the name from the time of the event if they like, but one spelling for one place.
 - `story.json`: five to ten chapters, each about one person or one turn in the family's life, each built on a record. Write plainly, in the third person (“Ada's father”, not “your great-grandfather”), because the tree can be seen as any relative: short sentences, what happened, what they said. Let odd details stand; they are why people read on. Chapter 1 opens on the four lines, and the last has `evidence`.
-- `events.json`: the eight or ten moments a visitor should not miss.
-- `groups.json`: only groups that mean something to this family.
+  Give each chapter a `cover`: a piece cut from its best document, or a few words of it. Put `details` beside the sentences that they show: a cut of the very line, or words that somebody wrote.
+- `events.json`: the moments a visitor should not miss, eight or ten for a small tree. Name in `who` everyone it happened to, and in `records` everything that tells of it, so that a crossing is one event with a family and three papers, and not four events.
+- `accounts.json`: where two sources tell one event differently. Do not choose for the reader: give both, each with its record.
+- `groups.json`: only groups that mean something to this family. Name the best one in `settings.json` as `offer`.
 
 Done when no place is reported without a position, or the ones left are named to them, and they have read the story and agreed to it.
 
@@ -98,6 +105,7 @@ To put it online, follow “Put it online” in [README.md](README.md). Publishi
 
 `app/` takes `data.json` and `content/*.json`, which the builder writes; edit the builder or the family, never those files. Every person is known in the app by a number: the root is 1, a father is twice his child's number, a mother one more.
 
+- Each file in `content/` belongs to one module of `app/src`, whose first lines say what it means. A new one starts in `builder/format.mjs`, with a plain way to write it down, then `check.mjs`, `make.mjs` and a test.
 - Nothing in the code may name a family, a place or a number of people. What differs between families belongs in `settings.json`; add it to `builder/format.mjs`, which the checker and FORMAT.md both follow (`npm run format`), and read it in `app/src/settings.js`.
 - `app/vendor/three.bundle.js` holds only the few parts of Three.js that are used. Check `Object.keys(WeaveThree)` before using a class.
 - `app/tools/*_check.py` drive the real interface in Chrome and compare what it shows with the data. They need Python with Playwright and Pillow. Build first. Run the ones for what you touched, and `counts.py` after any change to data or groups.

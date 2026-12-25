@@ -25,7 +25,7 @@ def turn():
         time.sleep(.5)
 SIZE={"phone":(390,844,2,True),"tablet":(820,1180,1,True),"desk":(1440,900,1,False)}
 @contextlib.contextmanager
-def page(size="desk",theme="dark",hash="",reduced=False,folder=None,init=None,start="Current"):
+def page(size="desk",theme="dark",hash="",reduced=False,folder=None,init=None,start="Braid"):
     w,h,dpr,touch=SIZE[size] if isinstance(size,str) else size
     s=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Q,directory=folder or os.path.join(ROOT,"dist")));threading.Thread(target=s.serve_forever,daemon=True).start()
     with turn(),sync_playwright() as p:
@@ -35,7 +35,8 @@ def page(size="desk",theme="dark",hash="",reduced=False,folder=None,init=None,st
             say=lambda *a:print("PROBLEM",*a)
             g.on("pageerror",lambda e:say("error",e));g.on("console",lambda m:m.type in("error","warning") and "ReadPixels" not in m.text and say("console",m.text[:300]))
             g.on("requestfailed",lambda r:say("failed",r.url));g.on("request",lambda r:"127.0.0.1" not in r.url and not r.url.startswith(("data:","blob:")) and say("outside",r.url))
-            # The app starts in the Fan. The checks were written for Current; start=None gives what a visitor gets.
+            # The app starts in the Fan. start is "Braid", "Lifetimes" or "Fan"; None gives what a visitor gets.
+            start={"Braid":"Current"}.get(start,start) # its name inside the app
             if start:g.add_init_script("try{sessionStorage.getItem('family-tree-layout')||sessionStorage.setItem('family-tree-layout','%s')}catch{}"%start)
             if init:g.add_init_script(init)
             g.goto(f"http://127.0.0.1:{s.server_port}/index.html{hash}");g.wait_for_timeout(1500)

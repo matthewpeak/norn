@@ -47,6 +47,7 @@ export function loadFamily(folder) {
     places: read("places"),
     chapters: read("story").chapters || [],
     events: read("events", []),
+    accounts: read("accounts", []),
     groups: read("groups", []),
     viewpoint: read("viewpoint", []),
   }

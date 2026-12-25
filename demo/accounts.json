@@ -1,0 +1,40 @@
+[
+ {
+  "people": ["tryphena-kettleblack"],
+  "topic": "birth",
+  "summary": "Found on the beach on 19 November 1822",
+  "differs": "Sources differ on where she came from.",
+  "accounts": [
+   {
+    "says": "She came ashore in a kettle from the wrecked brig.",
+    "by": "The keeper’s journal",
+    "record": "journal-1822-kettle"
+   },
+   {
+    "says": "There was no child on the brig.",
+    "by": "The master, under oath",
+    "record": "protest-1822-halcyon"
+   }
+  ],
+  "why": "Both papers were written within two days."
+ },
+ {
+  "people": ["silas-quillfeather"],
+  "topic": "birth",
+  "summary": "Born in March 1838",
+  "differs": "Sources differ on the place.",
+  "accounts": [
+   {
+    "says": "Born in England.",
+    "by": "The Kestrel’s passenger list, made when he was 13",
+    "record": "passengers-1851-kestrel"
+   },
+   {
+    "says": "Born in Maine.",
+    "by": "His death record, from what a neighbor said",
+    "record": "death-1909-silas"
+   }
+  ],
+  "why": "The list was made beside his parents."
+ }
+]

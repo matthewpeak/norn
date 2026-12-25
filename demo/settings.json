@@ -17,6 +17,13 @@
   "lon": -50,
   "lat": 32
  },
+ "offer": "sea",
+ "sections": [
+  {
+   "name": "Settling America",
+   "note": "Each of these towns is invented."
+  }
+ ],
  "eras": [
   {
    "id": "civil-war",

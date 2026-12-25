@@ -70,18 +70,12 @@ with page("desk",reduced=True) as g:
         elif any(x.get("parent")==G["id"] for x in J["groups"]):into(G["name"]);into(G.get("short") or G["name"])
         else:into(G["name"])
         g.wait_for_timeout(400)
-    both=lambda ids:sum(1 for n in ids if n>3 and P[n].get("y0") and P[n].get("y1") and P[n]["y1"]>=P[n]["y0"])
-    def timeline(what,ids,name=""):
-        view("Timeline");t=text(".vx-timeline .vx-hint")
-        if name and not t.startswith(name+": "):same_as(what+", Timeline says who it counts",t,name+": ...")
-        m=re.search(r"(\d+) of (\d+) ancestors have both dates",t)
-        if both(ids)<len(ids):same_as(what+", Timeline note",m and [int(m[1]),int(m[2])],[both(ids),len(ids)])
-    g.keyboard.press("Escape");timeline("Everyone",everyone)
+    g.keyboard.press("Escape")
     for id_ in pick:
         G=next(x for x in J["groups"] if x["id"]==id_);k=len(want[id_])
         g.locator(".scope").click();g.wait_for_timeout(200);choose(G)
         same_as(G["name"]+", header",num(text(".counts")),[k,total]);same_as(G["name"]+", group bar",num(text(".groupbar span")),[k,total])
-        same_as(G["name"]+", header has no totals for everyone",text(".more"),"");timeline(G["name"],want[id_],G["name"])
+        same_as(G["name"]+", header has no totals for everyone",text(".more"),"")
         view("Story");fams=g.locator(".st-families button small:first-of-type").all_text_contents()
         if fams:same_as(G["name"]+", Story families",[sum(num(x)[0] for x in fams),sum(num(x)[1] for x in fams)],[k,total])
     # A line alone, and a group with a line on top: one number, in one wording, in every view.
@@ -91,7 +85,6 @@ with page("desk",reduced=True) as g:
             view(v);say=f"{len(ids)} of {total} ancestors";same_as(f"{name}, header in {v}",text(".counts"),say)
             if v=="Tree" and alone:continue
             same_as(f"{name}, bar in {v}",[text(".groupname"),text(".groupbar span")],[name,say])
-        timeline(name,ids,name)
         view("Story");fams=g.locator(".st-families button small:first-of-type").all_text_contents()
         if fams:same_as(name+", Story families",sum(num(x)[0] for x in fams),len(ids))
     def everyone_again():

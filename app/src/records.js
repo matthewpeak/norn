@@ -1,5 +1,7 @@
 import { button, controls, el, wrap, lineColor, setText, bound, seed, reducedMotion } from "./shared.js"
-import { renderCover, kindLabel } from "./covers.js"
+import { renderCover, kindLabel, whose } from "./covers.js"
+import { carryPiece } from "./lift.js"
+import { LINKS } from "./links.js"
 
 const paperKinds = ["Will", "Deed", "Letter", "Probate", "Pension", "Court", "Land"]
 const FILTERS = [
@@ -21,17 +23,17 @@ const FILTERS = [
 //
 // The deck: how a card stands 0, 1, 2 and 3 places from the front.
 const SLOT = {
-  rise: [0, 3, 9, 17],
-  yaw: [0, 26, 39, 46],
-  roll: [0, 6, 10, 14],
-  size: [1, 0.885, 0.787, 0.695],
-  shade: [0, 0.3, 0.55, 0.76],
-  back: [0, 5, 10, 15],
+  rise: [0, 1.4, 3.6, 6.6],
+  yaw: [0, 11, 16, 19],
+  roll: [0, 0.7, 1.3, 1.8],
+  size: [1, 0.92, 0.85, 0.78],
+  shade: [0, 0.26, 0.46, 0.64],
+  back: [0, 4, 8, 12],
 }
-const NEAR = [0.88, 0.63, 0.5] // how much of two neighbors' width lies between their centers
+const NEAR = [0.95, 0.76, 0.6] // how much of two neighbors' width lies between their centers
 const lerp = (a, b, t) => a + (b - a) * t
 
-export function mountRecords(host, { maxYear, onSelect, onRead, onAllYears }) {
+export function mountRecords(host, { maxYear, tell, onSelect, onRead, onAllYears }) {
   const head = el(host, "div", "vx-recbar")
   const heading = el(head, "div", "vx-heading")
   el(heading, "strong", "vx-rec-title", "Family archive")
@@ -66,7 +68,7 @@ export function mountRecords(host, { maxYear, onSelect, onRead, onAllYears }) {
   grid.hidden = true
   const empty = el(host, "div", "vx-empty")
   const footer = el(host, "div", "vx-recfoot")
-  const caption = button(footer, "vx-cap", "Open record", () => active && onRead(active, list))
+  const caption = button(footer, "vx-cap", "Open record", () => active && onRead(active, list, pieceOf(faceIn(cards.get(active.id)?.b))))
   const name = el(caption, "span", "vx-docname")
   const meta = el(caption, "span", "vx-docmeta")
   const spot = el(caption, "span", "vx-spot")
@@ -90,11 +92,110 @@ export function mountRecords(host, { maxYear, onSelect, onRead, onAllYears }) {
     person,
     painted = false,
     settle = 0,
+    ahead = 0,
     stamp
+  const who = (d) => whose(d, s.members, s.nameOf),
+    said = ({ name, also }) => name + also
   function setMode(on) {
+    if (on === asGrid) return
+    const from = moving() && active && standing()
+    upright()
     asGrid = on
+    // The cards of the deck stand where they belong at once, so that the way there can be measured.
+    deck.classList.add("vx-held")
     paint()
-    if (on) requestAnimationFrame(() => grid.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "center" }))
+    requestAnimationFrame(() => requestAnimationFrame(() => !drag && deck.classList.remove("vx-held")))
+    if (on) grid.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "center" })
+    if (from) travel(from)
+  }
+  // ---------- one and the same card, on the deck and in the grid ----------
+  const faceIn = (b) => b?.querySelector(".cv")
+  const moving = () => !!s && s.motion && !reducedMotion.matches && !host.hidden
+  // The cards in sight now: record id -> { box, face }.
+  function standing() {
+    const room = (asGrid ? grid : rail).getBoundingClientRect(),
+      all = asGrid ? [...grid.querySelectorAll(".vx-cell")].map((b) => [b.dataset.id, b]) : [...cards].filter(([, c]) => !c.b.hidden).map(([id, c]) => [id, c.b])
+    const out = new Map()
+    for (const [id, b] of all) {
+      // Cells out of sight are not even laid out, and asking what is in them would do it.
+      const near = b.getBoundingClientRect()
+      if (asGrid && (near.bottom < room.top || near.top > room.bottom)) continue
+      const face = faceIn(b),
+        box = face.getBoundingClientRect()
+      if (box.bottom > room.top && box.top < room.bottom && box.right > room.left && box.left < room.right) out.set(id, { b, face, box })
+    }
+    return out
+  }
+  // Each card that is in sight in both goes from the one place to the other. The rest come up around them.
+  function travel(from) {
+    const now = standing(),
+      time = { duration: 560, easing: "cubic-bezier(.22,.8,.2,1)", fill: "backwards" }
+    for (const [id, to] of now) {
+      const was = from.get(id)
+      if (asGrid) for (const n of to.b.children) if (!n.contains(to.face)) n.animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], time)
+      if (!was) {
+        ;(asGrid ? to.face : to.b).animate([{ opacity: 0 }, { opacity: 0, offset: 0.25 }, { opacity: 1 }], { ...time, easing: "ease-out" })
+        continue
+      }
+      // The picture that is already on screen goes, not a copy that still has to load.
+      let { face } = to
+      if (asGrid) {
+        const same = was.face.cloneNode(true)
+        for (const im of same.querySelectorAll("img")) im.decoding = "sync"
+        const mine = was.face.querySelector(".cv-scan"),
+          held = same.querySelector(".cv-scan")
+        if (mine) held.lift = mine.lift
+        face.replaceWith(same)
+        face = same
+        to.b.style.contentVisibility = "visible"
+      }
+      const own = asGrid ? 1 : to.box.width / (to.face.offsetWidth || 1),
+        go = face.animate(
+          [
+            { transformOrigin: "0 0", transform: `translate(${(was.box.left - to.box.left) / own}px, ${(was.box.top - to.box.top) / own}px) scale(${was.box.width / to.box.width}, ${was.box.height / to.box.height})`, zIndex: 2 },
+            { transformOrigin: "0 0", transform: "none", zIndex: 2 },
+          ],
+          time,
+        )
+      go.onfinish = go.oncancel = () => to.b.style.removeProperty("content-visibility")
+    }
+  }
+  // What the card shows of its document and where that is on screen, for the reader to take up.
+  function pieceOf(face) {
+    const scan = face?.querySelector(".cv-scan:not(.cv-off)"),
+      im = (scan || face)?.querySelector(scan ? "img" : ".cv-img")
+    if (!im?.naturalWidth) return null
+    return { rect: (scan ? scan.querySelector(".cv-band") : im).getBoundingClientRect(), page: scan?.lift.page || 0, box: scan ? scan.lift.box : [0, 0, 1, 1], src: im.src }
+  }
+  // The piece comes back from the open record to its card.
+  function take(id, piece) {
+    const b = asGrid ? grid.querySelector('.vx-cell[data-id="' + CSS.escape(id) + '"]') : cards.get(id)?.b,
+      mine = pieceOf(faceIn(b)),
+      room = (asGrid ? grid : rail).getBoundingClientRect()
+    if (!mine || !moving() || mine.rect.top < room.top || mine.rect.bottom > room.bottom) return
+    carryPiece(host.closest(".ft-demo"), piece, mine.rect, { ms: 520 })
+  }
+  // The card in front leans a little toward the hand. Its place is read once, when the hand comes.
+  let lean = null
+  function leaning(e) {
+    if (!moving() || asGrid || ignore) return upright()
+    const front = cards.get(active?.id)
+    if (!front || (lean && lean.front !== front)) upright()
+    if (!front) return
+    lean ??= { front, box: rail.getBoundingClientRect(), node: front.b.querySelector(".vx-lift") }
+    lean.x = bound((e.clientX - lean.box.left) / lean.box.width - 0.5, -0.5, 0.5)
+    lean.y = bound((e.clientY - lean.box.top) / lean.box.height - 0.5, -0.5, 0.5)
+    lean.raf ||= requestAnimationFrame(() => {
+      if (!lean) return
+      lean.raf = 0
+      lean.node.style.transform = `perspective(1400px) rotateY(${(lean.x * 7).toFixed(2)}deg) rotateX(${(lean.y * -5).toFixed(2)}deg)`
+    })
+  }
+  function upright() {
+    if (!lean) return
+    cancelAnimationFrame(lean.raf)
+    lean.node.style.transform = ""
+    lean = null
   }
   function step(n) {
     if (list.length < 2) return
@@ -128,10 +229,10 @@ export function mountRecords(host, { maxYear, onSelect, onRead, onAllYears }) {
   }
   function card(d) {
     if (!cards.has(d.id)) {
-      const c = { at: 0, wide: 1.02 }
+      const c = { at: 0, wide: 1.02, who: said(who(d)) }
       const b = button(deck, "vx-sheetbtn", [kindLabel(d), d.title, d.year].filter(Boolean).join(", "), () => {
         if (ignore) return
-        if (d === active) onRead(d, list)
+        if (d === active) onRead(d, list, pieceOf(faceIn(b)))
         else select(d)
       })
       c.b = b
@@ -139,9 +240,13 @@ export function mountRecords(host, { maxYear, onSelect, onRead, onAllYears }) {
       cards.set(d.id, c)
       const lift = el(b, "span", "vx-lift"),
         face = el(lift, "span", "cv")
+      c.veil = el(lift, "span", "vx-veil")
       c.float = floats(lift)
       renderCover(face, d, {
         eager: true,
+        sharp: true,
+        tell,
+        who: who(d),
         onShape: () => {
           for (const k of ["--a", "--wf"]) b.style.setProperty(k, face.style.getPropertyValue(k))
           const wide = +face.style.getPropertyValue("--wf") || 1
@@ -228,14 +333,11 @@ export function mountRecords(host, { maxYear, onSelect, onRead, onAllYears }) {
           mix = (name, sided) => lerp(pose(name, u) * (sided ? Math.sign(u) : 1), pose(name, v) * (sided ? Math.sign(v) : 1), t)
         const st = c.b.style
         st.zIndex = String(10 - Math.abs(j - front))
-        st.setProperty("--v-distance", lerp(a[u], b[v], t).toFixed(4))
-        st.setProperty("--v-side", String(Math.sign(j - front)))
-        st.setProperty("--v-rise", mix("rise").toFixed(2) + "%")
-        st.setProperty("--v-yaw", (-mix("yaw", true)).toFixed(2) + "deg")
-        st.setProperty("--v-roll", mix("roll", true).toFixed(2) + "deg")
-        st.setProperty("--v-size", mix("size").toFixed(4))
-        st.setProperty("--v-shade", mix("shade").toFixed(3))
-        st.setProperty("--v-back", (-mix("back")).toFixed(2) + "cqw")
+        // Written straight onto the card, because a property that is handed down would restyle all it holds.
+        st.transform = `translate(-50%, -50%) translate3d(calc(var(--vw-card) * var(--v-step) * ${lerp(a[u], b[v], t).toFixed(4)}), ${mix("rise").toFixed(2)}%, ${(-mix("back")).toFixed(2)}cqw) rotateZ(${mix("roll", true).toFixed(2)}deg) rotateY(${(-mix("yaw", true)).toFixed(2)}deg) scale(${mix("size").toFixed(4)})`
+        c.veil.style.opacity = (mix("shade") * (s.light ? 0.78 : 1)).toFixed(3)
+        const side = String(Math.sign(j - front))
+        if (c.side !== side) st.setProperty("--v-side", (c.side = side))
         c.b.setAttribute("aria-pressed", String(j === front))
         c.b.tabIndex = Math.abs(j - front) > 1 ? -1 : 0
         if (c.b.hidden) {
@@ -254,7 +356,7 @@ export function mountRecords(host, { maxYear, onSelect, onRead, onAllYears }) {
     prune(used)
   }
   function paintGrid() {
-    const token = [dated, undated].map((l) => l.map((d) => d.id).join()).join("|") + s.light + (cut && s.year)
+    const token = [dated, undated].map((l) => l.map((d) => d.id).join()).join("|") + s.light + (cut && s.year) + s.filter
     if (token !== gridStamp) {
       gridStamp = token
       grid.replaceChildren()
@@ -263,12 +365,12 @@ export function mountRecords(host, { maxYear, onSelect, onRead, onAllYears }) {
         const b = button(grid, "vx-cell", [kindLabel(d), d.title, d.year].filter(Boolean).join(", "), () => {
           chosen = d.id
           onSelect(d)
-          onRead(d, cut ? (d.year == null ? undated : dated) : [...dated, ...undated])
+          onRead(d, cut ? (d.year == null ? undated : dated) : [...dated, ...undated], pieceOf(faceIn(b)))
         })
         b.dataset.id = d.id
         b.style.setProperty("--vx", lineColor(d, s.light))
-        const frame = el(b, "span", "vx-frame")
-        renderCover(el(frame, "span", "cv"), d)
+        const face = el(el(b, "span", "vx-frame"), "span", "cv")
+        renderCover(face, d, { who: who(d), tell })
         el(b, "span", "vx-cell-name", d.title)
         el(b, "span", "vx-docmeta", [kindLabel(d), d.year || "undated"].join("   ·   "))
       }
@@ -289,7 +391,7 @@ export function mountRecords(host, { maxYear, onSelect, onRead, onAllYears }) {
     host.style.setProperty("--vx", lineColor(d, s.light))
     setText(name, d.title)
     name.classList.toggle("vx-long", d.title.length > 44)
-    setText(meta, [kindLabel(d), d.year || "undated", d.kind === "Photo" ? "" : d.name].filter(Boolean).join("   ·   "))
+    setText(meta, [kindLabel(d), d.year || "undated", d.kind === "Photo" && !d.doubt ? "" : who(d).name].filter(Boolean).join("   ·   "))
     caption.setAttribute("aria-label", "Open: " + d.title)
     setText(spot, n + 1 + " of " + list.length + (cut ? (d.year == null ? " without a date" : " through " + s.year) : ""))
   }
@@ -345,7 +447,12 @@ export function mountRecords(host, { maxYear, onSelect, onRead, onAllYears }) {
       if (first) button(empty, "vx-jump", "Show every year", onAllYears, "Show every year")
     }
     if (asGrid) paintGrid()
-    else paintDeck(n)
+    else {
+      paintDeck(n)
+      // The grid is made while the deck rests, so that it is there when it is asked for.
+      clearTimeout(ahead)
+      ahead = setTimeout(() => (window.requestIdleCallback || setTimeout)(() => active && !asGrid && !drag && !host.hidden && paintGrid()), 700)
+    }
     if (active) label(active, n)
   }
   types.onchange = () => {
@@ -409,6 +516,9 @@ export function mountRecords(host, { maxYear, onSelect, onRead, onAllYears }) {
     setTimeout(() => (ignore = false), 0)
   }
   rail.onpointerup = rail.onpointercancel = release
+  rail.addEventListener("pointermove", leaning)
+  rail.addEventListener("pointerleave", upright)
+  rail.addEventListener("pointerup", (e) => e.pointerType !== "mouse" && upright())
   let wheelAt = 0
   rail.addEventListener(
     "wheel",
@@ -430,9 +540,18 @@ export function mountRecords(host, { maxYear, onSelect, onRead, onAllYears }) {
     }
     if (source !== s.sources) {
       source = s.sources
+      stamp = null // another group or line is in view, so it is drawn again whatever else stayed the same
       sources = [...source].sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.index - b.index)
       chosen = null
       fillTypes()
+      // A card that would name someone who is no longer in view is made again.
+      for (const [id, c] of cards) {
+        const d = sources.find((d) => d.id === id)
+        if (d && c.who === said(who(d))) continue
+        c.b.remove()
+        c.float.forEach((a) => a.cancel())
+        cards.delete(id)
+      }
     }
     const token = [state.id, state.eventYear, state.year, state.light, state.recordId].join("|")
     if (stamp === token) return
@@ -440,7 +559,9 @@ export function mountRecords(host, { maxYear, onSelect, onRead, onAllYears }) {
     let wanted = state.recordId
     if (state.touched && state.id !== person) {
       person = state.id
-      const theirs = sources.filter((d) => d.people.includes(person) && (d.year == null || d.year <= state.year))
+      // The records that do name them come before those that only may.
+      const rank = (d) => LINKS[d.links.get(person).state].rank,
+        theirs = sources.filter((d) => d.people.includes(person) && (d.year == null || d.year <= state.year)).sort((a, b) => rank(a) - rank(b))
       wanted ||= (theirs.find((d) => d.year === state.eventYear) || theirs.find((d) => d.top && d.images.length) || theirs[0])?.id
       if (!wanted) chosen = null
     }
@@ -460,6 +581,7 @@ export function mountRecords(host, { maxYear, onSelect, onRead, onAllYears }) {
   }
   return {
     update,
+    take,
     where: () => ({ filter, asGrid, chosen: active?.id || null, top: grid.scrollTop }),
     place(spot) {
       if ([...types.options].some((o) => o.value === spot.filter)) types.value = filter = spot.filter
@@ -469,6 +591,7 @@ export function mountRecords(host, { maxYear, onSelect, onRead, onAllYears }) {
       grid.scrollTop = spot.top
     },
     destroy() {
+      clearTimeout(ahead)
       document.removeEventListener("visibilitychange", drift)
       reducedMotion.removeEventListener("change", drift)
       host.replaceChildren()

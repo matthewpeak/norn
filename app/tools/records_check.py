@@ -31,7 +31,7 @@ with page(size,reduced=True) as g:
             is_(f"{y} grid size",g.locator(".vx-cell").count(),len(d)+len(n))
             g.get_by_role("button",name="Show as cards").click();g.wait_for_timeout(200);is_(f"{y} same record on cards",name(g),t)
             g.locator(".vx-cap").click();g.wait_for_timeout(400);is_(f"{y} reader steps through the group",g.locator(".rd-spot").inner_text().split(" / ")[1],str(len(n)))
-            g.locator(".rd-back").click();g.wait_for_timeout(900);is_(f"{y} back on the same record",name(g),t);is_(f"{y} back at the same year",str(y) in g.locator(".year").inner_text(),True)
+            g.locator(".rd-back").click();g.wait_for_timeout(900);is_(f"{y} back on the same record",name(g),t);is_(f"{y} back at the same year",g.evaluate("+document.querySelector('.track input').value"),y)
             g.locator(".vx-types").select_option("Everything");g.wait_for_timeout(300);is_(f"{y} same record under another kind",name(g),t);g.locator(".vx-types").select_option("Highlights");g.wait_for_timeout(300);is_(f"{y} and back",name(g),t)
         else:is_(f"{y} one group only",g.locator(".vx-pair").is_visible(),False)
     g.locator(".vx-later").click();g.wait_for_timeout(500);is_("every year",g.locator(".vx-parts").is_visible(),False)

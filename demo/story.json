@@ -11,20 +11,268 @@
       "is": "note"
      },
      {
-      "say": "They came from Cornwall, Norway, Ireland and the Azores, over about sixty years, and none of them had heard of the others.",
+      "say": "They came from Cornwall, Norway, Ireland and the Azores, and none of them had heard of the others.",
       "is": "note"
      }
     ],
     [
      {
-      "say": "Everyone in this story is invented.",
+      "say": "One can be followed to a man born about 1598, who wrote everybody down.",
       "is": "note"
      },
      {
-      "say": "It is here to show what the tree can hold, until another family takes its place.",
+      "say": "One stops at about 1730, because the books that would carry it further were burned.",
+      "is": "note"
+     },
+     {
+      "say": "They meet in Wren.",
+      "is": "note"
+     }
+    ],
+    [
+     {
+      "say": "Everyone in this tree is invented, and so is every paper.",
+      "is": "note"
+     },
+     {
+      "say": "They are here to show what a tree can hold, until your own family takes their place.",
       "is": "note"
      }
     ]
+   ]
+  },
+  {
+   "title": "The clerk",
+   "when": "1621 to 1661",
+   "focus": "jago-quillfeather",
+   "record": "register-1621-porthquill",
+   "caption": "The first page of the register that Jago began.",
+   "cover": {
+    "wide": 7,
+    "cut": {
+     "record": "register-1621-porthquill",
+     "box": [0.1039, 0.2252, 0.8722, 0.3836],
+     "reads": "I, Jago Quillfeather, clarke of this parish, beganne this booke the 25th day of March 1621, the old one being lost, or as some say eaten. He that writes this was borne about the yeare 1598. Where, I was not told."
+    },
+    "opening": "About himself he wrote one line."
+   },
+   "paragraphs": [
+    [
+     {
+      "say": "[jago-quillfeather|Jago Quillfeather] was the clerk of Porthquill for forty years.",
+      "is": "record",
+      "see": [["register-1621-porthquill", "Porthquill register"]]
+     },
+     {
+      "say": "He wrote down everyone who was baptized there, everyone who married and everyone who was buried.",
+      "is": "record",
+      "see": [["register-1621-porthquill", "Porthquill register"]]
+     },
+     {
+      "say": "Beside each baptism he drew a small feather.",
+      "is": "record",
+      "see": [["register-1621-porthquill", "Porthquill register"]]
+     }
+    ],
+    [
+     {
+      "say": "About himself he wrote one line.",
+      "is": "record",
+      "see": [["register-1621-porthquill", "Porthquill register"]]
+     },
+     {
+      "say": "It says that he was born about 1598, and that he was not told where.",
+      "is": "record",
+      "see": [["register-1621-porthquill", "Porthquill register"]]
+     }
+    ],
+    [
+     {
+      "say": "In April 1627 he entered his own son, [colan-quillfeather|Colan].",
+      "is": "record",
+      "see": [["register-1621-porthquill", "Porthquill register"]]
+     },
+     {
+      "say": "He added four words that he gave to nobody else.",
+      "is": "record",
+      "see": [["register-1621-porthquill", "Porthquill register"]]
+     }
+    ],
+    [
+     {
+      "say": "The last entry about Jago is in another hand.",
+      "is": "record",
+      "see": [["register-1621-porthquill", "Porthquill register"]]
+     },
+     {
+      "say": "Colan had taken up the pen, and before he put it down he went through the whole book and counted.",
+      "is": "record",
+      "see": [["register-1621-porthquill", "Porthquill register"]]
+     },
+     {
+      "say": "His father had written down 1,914 people, and had left out only himself.",
+      "is": "record",
+      "see": [["register-1621-porthquill", "Porthquill register"]]
+     }
+    ],
+    [
+     {
+      "say": "Nothing older has been found, and so this is where the tree stops.",
+      "is": "open",
+      "by": "Where the records end"
+     },
+     {
+      "say": "Two hundred years later, on a dark ship, [loveday-saltmarrow|Loveday Quillfeather], who had married into his line, wished that someone would write them all down.",
+      "is": "record",
+      "see": [["letter-1853-loveday", "Loveday’s letter, 1853"]]
+     },
+     {
+      "say": "She did not know that someone had.",
+      "is": "likely",
+      "by": "Her letter does not mention him"
+     }
+    ]
+   ],
+   "details": [
+    {
+     "after": "He added four words that he gave to nobody else.",
+     "cut": {
+      "record": "register-1621-porthquill",
+      "box": [0.2829, 0.7086, 0.8909, 0.7922],
+      "reads": "Baptised Colan sonne of Jago Quillfeather, clarke, and Emblyn his wife. This one is mine."
+     },
+     "note": "“This one is mine.”"
+    },
+    {
+     "after": "His father had written down 1,914 people, and had left out only himself.",
+     "cut": {
+      "record": "register-1621-porthquill",
+      "page": 1,
+      "box": [0.1558, 0.6673, 0.8704, 0.7614],
+      "reads": "He wrote downe 1914 of us. I have been through the booke and counted. I doe not finde that he left any one out but him selfe."
+     },
+     "note": "Colan’s hand, November 1661."
+    }
+   ]
+  },
+  {
+   "title": "The child in the kettle",
+   "when": "November 1822",
+   "focus": "tryphena-kettleblack",
+   "record": "stone-1891-tryphena",
+   "caption": "Her stone at Lantern Harbor, rubbed on paper.",
+   "cover": {
+    "wide": 5,
+    "cut": {
+     "record": "journal-1822-kettle",
+     "box": [0.3563, 0.4007, 0.9362, 0.5409],
+     "reads": "Walked the beach. Kettles everywhere. One had its lid tied down with a stocking. In it a child, a girl, about three weeks old, warm and very angry."
+    },
+    "opening": "One kettle had its lid tied down with a stocking."
+   },
+   "paragraphs": [
+    [
+     {
+      "say": "On the night of 18 November 1822 the brig Halcyon struck the ledge below the light, with a cargo of copper kettles.",
+      "is": "record",
+      "see": [["journal-1822-kettle", "Keeper’s journal, 1822"]]
+     },
+     {
+      "say": "The keeper, [josiah-fiddlebrook|Josiah Fiddlebrook], took off eleven men in his boat, and all of them lived.",
+      "is": "record",
+      "see": [["journal-1822-kettle", "Keeper’s journal, 1822"]]
+     }
+    ],
+    [
+     {
+      "say": "In the morning he walked the beach.",
+      "is": "record",
+      "see": [["journal-1822-kettle", "Keeper’s journal, 1822"]]
+     },
+     {
+      "say": "One kettle had its lid tied down with a stocking.",
+      "is": "record",
+      "see": [["journal-1822-kettle", "Keeper’s journal, 1822"]]
+     },
+     {
+      "say": "In it was a girl of about three weeks, “warm and very angry.”",
+      "is": "record",
+      "see": [["journal-1822-kettle", "Keeper’s journal, 1822"]]
+     }
+    ],
+    [
+     {
+      "say": "He asked the men one at a time whose she was, and eleven times he was told that there had been no child.",
+      "is": "record",
+      "see": [["journal-1822-kettle", "Keeper’s journal, 1822"]]
+     },
+     {
+      "say": "The master said the same to a notary, and said it twice.",
+      "is": "record",
+      "see": [["protest-1822-halcyon", "The master’s oath, 1822"]]
+     }
+    ],
+    [
+     {
+      "say": "Both papers were written within two days, and they cannot both be the whole truth.",
+      "is": "note"
+     },
+     {
+      "say": "Nothing found since has settled it.",
+      "is": "open",
+      "by": "Still open"
+     }
+    ],
+    [
+     {
+      "say": "Nobody came for her.",
+      "is": "record",
+      "see": [["journal-1822-kettle", "Keeper’s journal, 1822"]]
+     },
+     {
+      "say": "The keeper’s wife, [mehitable-porridgeman|Mehitable], was a midwife, and said that nobody need.",
+      "is": "record",
+      "see": [["journal-1822-kettle", "Keeper’s journal, 1822"]]
+     },
+     {
+      "say": "They called her [tryphena-kettleblack|Tryphena Kettleblack].",
+      "is": "record",
+      "see": [["journal-1822-kettle", "Keeper’s journal, 1822"]]
+     },
+     {
+      "say": "She married a miner and brought up [jory-marrowby|a son] who tended the same light.",
+      "is": "record",
+      "see": [["census-1880-quillfeather", "1880 census"]]
+     }
+    ],
+    [
+     {
+      "say": "Her stone gives no birthday.",
+      "is": "record",
+      "see": [["stone-1891-tryphena", "Her stone"]]
+     },
+     {
+      "say": "It gives the day she came ashore.",
+      "is": "record",
+      "see": [["stone-1891-tryphena", "Her stone"]]
+     }
+    ]
+   ],
+   "details": [
+    {
+     "after": "The master said the same to a notary, and said it twice.",
+     "cut": {
+      "record": "protest-1822-halcyon",
+      "box": [0.0855, 0.4915, 0.8762, 0.5662],
+      "reads": "were saved; and that she carried no passenger, man, woman or child. say so twice."
+     },
+     "note": "The master’s oath, two days after the wreck."
+    },
+    {
+     "after": "The keeper’s wife, Mehitable, was a midwife, and said that nobody need.",
+     "words": "Nobody has come for her. My wife says that nobody need.",
+     "record": "journal-1822-kettle"
+    }
    ]
   },
   {
@@ -33,6 +281,26 @@
    "focus": "petroc-quillfeather",
    "record": "letter-1853-loveday",
    "caption": "Loveday’s letter home, {later}.",
+   "cover": {
+    "wide": 6,
+    "cut": {
+     "record": "will-1874-petroc",
+     "box": [0.0774, 0.2548, 0.654, 0.4365],
+     "reads": "to my son Silas the brass bell that came with us on the Kestrel, on condition that he rings it"
+    }
+   },
+   "details": [
+    {
+     "after": "One night the ship’s lamps went out, and the passengers sat in the dark and told over the names of everyone they had left.",
+     "cut": {
+      "record": "letter-1853-loveday",
+      "page": 1,
+      "box": [0.0873, 0.2729, 0.7245, 0.5344],
+      "reads": "There was a night on the Kestrel when the lamps went out"
+     },
+     "note": "Loveday’s letter, on its second page."
+    }
+   ],
    "paragraphs": [
     [
      {
@@ -66,6 +334,123 @@
    ]
   },
   {
+   "title": "Judgment for the tree",
+   "when": "1866 to 1889",
+   "focus": "finbar-olantern",
+   "record": "marriage-1889-cormac",
+   "caption": "The certificate, {later}.",
+   "cover": {
+    "wide": 7,
+    "cut": {
+     "record": "map-1866-pear",
+     "box": [0.02, 0.19, 0.98, 0.75],
+     "tight": [0.33, 0.36, 0.86, 0.62],
+     "reads": "The roots are in O’Lantern. The pears fall in O’Drizzle."
+    },
+    "opening": "The tree stood in the wall between them."
+   },
+   "paragraphs": [
+    [
+     {
+      "say": "At Kettle Wharf [finbar-olantern|Finbar O’Lantern] lived on one side of a wall and [dermot-odrizzle|Dermot O’Drizzle] on the other.",
+      "is": "record",
+      "see": [["map-1866-pear", "The surveyor’s map"]]
+     },
+     {
+      "say": "The tree stood in the wall between them.",
+      "is": "record",
+      "see": [["map-1866-pear", "The surveyor’s map"]]
+     }
+    ],
+    [
+     {
+      "say": "In 1866 they went to court over the pears.",
+      "is": "record",
+      "see": [["map-1866-pear", "The surveyor’s map"]]
+     },
+     {
+      "say": "Finbar said that the tree was his because it stood on him, and Dermot said that it was his because it fell on him.",
+      "is": "record",
+      "see": [["court-1867-pear", "The court, 1867"]]
+     },
+     {
+      "say": "The justice went to see it, and gave judgment for the tree.",
+      "is": "record",
+      "see": [["court-1867-pear", "The court, 1867"]]
+     },
+     {
+      "say": "They left by different doors, and did not speak for twenty-two years.",
+      "is": "account",
+      "by": "A family account"
+     }
+    ],
+    [
+     {
+      "say": "Finbar’s son [cormac-olantern|Cormac] was eight that spring, and Dermot’s daughter [bridget-odrizzle|Bridget] was in her cradle.",
+      "is": "likely",
+      "by": "From their ages"
+     },
+     {
+      "say": "They were married on 28 September 1889, under the tree.",
+      "is": "record",
+      "see": [["marriage-1889-cormac", "Marriage, 1889"]]
+     },
+     {
+      "say": "Finbar had died two years before.",
+      "is": "likely",
+      "by": "The county’s death index"
+     },
+     {
+      "say": "Dermot signed as a witness, and after his name the priest let him add two words.",
+      "is": "record",
+      "see": [["marriage-1889-cormac", "Marriage, 1889"]]
+     }
+    ],
+    [
+     {
+      "say": "[maeve-mistwhistle|Maeve O’Drizzle] did forty quarts of pears for the wedding.",
+      "is": "record",
+      "see": [["recipe-1889-pears", "Her recipe"]]
+     },
+     {
+      "say": "Her recipe begins with an instruction that nobody had been able to give before.",
+      "is": "record",
+      "see": [["recipe-1889-pears", "Her recipe"]]
+     }
+    ]
+   ],
+   "details": [
+    {
+     "after": "The justice went to see it, and gave judgment for the tree.",
+     "cut": {
+      "record": "court-1867-pear",
+      "box": [0.1378, 0.5091, 0.8289, 0.6524],
+      "reads": "Judgment for the tree. Costs to be shared, and also the pears. The parties left by different doors."
+     },
+     "note": "The judgment, in the court’s book."
+    },
+    {
+     "after": "Dermot signed as a witness, and after his name the priest let him add two words.",
+     "cut": {
+      "record": "marriage-1889-cormac",
+      "box": [0.1533, 0.7622, 0.5025, 0.8794],
+      "reads": "Dermot O’Drizzle, who sang Orla O’Lantern"
+     },
+     "small": true,
+     "note": "The witnesses."
+    },
+    {
+     "after": "Her recipe begins with an instruction that nobody had been able to give before.",
+     "cut": {
+      "record": "recipe-1889-pears",
+      "box": [0.0586, 0.068, 0.7082, 0.2678],
+      "reads": "Pears for a Wedding, 40 quarts Take the pears from both sides of the wall."
+     },
+     "note": "In Maeve’s hand."
+    }
+   ]
+  },
+  {
    "title": "The blue trunk",
    "when": "May 1869",
    "focus": "torvald-fjellhatt",
@@ -90,6 +475,106 @@
       "see": [["census-1900-fjellhatt", "1900 census"]]
      }
     ]
+   ]
+  },
+  {
+   "title": "No model",
+   "when": "May 1879",
+   "focus": "cyrus-candlemoss",
+   "record": "patent-1879-lamp",
+   "caption": "The drawing as it was filed. The words at the top are the Office’s.",
+   "cover": {
+    "wide": 5,
+    "cut": {
+     "record": "news-1879-lamp",
+     "box": [0.0373, 0.5199, 0.3413, 0.6574],
+     "reads": "He then upset it. The weight fell as it should. The cap came down as it should. The lamp did not go out as it should, but went, for some moments, a good deal further in."
+    }
+   },
+   "paragraphs": [
+    [
+     {
+      "say": "[cyrus-candlemoss|Cyrus Candlemoss] made barrels at Pinecone Falls, and in the evenings he made a lamp that would put itself out if it fell.",
+      "is": "record",
+      "see": [["news-1879-lamp", "Pinecone Falls Intelligencer"]]
+     },
+     {
+      "say": "On 3 May 1879 he showed it at the Grange to some sixty people.",
+      "is": "record",
+      "see": [["news-1879-lamp", "Pinecone Falls Intelligencer"]]
+     }
+    ],
+    [
+     {
+      "say": "He explained the weight, and the cap, and then he upset the lamp.",
+      "is": "record",
+      "see": [["news-1879-lamp", "Pinecone Falls Intelligencer"]]
+     },
+     {
+      "say": "The weight fell and the cap came down.",
+      "is": "record",
+      "see": [["news-1879-lamp", "Pinecone Falls Intelligencer"]]
+     },
+     {
+      "say": "The lamp burned itself, the tablecloth and the minister’s hat.",
+      "is": "record",
+      "see": [["news-1879-lamp", "Pinecone Falls Intelligencer"]]
+     },
+     {
+      "say": "The hall was saved by [demelza-moonraker|Demelza Moonraker], who had read the handbill and brought a bucket.",
+      "is": "record",
+      "see": [["news-1879-lamp", "Pinecone Falls Intelligencer"]]
+     }
+    ],
+    [
+     {
+      "say": "The Patent Office wanted a model, and Cyrus was an honest man, so he sent what there was.",
+      "is": "likely",
+      "by": "From the Office’s answer"
+     },
+     {
+      "say": "The Office wrote back that the box held ashes, part of a hinge and a portion of a hat.",
+      "is": "record",
+      "see": [["letter-1879-patent", "The Patent Office, 1879"]]
+     },
+     {
+      "say": "It would print the drawing with the two words that it used for an invention that came without a model.",
+      "is": "record",
+      "see": [["letter-1879-patent", "The Patent Office, 1879"]]
+     }
+    ],
+    [
+     {
+      "say": "Cyrus and Demelza were married in October.",
+      "is": "account",
+      "by": "A family account"
+     },
+     {
+      "say": "She kept the bucket.",
+      "is": "account",
+      "by": "A family account"
+     }
+    ]
+   ],
+   "details": [
+    {
+     "after": "The Office wrote back that the box held ashes, part of a hinge and a portion of a hat.",
+     "cut": {
+      "record": "letter-1879-patent",
+      "box": [0.0785, 0.3915, 0.8795, 0.5151],
+      "reads": "The box which accompanies it, and which is marked “Model,” contains ashes, part of a hinge, and what the Examiner believes to be a portion of a hat."
+     },
+     "note": "The Office, 4 June 1879."
+    },
+    {
+     "after": "It would print the drawing with the two words that it used for an invention that came without a model.",
+     "cut": {
+      "record": "patent-1879-lamp",
+      "box": [0.05, 0.035, 0.95, 0.32],
+      "reads": "C. Candlemoss. Self-Extinguishing Lamp. (No Model.)"
+     },
+     "note": "The head of the drawing."
+    }
    ]
   },
   {
@@ -127,30 +612,6 @@
       "say": "The family has always said so.",
       "is": "account",
       "by": "A family account"
-     }
-    ]
-   ]
-  },
-  {
-   "title": "One couple, two lines",
-   "when": "1775 to 1859",
-   "focus": "zebulon-thimblewick",
-   "paragraphs": [
-    [
-     {
-      "say": "[zebulon-thimblewick|Zebulon Thimblewick] and [experience-buttonwillow|Experience Buttonwillow] stand in the tree twice.",
-      "is": "note"
-     },
-     {
-      "say": "Their son [bartimaeus-thimblewick|Bartimaeus] and their daughter [verity-thimblewick|Verity] each had a child, and the two cousins, [jonah-thimblewick|Jonah] and [prudence-dumplingham|Prudence], married.",
-      "is": "account",
-      "by": "A shared tree"
-     }
-    ],
-    [
-     {
-      "say": "They are counted once.",
-      "is": "note"
      }
     ]
    ]
@@ -198,7 +659,17 @@
       "is": "note"
      },
      {
-      "say": "Some of it will turn out to be wrong.",
+      "say": "Some of them will turn out to be wrong.",
+      "is": "note"
+     }
+    ],
+    [
+     {
+      "say": "In this family no link is real, because the people never lived.",
+      "is": "note"
+     },
+     {
+      "say": "In yours each one would be.",
       "is": "note"
      }
     ]

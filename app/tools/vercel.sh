@@ -22,7 +22,7 @@ cp -L dist/data.json "$new/public/data.json"
 (cd dist && find . -mindepth 1 -maxdepth 1 ! -name data.json ! -name img ! -name '.*' -exec cp -RL {} "$new/public/" \;)
 
 python3 - "$new" dist/img <<'PY'
-import base64, json, os, shutil, sys
+import json, os, shutil, subprocess, sys
 new, img = sys.argv[1:]
 pub = os.path.join(new, "public")
 read = lambda *p: open(os.path.join(*p), encoding="utf-8").read()
@@ -30,9 +30,10 @@ stop = lambda text: sys.exit("Stopped, nothing changed: " + text)
 
 page = os.path.join(new, "signin.js")
 text = read(page)
-if text.count("__FONT__") != 1: stop("signin.js has no single place for the font")
-with open(os.path.join(pub, "fonts/instrument-serif.woff2"), "rb") as f:
-    text = text.replace("__FONT__", base64.b64encode(f.read()).decode())
+if text.count('"__SCRIPT__"') != 1: stop("signin.js has no single place for its script")
+moving = subprocess.run(["node_modules/.bin/esbuild", "tools/vercel/door.js", "--minify", "--target=es2020"], check=True, capture_output=True, text=True).stdout.strip()
+if "</script" in moving.lower(): stop("door.js would end its own script tag")
+text = text.replace('"__SCRIPT__"', json.dumps(moving))
 with open(page, "w", encoding="utf-8") as f: f.write(text)
 
 data = json.loads(read(pub, "data.json"))
