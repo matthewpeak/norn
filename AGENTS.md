@@ -58,7 +58,9 @@ Write each record down as you find it, in `records.json`:
 
 When the record is in, write the link down on the parent as `tie`: one sentence that says which record names it, and that record. It is what the tree shows when somebody asks how this is known.
 
-Done, for each person, when their link has a record or the note says where you looked. Stop where records stop, and report how far each of the four lines is proven.
+When the grandparents are in, read [docs/RESEARCH.md](docs/RESEARCH.md): the rounds to go in, how to split the lines among helpers, where to look beyond the big sites, what to do with a stuck line or a story that the family tells.
+
+Done, for each person, when their link has a record or `family/SEARCH.md` says where you looked. Stop where records stop, and report how far each of the four lines is proven.
 
 ### 4. How sure is sure
 

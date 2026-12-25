@@ -46,7 +46,7 @@ Then open http://localhost:4321.
 
 > Read AGENTS.md, then help me make this tree for my own family.
 
-It will ask who you are and what you have, set up your family, look for records with you, and check its work. Bring what is at hand: a GEDCOM file from a genealogy site, scans, old letters, what your grandmother said.
+It will ask who you are and what you have, set up your family, look for records with you, and check its work. [docs/RESEARCH.md](docs/RESEARCH.md) is how it searches: line by line, then wider, into newspapers, courts, land and war papers, and the stories your family tells. Bring what is at hand: a GEDCOM file from a genealogy site, scans, old letters, what your grandmother said.
 
 **By hand.** `npm run new` makes an empty `family/` folder. If you have a GEDCOM file, put it there as `tree.ged`. Then fill in the files as [docs/FORMAT.md](docs/FORMAT.md) describes, with `demo/` as the example, and run:
 
