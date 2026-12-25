@@ -250,12 +250,14 @@ const lying = `
   // What leads on beyond the braid runs out over the edge of the page, always faster, and draws together
   // behind the ribbon it comes from.
   vec3 beyond(vec3 end,vec2 at,vec2 tip,float e){
-    vec2 d=(at-tip)*there1.z*look.z,k=vec2(1.+4.*e*e,1.-.9*e);
-    return end+vec3(d*(opening.w>.5?k.yx:k),0.);
+    vec2 d=(at-tip)*there1.z*look.z;
+    if(opening.w>.5)d=d.yx;
+    d*=vec2(1.+4.*e*e,(1.-.6*e)*smoothstep(0.,150.,abs(d.x)));
+    return end+vec3(opening.w>.5?d.yx:d,0.);
   }
   // Where the braid ends and a thread leads on, both sides of that place change in the same way: how much
   // of the braid's silk there is. tip: s along the last thread that lies in the braid, or 1 elsewhere.
-  float taken(float e,float tip){return smoothstep(.3,.9,e)*mix(smoothstep(0.,.45,tip),1.,smoothstep(.5,.92,e));}
+  float taken(float e,float tip){return smoothstep(.3,.9,e)*mix(smoothstep(0.,.45,tip),1.,smoothstep(.4,.8,e));}
   // Light runs from the chosen person to the start.
   float beat(float run){float x=(run-pulse.x)/pulse.y;return pulse.z*exp(-x*x)*(x<0.?1.:exp(-x*.4));}`
 const silken = `
@@ -283,10 +285,10 @@ const lyingBody = [
     Spine q=ribbon(w0.y,on1?mix(w1.x,w1.y,s):1.);
     Point b=on(q,w0.z+y*w0.w,0.,kin),far=on(q,w0.z+w0.w,0.,kin);
     vec3 a=vec3(p.xy*look.z+look.xy,p.z),z=b.p;
-    float gone=on1?1.:1.-smoothstep(.3,.75,e);
+    float gone=on1?1.:1.-smoothstep(.2,.55,e);
     vec3 m1=on(q,w0.z,0.,kin).p;
     if(!on1){z=beyond(m1,p.xy,w1.xy,e);half1*=gone;}
-    else if(w0.x>1.1&&k.y>0.)z=mix(m1,z,mix(smoothstep(0.,.4,s),1.,smoothstep(.5,.92,e)));
+    else if(w0.x>1.1&&k.y>0.)z=mix(m1,z,mix(smoothstep(0.,.4,s),1.,smoothstep(.4,.8,e)));
     // Both ways round are the same silk, and it takes the shorter.
     a.xy+=half1*y*(dot(half1,far.p.xy-q.p.xy)<0.?-1.:1.);
     int f=int(abs(k.y)-1.+.01)*3;
@@ -307,7 +309,9 @@ const lyingBody = [
       w=mix(paper,mix(w,vec3(1.),.3*g.x*(1.-g.w)+.3*g.y),.8*mix(.16,1.,bright)*(1.-.86*dim));
     }
     // The film between the fibers ends before they do.
-    c=vec4(mix(x,w,on1?e:0.)*gone*(1.-smoothstep(0.,.75,e)*smoothstep(.05,.6,q.end)),1.);
+    float film=gone*(1.-smoothstep(0.,.75,e)*smoothstep(.05,.6,q.end));
+    x=mix(x,w,on1?e:0.);
+    c=vec4(day<.5?x*film:mix(vec3(.947,.939,.913),x,film),1.);
     if(gone<.02){gl_Position=vec4(2.,2.,2.,1.);return;}
     vec3 r=mix(a,brought(z),e);
     gl_Position=onPage(vec3(r.xy,r.z-1.5));
@@ -363,6 +367,8 @@ const lyingFibers = [
     float tip=k.y<0.?smoothstep(feel.z*.35,.35+feel.z*.4,s):1.;
     float there=mix(day<.5?.045:.10,1.,max(mood.x,hushed))*(1.-.94*mood.y);
     float gone=1.-taken(e,on1?(w0.x>1.1&&k.y>0.?s:1.):0.);
+    // The farther beyond, the sooner it is gone.
+    if(!on1)gone*=1.-smoothstep(.3,.66,e)*smoothstep(0.,90.,distance(p.xy,w1.xy)*there1.z*look.z);
     c=vec4(lit,cover1)*known*stays*tip*there*gone;
     float wide=own.w*.5*pixel*pow(look.z,.8)*mix(1.,1.25,mix(nn.z,o.rTo,s)-1.),real=max(wide,.5);
     c*=wide/real;
@@ -431,7 +437,7 @@ const weft = [
       lit=mix(dye,mix(ink[f+2],vec3(1.),.6),shine)*cover1;
     }
     float ends=fract(feel.y*1.7),stop=.4+.6*ends*ends*ends;
-    c=vec4(lit,cover1)*(1.-smoothstep(stop-.38,stop,q.end*e))*smoothstep(-.03,.03,m.x-feel.w)*smoothstep(0.,.55,e)*(w0.x>1.1?mix(smoothstep(0.,.45,s),1.,smoothstep(.5,.92,e)):1.);
+    c=vec4(lit,cover1)*(1.-smoothstep(stop-.38,stop,q.end*e))*smoothstep(-.03,.03,m.x-feel.w)*smoothstep(0.,.55,e)*(w0.x>1.1?mix(smoothstep(0.,.45,s),1.,smoothstep(.4,.8,e)):1.);
     float thick=2.*scale*mix(nn.z,o.rTo,s)*look.z/w0.w,over=mix(thick,q.w*there1.z,e); // how wide the lane is by now
     float wide=own.w*fine*.5*(.62+.5*clamp(q.w/24.,0.,1.3))*pixel*pow(there1.z,.7)*(1.+.7*(nearness(a.p.z)-.5));
     float real=max(wide,.5);

@@ -613,6 +613,10 @@ body {
 #family-tree .ft-demo .lines button {
   min-height: 40px;
 }
+#family-tree .ft-demo .lines button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
 
 /* Side panel */
 #family-tree aside {

@@ -164,7 +164,7 @@ export function mountFar(host, options) {
         lines = plan.small && plan.down && gen > 1 ? halves(p.short) : [p.short],
         // Four grandparents in a row on a phone have room for their names and no more.
         under = [plan.small && plan.down && !told ? (gen === 2 ? "" : p.years.split(" – ")[0]) : p.years, told && id !== root ? p.relation : ""].filter(Boolean)
-      marks.set(key, (m = { size, small, lines, under, w: Math.max(...lines.map((t) => width(t, size)), ...under.map((t) => width(t, small, false))) + 2, h: lines.length * size * 1.2 + under.length * small * 1.32 }))
+      marks.set(key, (m = { size, small, lines, under, w: Math.max(...lines.map((t) => width(t, size)), ...under.map((t) => width(t, small, false) + 0.012 * small * t.length)) + 3, h: lines.length * size * 1.2 + under.length * small * 1.32 }))
     }
     return m
   }
@@ -202,7 +202,7 @@ export function mountFar(host, options) {
       for (const side of old && sides.includes(old) ? [old, ...sides] : sides) {
         let [dx, dy] = spots[side]
         // A name near the edge of the page moves in until it is whole.
-        const l = bound(x + dx, 4, Math.max(4, W - m.w - 4)),
+        const l = bound(x + dx, 4, Math.max(4, W - m.w - 6)),
           t = bound(y + dy, 2, Math.max(2, H - m.h - 2))
         if (Math.abs(l - x - dx) > (must ? 400 : m.w * 0.62) || Math.abs(t - y - dy) > (must ? 200 : 10)) continue
         if (boxes.some((b) => l < b[2] + AIR && l + m.w > b[0] - AIR && t < b[3] + 3 && t + m.h > b[1] - 3)) continue
@@ -375,6 +375,17 @@ export function mountFar(host, options) {
     }
     return best
   }
+  // On the way the names can be pressed as well.
+  stage.addEventListener("pointerdown", (e) => {
+    if (!trip?.names || e.button) return
+    const [x, y] = [e.clientX, e.clientY],
+      hit = trip.names.find(({ id, name }) => {
+        if (id === trip.id && trip.way > 0) return false
+        const b = name.getBoundingClientRect()
+        return +getComputedStyle(name).opacity > 0.4 && x > b.left - 6 && x < b.right + 6 && y > b.top - 6 && y < b.bottom + 6
+      })
+    if (hit) options.onChoose?.(hit.id)
+  })
   stage.addEventListener("pointermove", (e) => {
     const box = stage.getBoundingClientRect(),
       [x, y] = [e.clientX - box.left, e.clientY - box.top]
@@ -457,7 +468,7 @@ export function mountFar(host, options) {
       if (trip.t === (trip.way > 0 ? 1 : 0)) arrive()
       return
     }
-    trip.v += ((trip.way > 0 ? 1 : -BACK) - trip.v) * (1 - Math.exp(-gap / 60))
+    trip.v += ((trip.way > 0 ? 1 : -BACK) * (trip.then ? 1.9 : 1) - trip.v) * (1 - Math.exp(-gap / 60))
     trip.t = bound(trip.t + (trip.v * gap) / 1000, 0, END)
     // It waits just before the braid takes over until that one can be drawn.
     if (trip.way > 0 && !trip.able) trip.t = Math.min(trip.t, OVER[0] - 0.02)
@@ -488,7 +499,8 @@ export function mountFar(host, options) {
         y = between(a[1], n.at[1], e),
         k = n.far ? between(n.far.k, 1, e) : 1,
         // A name that was there from the start keeps its middle over its place on the way.
-        l = n.far ? x + between(n.far.x, n.dx + n.w / 2, e) - (k * n.w) / 2 : x + n.dx,
+        at = n.far ? x + between(n.far.x, n.dx + n.w / 2, e) - (k * n.w) / 2 : x + n.dx,
+        l = n.id === id ? Math.min(at, W - k * n.w - 6) : at, // the chosen name never leaves the page
         o = n.far ? y + between(n.far.y, n.dy, e) : y + n.dy,
         // Only the chosen name passes over its silk to the other side in full light.
         there1 = !n.far ? soft((e - 0.5) / 0.45) : n.id === id || n.dy > 0 === n.far.y > 0 ? 1 : 1 - 0.85 * Math.sin(Math.PI * e)
@@ -499,7 +511,7 @@ export function mountFar(host, options) {
     }
   }
   function arrive() {
-    const { way, cams, names = [], silk: ribbons } = trip
+    const { way, cams, names = [], silk: ribbons, then } = trip
     trip = null
     stage.style.opacity = list.style.opacity = ""
     if (ribbons) ribbons.style.opacity = ""
@@ -510,7 +522,7 @@ export function mountFar(host, options) {
     if (way < 0) {
       pad.set({ ...(cams?.[0] || { x: 0, y: 0, k: 1 }) })
       options.onHides?.()
-      options.onThere?.()
+      if (!then) options.onThere?.()
       fresh = 0
       refresh()
     } else {
@@ -520,6 +532,13 @@ export function mountFar(host, options) {
       pad.set(cam)
       options.onHides?.()
     }
+    then?.(way < 0)
+  }
+  // Someone else is wanted: to the nearer end of the way first, faster, and then on to them.
+  function hurry(then) {
+    trip.then = then
+    trip.way = trip.t < 0.5 ? -1 : 1
+    queue()
   }
   let asked = 0
   async function go(coming, meet, ms = 1) {
@@ -528,6 +547,7 @@ export function mountFar(host, options) {
     if (trip && (coming || !trip.d || trip.id === meet?.id)) {
       // Turned round on the way.
       trip.way = coming ? -1 : 1
+      trip.then = null
       return queue()
     }
     if (coming) {
@@ -552,6 +572,7 @@ export function mountFar(host, options) {
       trip = { way }
       return arrive()
     }
+    if (coming) braid?.unpoint() // or only the line of the name with the focus would be bright
     const id = meet && plan.places.has(meet.id) ? meet.id : root,
       d = still() || !braid ? null : planDive({ plan, kin, chosen: id, silk: braid.lanes(), lines }),
       ribbons = host.querySelector(".br-silk")
@@ -666,6 +687,11 @@ export function mountFar(host, options) {
     // Whether nothing of the braid can be seen, so that it need not be drawn.
     hides: () => on && (trip ? !!trip.d && trip.t < OVER[0] - WARM : true),
     flying: () => !!trip,
+    // Whom the braid at the other end of the way is around, while it is being shown.
+    about: () => trip?.id ?? null,
+    hurry,
+    // Resolves when the first picture can be shown at once.
+    prepare: () => silk.ready().then(() => prepare(() => !dead)),
     // Where someone stands on the page, and how the way to them is getting on.
     spot: (id) => (plan?.places.has(id) ? seenAt(cam, place(id)) : null),
     trip: () => trip,

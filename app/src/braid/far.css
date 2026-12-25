@@ -81,9 +81,9 @@
   background: none;
   pointer-events: none;
 }
-.flying > .far { pointer-events: none; }
 #family-tree .flying .br-people .br-name,
 #family-tree .flying .br-path .br-name,
+#family-tree .flying .far-people .far-name,
 .flying .br-point { transition: none; pointer-events: none; }
 .br > :is(.br-heads, .br-strip) { transition: opacity 0.22s ease-out; }
 .flying > .br > :is(.br-heads, .br-strip) { opacity: 0; }
@@ -105,7 +105,7 @@
   text-underline-offset: 6px;
   text-decoration-thickness: 2px;
 }
-#family-tree :is([data-form="phone"], [data-form="short"]) .reach span { display: none; }
+#family-tree :is([data-form="phone"], [data-form="short"], [data-form="upright"]) .reach span { display: none; }
 #family-tree .ft-demo:is([data-form="phone"], [data-form="short"]) .reach button { min-width: 40px; padding: 0 0.4em; }
 @media (prefers-reduced-motion: reduce) {
   .far-person { transition: none; }

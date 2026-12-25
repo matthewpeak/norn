@@ -397,10 +397,13 @@ function start(J) {
     const s = el($(".fan-key"), "span", "", k)
     s.style.setProperty("--tone", v.color)
   }
-  // When the Braid is what will be seen first, the opening screen stays until it can be drawn.
-  if (!braidFirst()) return open(odd)
-  $(".mount").hidden = true
-  learnBraid().then(() => open(odd))
+  // When the Braid is what will be seen first, or all threads, the opening screen stays until it can
+  // be drawn.
+  const first = firstOf()
+  if (!first) return open(odd)
+  if (first === "threads") plantFar()
+  $(".mount").hidden = first === "braid"
+  Promise.race(first === "braid" ? [learnBraid()] : [far?.prepare(), new Promise((go) => setTimeout(go, 6000))]).then(() => open(odd))
 }
 function open(odd) {
   wire()
@@ -459,19 +462,21 @@ function learnAhead() {
   listen(true)
   setTimeout(look, 2700)
 }
-// Whether the page opens on the Braid itself. route() below goes by the same rules.
-function braidFirst() {
+// Whether the page opens on the Braid itself, "braid", or on every line, "threads". route() below goes
+// by the same rules.
+function firstOf() {
   const [low] = decodeURIComponent(location.hash.slice(1)).toLowerCase().split("="),
-    known = reloaded() ? null : { fan: false, threads: false, braid: true, current: true, lifetimes: true }[low]
+    known = reloaded() ? null : { fan: false, threads: "threads", braid: "braid", current: "braid", lifetimes: "braid" }[low]
   if (low === "record" || low === "docs" || SCREENS.some((s) => s !== "Tree" && s.toLowerCase() === low)) return false
-  return known ?? (state.layout === "Current" && !state.far)
+  return known ?? (state.layout === "Current" && (state.far ? "threads" : "braid"))
 }
 // Wherever the Braid comes from, nobody sees its names without its silk: until it can be drawn, the
-// view before it stays, or else the opening screen stands in its place.
+// view before it stays, or else the opening screen stands in its place. On the dive the far picture
+// waits for it by itself, and the names are there from the start.
 function awaitBraid(seen) {
   const host = $(".mount"),
     waits = seen && !able()
-  host.classList.toggle("learning", waits)
+  host.classList.toggle("learning", waits && !far?.flying())
   if (!waits) return
   learnBraid().then(() => {
     if (!able() || !host.classList.contains("learning")) return
@@ -748,18 +753,26 @@ function drawTree(ms) {
   // The braid is there already when the far picture gives way to it, and stays until that one has come.
   const out = showing && state.far
   // On the way out it stays as it was, and is brought up to date once nobody sees it.
-  const leaves = out && current && ms && (!afar || far?.flying())
-  if (showing && (!out || current) && !leaves) {
+  const leaves = out && current && ms && (!afar || far?.flying()),
+    // Someone else is wanted while the way to one person, or from them, is still being shown. It is
+    // hurried to its nearer end and goes on from there.
+    another = showing && !out && far?.flying() && far.about() != null && far.about() !== (options().selectedId ?? view.root)
+  if (showing && (!out || current) && !leaves && !another) {
     if (!current) plantCurrent()
     else current.update({ ...options(), seek }, state.motion && !out && !afar ? ms : 0)
   }
-  awaitBraid(showing && !out)
   if (out && !far) plantFar()
   if (showing) far?.update(farOptions())
-  if (showing && out !== afar) {
+  if (another)
+    far.hurry((still) => {
+      afar = still
+      drawTree(900)
+    })
+  else if (showing && out !== afar) {
     afar = out
     far?.go(out, meetingPlace(), ms)
   }
+  awaitBraid(showing && !out)
   current?.cover(!!reading || !!far?.hides())
   far?.cover(!showing)
   if (fanning && !fan) fan = mountBySlot(mountFan, $(".fanstage"), model, fanCalls, lightAt)
@@ -1121,7 +1134,11 @@ function draw(ms = 700) {
   setText($(".configure output"), String(state.labelCount))
   all(".views button").forEach((b) => (b.textContent === state.screen ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")))
   layoutTabs()
-  all(".lines button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.of === ctx.branch)))
+  // A line none of the group belongs to would leave nothing to see, here or in any other view.
+  all(".lines button").forEach((b) => {
+    b.setAttribute("aria-pressed", String(+b.dataset.of === ctx.branch))
+    b.disabled = !!ctx.group && !ctx.group.spots.some((n) => model.get(n).branch === +b.dataset.of)
+  })
   if (question) question.node.hidden = !tree || !!reading || !!state.details || state.trace || playing
   const g = ctx.group
   setText($(".counts"), scoped.count)
@@ -1142,8 +1159,8 @@ function draw(ms = 700) {
   // The message about someone outside the group has its own button, and one is enough.
   $(".groupoff").hidden = !!back || (tree && !reading && !!g && (state.details === true || state.trace) && !!scoped.path && !scoped.path.has(ctx.id))
   drawPanel()
-  notice()
   drawTree(ms)
+  notice() // it goes by who is in the picture now
   drawViews()
   band()
   playback()
@@ -1151,7 +1168,9 @@ function draw(ms = 700) {
 // The Braid shows a part of the tree at a time, Fan all of it.
 function firstInPicture() {
   const seen = state.layout === "Current" && !state.far && current?.people?.()
-  return seen?.length ? Math.min(...seen.map(lightAt)) : scoped.begins
+  if (seen?.length) return Math.min(...seen.map(lightAt))
+  if (state.layout !== "Fan" || state.gens > 15) return scoped.begins
+  return Math.min(...[...(scoped.shown || model.people.keys())].filter((n) => view.depth(n) < state.gens).map(lightAt))
 }
 // One quiet line where the picture leaves room, for somebody who has not met the groups yet.
 let offered

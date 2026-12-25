@@ -1428,6 +1428,7 @@ export function mountBraid(host, options) {
     // For the way to the whole family and back: whom the picture is around, the silk, and every name
     // with the place it has.
     around: () => now?.chosen ?? root,
+    unpoint: () => pointAt(null),
     lanes: () => (now?.kind === "lives" ? null : (silk.lanes?.() ?? null)),
     names: () => [...labels.values()].filter((L) => !L.going && !L.li.classList.contains("later")).map((L) => ({ id: L.id, name: L.name, point: L.point, x: L.goal[0], y: L.goal[1], dx: L.to.x, dy: L.to.y, w: L.box.b.w, size: L.size })),
     place(to) {

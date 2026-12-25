@@ -41,12 +41,13 @@ export function planDive({ plan, kin, chosen, silk, lines }) {
     who = here(chosen)
 
   // When each sets off: the chosen person first, then outward, one generation after the other. The way
-  // back to the start goes before them, so it never leaves the page.
+  // back to the start goes before them, so that it is hardly ever off the page, and all of it at once:
+  // seen this close its places are far apart, and a small difference in time would bend it into a hook.
   const child = new Map(silk.lanes.map((l) => [l.person, l.child])),
     late = new Map(),
     chain = [who]
   while (child.get(chain.at(-1)) != null) chain.push(child.get(chain.at(-1)))
-  const queue = chain.map((id, i) => (late.set(id, OPENS - (i * (OPENS - 0.03)) / Math.max(1, chain.length - 1)), id))
+  const queue = chain.map((id, i) => (late.set(id, i ? 0.05 : OPENS), id))
   for (const id of queue)
     for (const next of behind.get(id) || [])
       if (!late.has(next)) {
@@ -82,9 +83,10 @@ export function planDive({ plan, kin, chosen, silk, lines }) {
       then = OPENS
     for (let j = tip; j < ids.length; ) {
       const lane = of.get(ids[j])?.find((l) => l.line === line),
-        // The way back leaves people out who are here. Their cords share the one stretch there.
+        // The way back leaves people out who are here. Their cords share the one stretch there. The one
+        // cord that ends at the start lies on the first stretch as well, so it comes undone and is not lost.
         till = lane ? ids.indexOf(here(lane.child), j + 1) : -1,
-        n = till < 0 ? 1 : till - j,
+        n = till < 0 ? 1 : till - j + (till === ids.length - 1 ? 1 : 0),
         [a, b] = lane ? [late.get(ids[j]) ?? OPENS, late.get(lane.child) ?? OPENS] : [then, then],
         full = lane ? (j === tip ? 1 : lane.end) : 0,
         parts = []
