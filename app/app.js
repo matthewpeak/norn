@@ -2139,6 +2139,7 @@ function wire() {
     if (state.screen === "Tree" && !reading) all()
     else go("Tree", all)
     backToTree()
+    readdress()
   }
   $(".scope").onclick = openGroups
   $(".groupname").onclick = () => (state.left && !ctx.group ? backToGroup() : openGroups())
@@ -2146,6 +2147,7 @@ function wire() {
   $(".trace").onclick = () => {
     if (state.layout === "Fan") return state.trace ? backToTree() : traceInCurrent()
     halt()
+    if (state.far) trail.leave("#braid") // so Back leads to all threads again
     Object.assign(state, { details: false, trace: !state.trace, far: false })
     change(920)
   }

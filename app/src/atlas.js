@@ -1433,13 +1433,14 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
   function plan(inPieces) {
     later = []
     const k = alone && !wide && !s.playing
-    const fixed = [
+    const fixed = foot.lines || [
         { x: 0, y: foot.y - 8, w: Math.min(foot.right + 20, w * 0.9), h: h },
         { x: foot.tools, y: 0, w: w, h: foot.under },
         { x: 0, y: 0, w: foot.scopes, h: foot.top - 8 },
         { x: w - 190, y: h - 92, w: 190, h: 92 },
       ],
-      soft = []
+      // Between the lines of the words only where nothing else is free.
+      soft = foot.lines ? Array(4).fill({ x: 0, y: foot.y, w: foot.right, h: h }) : []
     const strew = (leg, from, to, by, size) => {
       const q = shape(leg)
       if (q) for (let t = from; t <= to; t += by) along(q, t), soft.push({ x: px - size, y: py - size, w: size * 2, h: size * 2 })
@@ -2152,6 +2153,20 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     queue()
     if (areas.length && !stamped) early ||= setTimeout(() => (window.requestIdleCallback || setTimeout)(stampNames), 900)
   }
+  // On a low page the journey stands close beside the words. There a name keeps off each line of them,
+  // and even more off the controls, which would hide it.
+  const spanOf = (e) => ({ x: e.offsetLeft, y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight })
+  function linesOf(box) {
+    const from = host.getBoundingClientRect(),
+      range = document.createRange()
+    return [...box.querySelectorAll("*")]
+      .filter((e) => e.offsetHeight && [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()))
+      .map((e) => {
+        if (e.localName !== "button") range.selectNodeContents(e)
+        const r = (e.localName === "button" ? e : range).getBoundingClientRect()
+        return { x: r.left - from.left, y: r.top - from.top, w: r.width, h: r.height }
+      })
+  }
   // Where the words end and the clear part of the frame begins. Read here, never while drawing.
   let footed = ""
   let foot = { y: 0, top: 0, right: 0, tools: 0, under: 0, scopes: 0 }
@@ -2161,7 +2176,7 @@ export function mountAtlas(host, { THREE, land, onSelect, onOpen, onPlace, onSco
     sample()
     // With a profile open on a phone the words are put away and the whole strip is clear.
     const words = info.box.offsetHeight > 0
-    foot = { y: words ? info.box.offsetTop : h - 6, top: scopes.offsetTop + scopes.offsetHeight + 6, right: info.box.offsetLeft + info.box.offsetWidth, scopes: scopes.offsetLeft + scopes.offsetWidth + 12, tools: zoom.offsetLeft - 4, under: zoom.offsetTop + zoom.offsetHeight + 4 }
+    foot = { y: words ? info.box.offsetTop : h - 6, top: scopes.offsetTop + scopes.offsetHeight + 6, right: info.box.offsetLeft + info.box.offsetWidth, scopes: scopes.offsetLeft + scopes.offsetWidth + 12, tools: zoom.offsetLeft - 4, under: zoom.offsetTop + zoom.offsetHeight + 4, lines: h < 320 ? [...(words ? linesOf(info.box) : []), ...[arrows.group, scopes, zoom].map(spanOf).flatMap((r) => [r, r])] : null }
     const rise = h - foot.y + "px"
     if (rise !== footed) host.style.setProperty("--vx-foot", (footed = rise))
   }

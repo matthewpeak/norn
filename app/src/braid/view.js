@@ -71,6 +71,7 @@ export function mountBraid(host, options) {
     due = false, // the picture was changed while nobody could see it
     sized = ""
   let now = null, // the present picture: see compose()
+    came = 0, // and when it came. A click that began before then was meant for what stood there before.
     flow = null, // { done, ms }: names on their way to it, by the time between two drawings, as the silk
     pointed = null,
     cam = { x: 0, y: 0, k: 1 }
@@ -153,11 +154,11 @@ export function mountBraid(host, options) {
     const says = count + " further back",
       long = "  ·  " + says,
       full = width(b.years, small, false) + width(long, small, false)
-    if (b.years && !b.row && b.dates.length === 1 && left + full < W - 6) return { ...b, more: long, rest: Math.max(b.rest, Math.ceil(full)) }
+    if (b.years && !b.row && !b.told && b.dates.length === 1 && left + full < W - 6) return { ...b, more: long, rest: Math.max(b.rest, Math.ceil(full)) }
     const beside = b.row && s.inline ? b.w + b.size * 0.6 : 0, // where a row has its years
       text = left + beside + width(says, small, false) < W - 6 ? says : count + " more",
       wide = width(text, small, false)
-    if (b.years || beside) return { ...b, years: text, dates: [text], run: Math.ceil(b.w + b.size * 0.6 + wide), rest: Math.max(b.w, Math.ceil(wide)) }
+    if ((b.years && !b.told) || beside) return { ...b, years: text, dates: [text], run: Math.ceil(b.w + b.size * 0.6 + wide), rest: Math.max(b.w, Math.ceil(wide)) }
     return { ...b, row: false, more: text, h: b.h + Math.round(small * 1.32), rest: Math.max(b.rest, Math.ceil(wide)) }
   }
   // The picture as plan.js gives it, with a block of words for everyone it leaves room for.
@@ -193,14 +194,14 @@ export function mountBraid(host, options) {
         const inner = block(wordsOf(kin.person(p.id), names), { small: s.small, side, ...sizeOf(p), room: W * 0.36, two: rows.filter((g) => g === p.gen).length > 1 }),
           x = side === "right" ? p.x - room.x0 - inner.rest : p.x - room.x1,
           y = -inner.size * 0.62
-        if (open(p.x + x, p.y + y, inner.rest, inner.h, { labels: out.filter((q) => q !== L), edges: picture.edges }, 3)) Object.assign(L, { b: { ...inner, w: inner.rest }, x, y, align: side === "right" ? "end" : "start" })
+        if (p.x + x > 3 && p.x + x + inner.rest < W - 3 && open(p.x + x, p.y + y, inner.rest, inner.h, { labels: out.filter((q) => q !== L), edges: picture.edges }, 3)) Object.assign(L, { b: { ...inner, w: inner.rest }, x, y, align: side === "right" ? "end" : "start" })
       }
     }
     unclash(out, (L, more, side, room) => {
       const plainly = block(L.words, { small: L.small, side, room: room.x1 - room.x0, ...L.set, ...more }),
         b = counted(plainly, L.count || !L.p.count ? 0 : L.p.count, L.small, s, L.p.x + seat(plainly, side, L.p, room).x, side)
       return { b, ...seat(b, side, L.p, room), side }
-    }, picture.crowded ? picture.edges : [], picture.crowded || 1)
+    }, picture.crowded ? picture.edges : [], picture.crowded || 1, picture.corner)
     return { ...picture, points: new Map(picture.people.map((p) => [p.id, p])), ids: picture.people.map((p) => p.id), labels: out, s }
   }
   // In a deep picture names stand close. One that meets another, or the edge of the page, tries a
@@ -208,16 +209,19 @@ export function mountBraid(host, options) {
   const reach = (b) => (b.row ? (b.years ? b.run : b.w) : b.rest)
   // Where a name with all that stands under it begins: years can be wider than the name they are centered under.
   const edge = (n) => n.p.x + n.x - (n.align === "center" && !n.b.row ? Math.max(0, n.b.rest - n.b.w) / 2 : 0)
-  function unclash(all, redo, edges, top) {
+  function unclash(all, redo, edges, top, corner = { w: 0, h: 0 }) {
     const hits = (L, at = L) => {
       const l = edge({ ...at, p: L.p }),
         t = L.p.y + at.y,
         wide = reach(at.b)
-      if (l < 3 || t < top || l + wide > W - 3 || t + at.b.h > H - 1) return "page"
+      if (l < 3 || t < top || l + wide > W - 3 || t + at.b.h > H - 3 || (l < corner.w && t < corner.h)) return "page"
+      // In a group a name may not stand on somebody else's light: a press there would mean them.
+      if (edges.length && all.some((q) => q !== L && q.p.x > l - 3 && q.p.x < l + wide + 3 && q.p.y > t - 2 && q.p.y < t + at.b.h + 2)) return "name"
       if (all.some((q) => q !== L && edge(q) < l + wide + 5 && edge(q) + reach(q.b) + 5 > l && !q.mute && q.p.y + q.y < t + at.b.h - 1 && q.p.y + q.y + q.b.h - 1 > t)) return "name"
       return open(l, t, wide, at.b.h, { labels: [], edges }, 1) ? "" : "silk"
     }
-    for (const L of [...all]) {
+    // The chosen one once more at the end, when others may have made way.
+    for (const L of [...all, ...all.filter((q) => q.p.chosen)]) {
       if (!hits(L)) continue
       let found = false
       const { room, side } = L.p,
@@ -225,6 +229,21 @@ export function mountBraid(host, options) {
         over = { x0: room.x0, x1: room.x1, y0: 2 * L.p.y - room.y1, y1: 2 * L.p.y - room.y0 },
         other = side === "above" ? "below" : "above",
         ways = turned ? [[{ plain: true }, side, room], [{}, other, over], [{ plain: true }, other, over], [{ plain: true, two: true }, side, room], [{ plain: true, two: true }, other, over]] : [[{ two: true }, side, room], [{ two: true, size: L.b.size * bound((room.x1 - room.x0) / L.b.rest, 0.72, 0.9) }, side, room], [{ plain: true }, side, room], [{ two: true, plain: true }, side, room]]
+      // The chosen one keeps their years.
+      if (L.b.told && L.words.years && L.b.lines.length === 1) ways.splice(turned ? 0 : 1, 0, [{ plain: true, aside: true }, side, room], [{ plain: true, aside: true, size: L.b.size * 0.92 }, side, room])
+      // A relationship on two lines may have room for one a little further out.
+      if (L.set.two && L.b.told && L.b.ties.length > 1) ways.unshift([{}, side, { ...room, x0: room.x0 - 34, x1: room.x1 + 34 }])
+      // Past the words in the corner. And the chosen one, who is always named, a little smaller and with less said.
+      if (turned && corner.w) ways.push([{}, side, { ...room, x0: corner.w + 5, x1: Math.max(room.x1, corner.w + 5 + L.b.w) }], [{ plain: true }, side, { ...room, x0: corner.w + 5, x1: Math.max(room.x1, corner.w + 5 + L.b.w) }])
+      if (L.p.chosen) {
+        const bare = { told: false, sure: false, plain: true },
+          back = { ...room, x0: L.p.x - 160, x1: L.p.x + 8 } // over the silk it comes from, which lies lower
+        ways.push([{ ...bare, plain: false }, side, room], [bare, side, room])
+        if (turned) for (const k of [1, 0.8]) for (const x of [0, 15]) ways.push([{ ...bare, size: L.b.size * k }, side, { ...back, x1: back.x1 + x }])
+        ways.push([{ ...bare, size: L.b.size * 0.8 }, side, { ...room, x0: room.x0 - 30, x1: room.x1 + 30 }])
+      }
+      // Before a name lies on another, the relationship waits until someone points at it.
+      if (L.b.told) ways.push([{ told: false, sure: false }, side, room], [{ told: false, sure: false, plain: true }, side, room])
       for (const [more, where, place] of ways) {
         const at = redo(L, more, where, place)
         if (hits(L, at)) continue
@@ -468,6 +487,12 @@ export function mountBraid(host, options) {
       p.quiet = !(member(p.id) || p.id === root || p.count || p.id === id)
     }
     picture.crowded = 1
+    // What stands in the upper left corner about the chosen one.
+    if (id != null && !base && !down) {
+      const p = kin.person(id),
+        size = s.small + 1.5
+      picture.corner = { w: s.pad + (p.living ? 0 : width([s.form === "short" && p.relation, SURE[p.sure]].filter(Boolean).join("  ·  "), size, false) + 26) + width("Profile", size) + 8, h: s.bar - 6 }
+    }
     const out = dress(s, picture, (p) => {
       if (p.gen < base) return { size: way.size, quiet: true, room: Infinity }
       const outer = !picture.edges.some((e) => e.from === p.id)
@@ -485,7 +510,8 @@ export function mountBraid(host, options) {
       wide = Math.max(...people.map((p) => width(p.short, size))),
       frame = { w: W, h: H, way: s.way, gens: people.length, left: s.pad, right: s.pad, top: s.bar, bottom: 14, row: size * 1.2 + s.small * 1.32, name: Math.min(wide * 1.05, across ? 190 : W * 0.38) },
       picture = Object.assign(planTrace(kin, { id, frame }), { crowded: s.bar - 6 }),
-      out = dress(s, picture, (p) => ({ size: size * (p.chosen ? 1.2 : 1), strong: p.chosen, told: true, inline: false }))
+      // On a phone held sideways the strip above says what the chosen one is, and needs the height.
+      out = dress(s, picture, (p) => ({ size: size * (p.chosen ? 1.2 : 1), strong: p.chosen, told: !(p.chosen && s.form === "short"), inline: false }))
     return { ...out, kind: "trace", chosen: id, silk: picture }
   }
 
@@ -740,18 +766,22 @@ export function mountBraid(host, options) {
     // A finger or a mouse is answered by onTap, and its click may land on whoever has come to stand there
     // since. On a busy page that click is late, but it still bears the time of the tap. What is left is
     // the keyboard, or a screen reader.
-    name.addEventListener("click", (e) => performance.now() - tapped.at > 500 && e.timeStamp - tapped.time > 500 && (e.stopPropagation(), press(id)))
+    name.addEventListener("click", (e) => performance.now() - tapped.at > 500 && e.timeStamp - tapped.time > 500 && e.timeStamp > came && (e.stopPropagation(), press(id)))
     return { id, li, point, name, words: "", at: null, from: null, to: null, going: false }
   }
   function write(L, n) {
     const { b } = n,
       p = kin.person(n.id),
-      key = [b.lines.join("|"), b.dates.join("|"), b.ties.join("|"), b.row, b.told, b.sure, n.align, b.size.toFixed(1), n.tab, b.more].join("~")
+      key = [b.lines.join("|"), b.after, b.dates.join("|"), b.ties.join("|"), b.row, b.told, b.sure, n.align, b.size.toFixed(1), n.tab, b.more].join("~")
     if (L.words === key) return
     L.words = key
     L.name.replaceChildren()
     const text = el(L.name, "span", "br-text")
     b.lines.forEach((t) => el(text, "span", "", t))
+    if (b.after) {
+      text.lastChild.append(" ")
+      el(text.lastChild, "span", "br-after", b.after).style.fontSize = n.small.toFixed(2) + "px"
+    }
     const small = el(L.name, "small", "")
     const years = el(small, "span", "br-years")
     const rel = el(small, "span", "br-rel")
@@ -1078,17 +1108,24 @@ export function mountBraid(host, options) {
   function pick(x, y, finger) {
     const air = finger ? 11 : 4
     let best = null,
-      near = Infinity
+      near = Infinity,
+      least = Infinity
     for (const L of labels.values()) {
       if (L.going || L.box?.mute || L.li.classList.contains("later")) continue
       const px = cam.x + cam.k * L.goal[0],
         py = cam.y + cam.k * L.goal[1],
-        l = px + L.to.x,
+        { b, align, tab } = L.box,
+        // As wide as the words are that can be seen. The relationship comes up only under a mouse.
+        wide = Math.max(!finger && L.id === pointed ? b.full : reach(b), tab ? tab + b.run - b.w : 0), // in Lifetimes the years stand in a column
+        more = b.row ? 0 : Math.max(0, wide - b.w), // what stands under the name can be wider than it
+        l = px + L.to.x - (align === "center" ? more / 2 : align === "end" ? more : 0),
         t = py + L.to.y,
-        dx = Math.max(l - x, 0, x - l - L.box.b.full),
-        dy = Math.max(t - y, 0, y - t - L.box.b.h),
+        dx = Math.max(l - x, 0, x - l - wide),
+        dy = Math.max(t - y, 0, y - t - b.h),
         d = Math.min(Math.hypot(dx, dy), Math.max(0, Math.hypot(px - x, py - y) - 6))
-      if (d < near) [near, best] = [d, L.id]
+      // Where two reach the same spot, the one whose words are nearer to it.
+      const off = Math.hypot(x - l - wide / 2, y - t - b.h / 2)
+      if (d < near || (d === near && off < least)) [near, best, least] = [d, L.id, off]
     }
     if (near <= air) return best
     const hit = silk.hit((x - cam.x) / cam.k, (y - cam.y) / cam.k, (finger ? 16 : 9) / cam.k)
@@ -1273,6 +1310,7 @@ export function mountBraid(host, options) {
     if (still()) ms = 0
     const was = now?.kind
     now = compose()
+    came = performance.now()
     const made = [W, H, state.selectedId, state.trace, state.lives, state.dates, state.link, deeper, state.members && [...state.members].join("-")].join()
     const stay = made === shown
     shown = made
@@ -1419,6 +1457,7 @@ export function mountBraid(host, options) {
     resetCamera,
     thread,
     carry,
+    pick, // whom a press there means
     turn: (dx, dy) => walk(Math.sign(dx), Math.sign(dy)),
     zoom: (factor) => pad.zoomBy(factor, 300),
     // Who is in the picture, and the years of the calendar in Lifetimes.

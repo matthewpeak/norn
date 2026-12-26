@@ -10,7 +10,8 @@ export function width(text, size, strong = true) {
   if (!table.has(key)) {
     pen ??= document.createElement("canvas").getContext("2d")
     pen.font = (strong ? 500 : 400) + ' 100px "Helvetica Neue", Arial, sans-serif'
-    table.set(key, pen.measureText(text).width / 100 - 0.01 * text.length)
+    // The figures of small words are all as wide as a 0, whatever the typeface makes of them elsewhere.
+    table.set(key, pen.measureText(strong ? text : text.replace(/\d/g, "0")).width / 100 - 0.01 * text.length)
   }
   return table.get(key) * size
 }
@@ -60,10 +61,11 @@ const LEAD = 1.2 // the height of a line of text, for its size
 //   size, small  of the name and of what stands under it      room    the widest the name may be
 //   two          the name on two lines                       inline  the years beside the name
 //   told, sure   the relationship stands under the years for good, and how firm the link is
-export function block(p, { size, small, side, room = Infinity, inline = false, two = false, told = false, sure = false, quiet = false, plain = false }) {
+export function block(p, { size, small, side, room = Infinity, inline = false, two = false, told = false, sure = false, quiet = false, plain = false, aside = false }) {
   const years = quiet || plain ? "" : p.years,
     lines = two || width(p.short, size) > room + 1 ? halves(p.short) : [p.short],
-    name = Math.max(...lines.map((l) => width(l, size))),
+    after = aside ? p.years : "", // the years behind the name, where there is no height for them under it
+    name = Math.max(...lines.map((l) => width(l, size))) + (after ? small * 0.6 + width(after, small, false) + 4 : 0),
     // Dates that are only roughly known take more words, and part where the life does.
     cut = !inline && width(years, small, false) > room + 1 ? years.indexOf(" – ") : -1,
     dates = cut > 0 ? [years.slice(0, cut + 2), years.slice(cut + 3)] : [years],
@@ -75,7 +77,7 @@ export function block(p, { size, small, side, room = Infinity, inline = false, t
     row = !told && (inline || bare),
     rows = (years ? dates.length : 0) + (told ? ties.length : 0) + (sure && p.sure ? 1 : 0)
   return {
-    ...{ lines, years, dates, ties, size, row, told, quiet, sure: sure ? p.sure : "" },
+    ...{ lines, after, years, dates, ties, size, row, told, quiet, sure: sure ? p.sure : "" },
     w: Math.ceil(row ? name : Math.max(name, side === "right" || side === "left" ? 0 : under[0], told ? under[1] : 0)) + 1,
     // What it takes at rest, what it takes with the relationship in it, and with its years beside it.
     run: Math.ceil(name + size * 0.6 + under[0]),

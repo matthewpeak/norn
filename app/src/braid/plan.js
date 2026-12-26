@@ -301,6 +301,15 @@ export function planBraid(kin, { focus = kin.root, frame }) {
   })
   place(tree, 0, null)
   people.sort((a, b) => a.gen - b.gen || (down ? a.x - b.x : a.y - b.y))
+  // Two names that both hang between their two ribbons share the space there.
+  if (down)
+    people.forEach((a, i) => {
+      const b = people[i + 1]
+      if (b?.gen !== a.gen || a.side !== "right" || b.side !== "left" || a.room.x1 <= b.room.x0) return
+      const mid = (a.room.x0 + b.room.x1) / 2
+      a.room.x1 = Math.min(a.room.x1, mid - 3)
+      b.room.x0 = Math.max(b.room.x0, mid + 3)
+    })
   return {
     ...{ way: frame.way, focus, base, route, people, edges, tail: TAIL },
     columns: [...columns].map(([gen, all]) => ({ gen, at: all[0].u, words: wordsFor(kin, gen, all.map((a) => a.id), gen === gen0 && gen > 0) })),
