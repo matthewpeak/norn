@@ -1,4 +1,5 @@
 import { tones } from "./settings.js"
+import { ease } from "./ease.js"
 // Small view helpers. All listeners belong to elements inside the mount.
 export function el(host, tag, cls, copy) {
   const n = document.createElement(tag)
@@ -24,9 +25,10 @@ export const bound = (v, min, max) => Math.min(max, Math.max(min, v))
 export const coarse = matchMedia("(pointer: coarse)")
 // How many pixels a drawing surface gets for each point on the page. Phones and iPads share one
 // small pot of memory between all the surfaces of a page, so there a large one is a little softer.
-export function sharpness(w, h, low = 1.5) {
+// whole: at full sharpness even on a chip that cannot keep up. See ease.js.
+export function sharpness(w, h, low = 1.5, whole = false) {
   const s = bound(window.devicePixelRatio || 1, low, 2)
-  return coarse.matches ? Math.min(s, Math.max(1, Math.sqrt(4.2e6 / Math.max(1, w * h)))) : s
+  return Math.max(0.75, (whole ? 1 : ease.k) * (coarse.matches ? Math.min(s, Math.max(1, Math.sqrt(4.2e6 / Math.max(1, w * h)))) : s))
 }
 // Gives a surface's memory back at once. Safari otherwise keeps it until much later.
 export function release(...surfaces) {

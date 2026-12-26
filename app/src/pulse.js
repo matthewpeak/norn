@@ -2,6 +2,7 @@
 // It adds up only the time that was really on screen. After a pause it goes on from where it
 // stood, so nothing jumps when a view, a profile or the tab comes back.
 import { coarse } from "./shared.js"
+import { ease, felt } from "./ease.js"
 
 // Every pattern repeats after this many seconds, about ten and a half minutes, and then the clock
 // starts over unseen. So a page left open all day keeps its precision. For that, sin(t * rate)
@@ -21,11 +22,13 @@ export function clock() {
     late = 0, // how often pictures have been late recently, 0 to 1
     before = 0,
     least = 1e3,
-    n = 0
+    n = 0,
+    turn = 0
   // The shortest wait among the last twenty frames is the pace of the screen itself.
   function look(now) {
     const wait = now - before
     before = now
+    felt(now)
     if (wait < 2 || wait > 250) return
     least = Math.min(least, wait)
     if (++n < 20) return
@@ -51,10 +54,11 @@ export function clock() {
       last = now
       if (before !== now) look(now)
       // A gap this long was a pause and not a slow frame.
-      const pause = gap > 250,
-        shown = pause ? 16.7 : Math.min(gap, 50)
+      const pause = gap > 250 || turn !== ease.turn,
+        shown = gap > 250 ? 16.7 : Math.min(gap, 50)
       if (pause) {
         late = 0
+        turn = ease.turn
         want = usual()
       } else if (want < 30) {
         late += (+(gap > want * 1.4) - late) * 0.02

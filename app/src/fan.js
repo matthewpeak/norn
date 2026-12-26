@@ -8,6 +8,7 @@
 import { mountGlass, SETS } from "./glass.js"
 import { panZoom } from "./gestures.js"
 import { clock } from "./pulse.js"
+import { ease as strain } from "./ease.js"
 import { bound, button, el, reducedMotion, release, setText, sharpness } from "./shared.js"
 import { tones } from "./settings.js"
 import { gen, branchOf, EVIDENCE, lightingYears } from "./data.js"
@@ -947,7 +948,7 @@ export function mountFan(host, model, { onSelect, onBackground, onLost, onMoved,
       camera[2] = T.k * ratio
       beam[0] = lamp[0] * ratio
       beam[1] = lamp[1] * ratio
-      G.draw(camera, beam, time.t, s.light ? 0 : 1, bloom, pal, PAGE[+s.light], share, quick, ratio, busy, wire, sparks, quick ? kindle() : 0)
+      G.draw(camera, beam, time.t, s.light ? 0 : 1, bloom, pal, PAGE[+s.light], Math.min(share, strain.k), quick, ratio, busy, wire, sparks, quick ? kindle() : 0)
     } else flat()
     if (busy) names(!quick)
     dirty = false
@@ -1015,7 +1016,7 @@ export function mountFan(host, model, { onSelect, onBackground, onLost, onMoved,
     const same = w === W && h === H
     W = w
     H = h
-    ratio = sharpness(W, H, 1)
+    ratio = sharpness(W, H, 1, true)
     if (!same)
       for (const c of [tx, glc]) {
         c.width = Math.round(W * ratio)

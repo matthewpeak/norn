@@ -14,6 +14,10 @@ What this family chooses for its tree.
 - `name` (text). The short name in the corner. Left out: the root's surname.
 - `title` (text). The page's title. Left out: the name and “family tree”.
 - `description` (text). One or two sentences for search and link previews.
+- `url` (text). Only for a tree that anyone may see: its address, such as https://name.github.io/tree/. It adds a card for link previews, with preview.jpg (1280 by 640) from the family folder if there is one.
+- `source` (with). A link at the top of a wide page and in its text for search engines.
+  - `name` (text). Such as “Made with Norn”
+  - `url` (text). Where the link goes.
 - `mark` (text). The path of a small line drawing beside the name, in a 39 by 30 box. Left out: four woven strands. The home-screen icon is drawn from it, one line color for each part that starts with a capital M.
 - `summary` (text). One short line for the home-screen app. Left out: the description.
 - `lines` (a list, each with). The four grandparent lines in order: father's father, father's mother, mother's father, mother's mother.

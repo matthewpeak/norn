@@ -1,4 +1,5 @@
 import { release, sharpness } from "./shared.js"
+import { ease } from "./ease.js"
 
 // The texture encodes actual Natural Earth land in red and national borders in green.
 // Inverse orthographic projection on the GPU keeps the map and route positions aligned.
@@ -428,13 +429,15 @@ export function globeSurface(canvas, T, mask, lines = [], onLost) {
   }
   let W,
     H,
+    turn = 0, // of ease, when the size was last set
     warm = false
   return {
     threads,
     lights,
     // family: { bloom, near, chosen, size, each, calm }, how the journeys and lights look now
     draw({ w, h, x, y, r, lat, lon, light, lightGain, zoom = 1, calm = 0, ends, family }) {
-      if (W !== w || H !== h) {
+      if (W !== w || H !== h || turn !== ease.turn) {
+        turn = ease.turn
         W = w
         H = h
         renderer.setPixelRatio(sharpness(w, h, 1.25))

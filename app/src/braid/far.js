@@ -15,6 +15,7 @@
 import { clock } from "../pulse.js"
 import { panZoom } from "../gestures.js"
 import { bound, coarse, el, reducedMotion, setText, sharpness } from "../shared.js"
+import { onEase } from "../ease.js"
 import { planAll } from "./whole.js"
 import { mountAll } from "./all.js"
 import { planDive, come, soft, END, OPENS, OVER } from "./dive.js"
@@ -654,6 +655,7 @@ export function mountFar(host, options) {
     }
     if (on && !covered) render()
   }
+  const unease = onEase(() => on && resize())
   const resizer = new ResizeObserver(resize)
   resizer.observe(stage)
   const resume = () => document.hidden || queue()
@@ -721,6 +723,7 @@ export function mountFar(host, options) {
       dead = true
       cancelAnimationFrame(raf)
       pad.stop()
+      unease()
       resizer.disconnect()
       if (trip) arrive()
       host.classList.remove("flying")

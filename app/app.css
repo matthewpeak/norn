@@ -27,7 +27,7 @@ body {
   display: grid;
   place-items: center;
   color: var(--muted);
-  animation: late 0.4s 1.2s both;
+  animation: late 0.4s 0.5s both;
 }
 @keyframes late {
   from {
@@ -46,7 +46,7 @@ body {
   display: grid;
   place-items: center;
   color: var(--muted);
-  animation: late 0.4s 1.2s both;
+  animation: late 0.4s 0.5s both;
 }
 /* Until the family is there the page is only its ground, so nothing half dressed is ever seen. */
 /* None of these rules may watch the page with :has(). It would make the browser look at the whole page
@@ -5257,4 +5257,30 @@ body {
 #family-tree .kinship small {
   max-width: none;
   padding-left: 1.52em;
+}
+
+/* A link to what the tree is made with, for a tree that names it. It gives way first where room is short. */
+#family-tree .made {
+  margin-left: auto;
+  padding: 0.5em 0;
+  color: var(--muted);
+  font-size: 0.92em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+#family-tree .made:hover {
+  color: var(--strong);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+#family-tree .made + .lookup {
+  margin-left: 0.6em;
+}
+@container (max-width: 1240px) {
+  #family-tree .made {
+    display: none;
+  }
+  #family-tree .made + .lookup {
+    margin-left: auto;
+  }
 }

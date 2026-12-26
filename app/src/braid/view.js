@@ -18,6 +18,7 @@
 import { clock } from "../pulse.js"
 import { panZoom } from "../gestures.js"
 import { bound, coarse, el, reducedMotion, setText, sharpness } from "../shared.js"
+import { onEase } from "../ease.js"
 import { planBraid, planTrace } from "./plan.js"
 import { planLives, tellBest, tellYear } from "./lives.js"
 import { mountSilk } from "./silk.js"
@@ -1430,6 +1431,14 @@ export function mountBraid(host, options) {
       },
     }
   }
+  // Only the silk gets other pixels. Whatever is on its way goes on.
+  const unease = onEase(() => {
+    if (!visible) return
+    dpr = sharpness(W, H)
+    sized = [W, H, dpr].join()
+    silk.size(W, H, dpr)
+    if (now) render() // at once: a surface of a new size is empty
+  })
   const resizer = new ResizeObserver(resize),
     watcher = new IntersectionObserver((items) => {
       if (!items.length) return
@@ -1495,6 +1504,7 @@ export function mountBraid(host, options) {
       dead = true
       cancelAnimationFrame(raf)
       pad.stop()
+      unease()
       resizer.disconnect()
       watcher.disconnect()
       document.removeEventListener("visibilitychange", resume)

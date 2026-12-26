@@ -55,6 +55,7 @@ async function build() {
   for (const f of ["app.css", "base.css", "fonts", "vendor", "countries-50m.json", "states-10m.json", "data.json", "img"]) cpSync(join(app, f), join(dist, f), { recursive: true })
   for (const f of readdirSync(join(app, "src"), { recursive: true }).filter((f) => f.endsWith(".css"))) cpSync(join(app, "src", f), join(dist, "src", f), { recursive: true })
   await icons(sharp, content.settings)
+  if (existsSync(join(folder, "preview.jpg"))) cpSync(join(folder, "preview.jpg"), join(dist, "preview.jpg"))
   const page = spawnSync(process.execPath, ["tools/page.mjs"], { cwd: app, stdio: "inherit" })
   if (page.status) process.exit(page.status)
   console.log("Built " + here(dist) + ": " + plural(data.count, "ancestor") + ", " + plural(data.records.length, "record") + ", " + plural(data.places.length, "place") + ", " + plural(data.groups.length, "group") + ", " + plural(pictures.length, "picture") + ".")
