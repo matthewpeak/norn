@@ -1,7 +1,7 @@
 {
-  "name": "Quillfeather family tree",
+  "name": "Norn: an open source interactive family tree",
   "short_name": "Quillfeather",
-  "description": "The invented Quillfeather family: a sample family tree with a woven tree, a fan, a globe of journeys, an archive of records, a timeline and a story. Nobody in it ever lived.",
+  "description": "An open source family tree that you can build for your own family: woven threads, a fan, a map, scanned records and a timeline. This demo shows the Quillfeathers, an invented family.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
