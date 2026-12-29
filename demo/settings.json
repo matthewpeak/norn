@@ -3,7 +3,7 @@
   "name": "Quillfeather",
   "title": "Norn: an open source interactive family tree",
   "description": "An open source family tree that you can build for your own family: woven threads, a fan, a map, scanned records and a timeline. This demo shows the Quillfeathers, an invented family.",
-  "url": "https://matthewpeak.github.io/norn/",
+  "url": "https://norn.matthewpeak.io/",
   "source": {
     "name": "Made with Norn, open source",
     "url": "https://github.com/matthewpeak/norn"

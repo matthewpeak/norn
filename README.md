@@ -2,7 +2,7 @@
 
 An open source, interactive family tree for your own genealogy. Give it a GEDCOM file, or point a coding agent such as Claude Code or Codex at [AGENTS.md](AGENTS.md), and it helps you research your family record by record. Every link between parent and child shows how sure it is and what proves it. The name comes from the Norns, who tend the world tree and its threads.
 
-**[Open the live demo](https://matthewpeak.github.io/norn/)** · it runs in the browser, nothing to install, and the family in it is invented
+**[Open the live demo](https://norn.matthewpeak.io/)** · it runs in the browser, nothing to install, and the family in it is invented
 
 ![Every line of the family at once: about three hundred threads winding into one cord of four colors](docs/pictures/threads.jpg)
 
